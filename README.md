@@ -24,7 +24,14 @@
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
-![A compressor with its housing and impeller, drawn in OpenKangal](assets/showcase/compressor.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/showcase/gearbox.png">
+    <img src="assets/showcase/gearbox.webp" alt="An 8-speed gearbox is designed in OpenKangal: a gear from its sketch, eight pairs on two shafts, bearings and housing, the housing cut open, the gears turning" width="960">
+  </picture>
+  <br>
+  <sub>An 8-speed gearbox, built step by step in OpenKangal: 48 parts, eight gear pairs with true involute teeth. Sped up.</sub>
+</p>
 
 OpenKangal works in the way of the large CAD programs: command → selection → value → OK, or
 selection → command, with a specification tree and workbenches, in a window with one
@@ -60,9 +67,14 @@ Linux (64 bit), and the version for the browser, which you put on a web server o
 
 ## A look inside
 
-| A flask of several bodies, whole and in section | The compressor cut open |
+**A small jet engine, cut open:** compressor wheel in blue, combustor in orange, turbine in red. A design study made in OpenKangal,
+sized, drawn, put together and partly analysed in one program; it has not been built.
+
+![A small jet engine with about a quarter of its housing taken away: compressor wheel, combustor, shaft and turbine](assets/showcase/engine.png)
+
+| A flask of several bodies, whole and in section | Teeth of the gearbox in mesh |
 |---|---|
-| ![A flask with cap, sleeve and base beside its section](assets/showcase/flask.png) | ![Section through the housing and the impeller](assets/showcase/compressor-section.png) |
+| ![A flask with cap, sleeve and base beside its section](assets/showcase/flask.png) | ![Blue and orange gears of the gearbox in mesh, a red shift collar behind them](assets/showcase/gearbox-teeth.png) |
 
 **An assembly in vibration:** a bearing bracket bolted to its base, in the shape of its
 lowest natural frequency. Red moves most; the white lines are the shape at rest.
