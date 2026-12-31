@@ -308,6 +308,14 @@ Times are from single computers and older builds. Measure first; the timing test
 
 ## Assembly and motion
 
+- **Contacts are not conflicts** (S, assembly, *Clash*). The window writes "Conflicts 71" for 71 places where parts only touch, as a bearing in its seat does.
+  Count clashes, contacts and gaps apart.
+- **False alarms when a product opens in the window** (S, `kangal-core`, assembly). A product of 48 parts and 39 constraints told "Coincidence.2: an element
+  it refers to is gone", another time "18 features failed", though no constraint was broken and without a window it opens clean. Likely the constraints are
+  looked at before all parts have their shape.
+- **A mechanism with gears moves slowly** (M, `kangal-core`, kinematics). Eight pairs of gears in 48 parts take some 8 seconds for each position, so the
+  motion cannot be watched. Bodies that only turn should not be computed again.
+- **The value of a drive as text** (S, kinematics). `f_kin_value` refuses "37 deg" and takes the bare number; every other row of an angle takes both.
 - **Record a motion** as a picture sequence or video (M, `kangal-app`).
 - **Flexible sub-assemblies more than one level deep** (M, `kangal-core`,
   [assembly](design/assembly.md)). What lies deeper stays rigid.
@@ -646,6 +654,10 @@ More refinements by command: [product and drawing options](design/product-drawin
 
 ## Window and view
 
+- **The icon in the task bar from the first moment** (S, `kangal-app/src/main.rs`, `logo.rs`). Seen on Windows after the program had been started
+  and closed very often: the task bar shows the blank icon of Windows, while the file, the shell and the window itself have the right one. The window gets its
+  large icon only some frames after it opens, and only once it is in front (`eframe`, `app_icon.rs`); until then the task bar has to ask the file, and
+  keeps what it was given. Wanted: the icon of the file set while the window is made, and a name of our own for the group in the task bar. The cause is likely, not proven.
 - **A design graph beside the design it works on** (M, `kangal-app/src/artisan_canvas/panel.rs`, `document_panes.rs`, `kangal-core/src/interface/program_window.rs`).
   Its canvas always takes the whole window; Split and 3D exist for the graph of a part only. Wanted: the same three buttons, and in the free
   half the part and the analysis the graph names, painted as in tiled documents and turned with the mouse. The same work takes away the strip of
