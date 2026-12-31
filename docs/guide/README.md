@@ -27,6 +27,7 @@ New to OpenKangal? Start with [your first part in ten minutes](start.md).
 | Find out how a part can be made, and roughly what it costs | [Manufacturing](manufacturing.md) |
 | **Files and automation** | |
 | Save files, exchange them with other programs, keep versions | [Files, versions, import and export](files.md) |
+| Tell an AI assistant in my own words what I need | [Work with your AI assistant](assistant.md) |
 | Let an AI agent or a script drive the program | [For agents and scripts](agents.md) |
 | Check whether a result can be trusted, report a fault | [Trust a result, report a fault](trust.md) |
 | Compute an analysis from a command line or another program | [Command line](command-line.md) |

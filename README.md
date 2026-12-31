@@ -155,7 +155,11 @@ for one. The mouse:
 
 ## Use with an AI agent
 
-`openkangal --mcp` opens no window and offers every command as an MCP tool. Over stdio, most
+Tell your AI assistant what you need, and it draws, checks and computes it in OpenKangal; you open the result and change it by
+hand. How to connect it, seven habits that help and three requests to copy, for people who have never done it:
+[Work with your AI assistant](docs/guide/assistant.md).
+
+For programs and scripts: `openkangal --mcp` opens no window and offers every command as an MCP tool. Over stdio, most
 clients take this entry:
 
 ```json
