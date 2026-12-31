@@ -146,6 +146,7 @@ None known that stays. A program for a machine knows nothing of that machine but
 
 | What happens | When | How bad | What to do meanwhile | Does it say so? | Seen in |
 |---|---|---|---|---|---|
+| The view does not turn with two mouse buttons | The package for a browser, 0.1.1: the second button is not heard. The program on [openkangal.com](https://openkangal.com/try) has the repair | Refused | Hold Alt and drag with the left button | No | 0.1.1 |
 | The 3D view stays empty while the tree is right | Seen once and never again | Refused | Change the display mode. Then please [report it](guide/trust.md#when-something-is-wrong) with the log | No | 0.1.1 |
 | You cannot choose for one study where it is computed | Always: there is one choice for all, *Tools > Options > Analysis > Computing*, and *automatic* decides without asking. Wanted is your choice at each study, with our proposal beside it | Refused | Set the option before you compute | The remarks of a result say where large equations were solved | 0.1.1 |
 | The graphics card has nothing to do | Strength and vibration below about 400,000 unknowns, heat and flow as long as the choice is *automatic*; waves over time and most steps of a flow always | Slow | For large thin parts, heat and large flows try *the graphics card* in the same option, and compare the time. Small studies are quicker on the processor | No | 0.1.1 |

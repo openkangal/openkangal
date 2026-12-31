@@ -646,6 +646,10 @@ More refinements by command: [product and drawing options](design/product-drawin
 
 ## Window and view
 
+- **A design graph beside the design it works on** (M, `kangal-app/src/artisan_canvas/panel.rs`, `document_panes.rs`, `kangal-core/src/interface/program_window.rs`).
+  Its canvas always takes the whole window; Split and 3D exist for the graph of a part only. Wanted: the same three buttons, and in the free
+  half the part and the analysis the graph names, painted as in tiled documents and turned with the mouse. The same work takes away the strip of
+  2 points at the left edge, left so that the view keeps its size and camera: people take it for a second screen that is open behind.
 - **Windows of the system** (L, `kangal-app`, [interface](design/interface-customize.md)). Several documents share
   one window; none can be put on a second screen.
 - **Rounds shown in straight pieces** (M, `kangal-app`). The preview of a thread, and curvature combs near the
@@ -674,8 +678,9 @@ More refinements by command: [product and drawing options](design/product-drawin
 
 ## Browser, packages and languages
 
-- **Program in the browser** (M, `kangal-app`). It builds, but opening and saving files there has not been tried
-  enough, and there is no hosted page.
+- **Program in the browser** (M, `kangal-app`). It can be tried at [openkangal.com/try](https://openkangal.com/try), but opening and saving
+  files there has not been tried enough. `index.html` shows only the icon while some 26 to 43 MB come over the line: tell how far it
+  is, and say so when the start fails. Its files are asked for at the root of the host: they should be found in any folder.
 - **Vault in the browser** (M, `kangal-vault`, [vault](design/vault.md)). It fits in a few megabytes of page storage.
   The larger file store of browsers needs calls that wait.
 - **Signed packages** (S, releases, [releasing](RELEASING.md)). Windows warns before an unsigned program. Linux and

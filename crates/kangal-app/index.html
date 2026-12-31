@@ -26,5 +26,21 @@
       <img src="openkangal-icon-256.png" alt="" />
     </div>
     <canvas id="canvas"></canvas>
+    <script>
+      // The view turns with two mouse buttons at once. A browser reports the second one as a move that names a
+      // button, and eframe 0.37 listens only to presses and releases: here such a move becomes what it is.
+      addEventListener("pointermove", (move) => {
+        if (move.pointerType !== "mouse" || move.button < 0) return;
+        const pressed = (move.buttons & [1, 4, 2, 8, 16][move.button]) !== 0;
+        const { button, buttons, clientX, clientY, ctrlKey, shiftKey, altKey, metaKey, pointerId } = move;
+        const at = pressed ? document.getElementById("canvas") : document;
+        at.dispatchEvent(new PointerEvent(pressed ? "pointerdown" : "pointerup", {
+          button, buttons, clientX, clientY, ctrlKey, shiftKey, altKey, metaKey, pointerId,
+          pointerType: "mouse", bubbles: true, cancelable: true,
+        }));
+      }, true);
+      // The middle button moves the view; the page does not scroll with it.
+      addEventListener("mousedown", (press) => { if (press.button === 1) press.preventDefault(); }, true);
+    </script>
   </body>
 </html>

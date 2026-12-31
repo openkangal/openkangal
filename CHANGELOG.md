@@ -4,6 +4,10 @@ How versions are counted: [ADR-0008](docs/adr/0008-versioning.md). The last numb
 repairs and small features, the middle one with a new field of work or another file format, the
 first one with a great change of the whole program.
 
+## 0.1.2 - unreleased
+
+- In a browser the view turns with two mouse buttons, as on the desktop.
+
 ## 0.1.1 - 2026-12-31
 
 The first public version. OpenKangal is a program for designing parts and products and for computing
