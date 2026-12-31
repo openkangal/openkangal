@@ -1,0 +1,56 @@
+{
+  "constraints": {
+    "Sketch.1": 9
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Extract.1",
+      "Extract"
+    ],
+    [
+      "Extract.2",
+      "Extract"
+    ],
+    [
+      "Extract.3",
+      "Extract"
+    ]
+  ],
+  "name": "Part1",
+  "points": 1,
+  "sheets": 1,
+  "sketch_elements": {
+    "Sketch.1": 5
+  },
+  "solids": 1,
+  "volume": 21992.608966050542,
+  "wires": 1
+}

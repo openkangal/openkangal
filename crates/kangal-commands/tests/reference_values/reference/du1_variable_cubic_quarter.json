@@ -1,0 +1,46 @@
+{
+  "area": 8727.80550440294,
+  "case": "du1_variable_cubic_quarter",
+  "cog": [
+    29.8806786590553,
+    20.0772755662609,
+    9.99130953182321
+  ],
+  "counts": {
+    "edges": 15,
+    "faces": 7,
+    "vertices": 10
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "EdgeFillet.1",
+      "op": "variable_fillet",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-16",
+  "notes": [
+    "parameter Part1\\PartBody\\EdgeFillet.1\\VariableFillet.1\\Radius = 3mm",
+    "parameter Part1\\PartBody\\EdgeFillet.1\\VariableFillet.2\\Radius.1 = 8mm",
+    "parameter Part1\\PartBody\\EdgeFillet.1\\VariableFillet.3\\Radius.2 = 6mm",
+    "parameter Part1\\PartBody\\EdgeFillet.1\\Activity = true"
+  ],
+  "source": "recorded reference measurement",
+  "volume": 47799.0270982659
+}

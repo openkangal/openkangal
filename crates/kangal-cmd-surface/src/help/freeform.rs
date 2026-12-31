@@ -1,0 +1,195 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! Tool library: the Freeform Shape core tools
+//! (docs/design/freeform-core.md): Rebuild, Control Points, Match Curve and
+//! Match Surface.
+
+use super::{en, Dev, ToolHelp};
+
+const NOTES: &[&str] = &[
+    "docs/design/freeform-core.md",
+    "docs/design/freeform.md",
+    "docs/design/match-and-fill.md",
+];
+
+const TRIAL: &str =
+    "crates/kangal-commands/tests/surface/session_freeform_tests.rs::freeform_core_trial_rebuilds_bumps_and_matches";
+
+pub const ENTRIES: &[ToolHelp] = &[
+    ToolHelp {
+        id: "ff_rebuild",
+        summary: en("Refits a curve or a surface with a set number of control points and degree."),
+        when: en("To get a clean, light control net before editing control points or matching: a surface from a multi-sections or a fill carries many points; Rebuild makes it 6 x 5, degree 3."),
+        steps: &[
+            en("Click Rebuild; the dialog opens with its Element box waiting."),
+            en("Select a curve, a surface or a face (a face of a geometry feature)."),
+            en("Set the control points and the degree in U (and V for a surface); for a curve choose what the ends keep (point, tangent, curvature); for a surface choose whether the boundary stays put."),
+            en("Read Max deviation: how far the new shape strays from the old one. Press OK."),
+        ],
+        inputs: &[
+            en("Element: one curve, or one face of any surface: a free-form face, an extruded or revolved surface, a plane, cylinder, cone, sphere or torus (taken over the face; a trimmed free-form face is refitted whole)."),
+            en("Control points U and V: 2 and up, at least degree + 1. Parameters Count\\U, Count\\V."),
+            en("Degree U and V: 1 to 15, by default 3. Parameters Degree\\U, Degree\\V."),
+            en("Start and End constraint (curve): Free, Point, Tangent or Curvature."),
+            en("Add points until close enough: the control points grow from the typed counts until the result lies within Close enough (mm) of the element, at most 60 per direction; Control points used shows how many it took. Chosen anew at every update."),
+            en("Keep boundary (surface): the four boundary curves are fitted first and kept."),
+            en("Only the part inside the outline (a trimmed face): the face is refitted between the four corners of its outline, not its whole surface; an outline without four corners is refused."),
+        ],
+        creates: en("Rebuild.N in the geometrical set: a curve or a one-face surface. It follows its input on every update; the reached deviation is shown in the dialog and over MCP. One undo step."),
+        shortcuts: en("Double-click Rebuild.N in the tree to change it."),
+        tips: en("Too few points for the degree and the pinned ends is refused with a note. A pick the box cannot take (a point, a face whose surface has no B-spline form) is refused with the reason in the dialog. Rebuild is how a trimmed result, or a rational one with weights, becomes a plain net for Control Points."),
+        dev: Dev {
+            code: "commands::freeform (FreeformCommand, FfTool::Rebuild); freeform::rebuild",
+            files: &[
+                "crates/kangal-cmd-surface/src/commands/freeform.rs",
+                "crates/kangal-model/src/freeform.rs",
+                "crates/kangal-model/src/doc/feature_kind.rs",
+            ],
+            events: "run ff_rebuild; click / click_sub (fills Element); set_field f_ff_count_u / f_ff_count_v / f_ff_degree_u / f_ff_degree_v / f_ff_pin_start / f_ff_pin_end / f_ff_pin_boundary; ok / cancel; activate to redefine",
+            data: "FeatureKind::Rebuild(Rebuild)",
+            kernel: "kangal_kernel::bspline::{rebuild_curve, rebuild_surface}",
+            tests: &[
+                TRIAL,
+                "crates/kangal-commands/tests/surface/session_freeform_tests.rs::rebuild_takes_extruded_and_cylindrical_surfaces",
+                "crates/kangal-commands/tests/surface/session_freeform_tests.rs::a_refused_pick_says_why",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "ff_control_points",
+        summary: en("Moves control points of a curve or an untrimmed surface, one, a row, a box or any set of them, with the borders held where they join other skins."),
+        when: en("To push a bump, a crown or a dip into a surface (or bend a curve) by its control net."),
+        steps: &[
+            en("Click Control Points and select a curve or an untrimmed surface: its control net is drawn."),
+            en("Choose what a click takes: the point alone, one more point, a whole row, or all up to it. Click control points (or type Point U and V); choose the move, the law and the reach."),
+            en("Type the distance (Normal) or the X, Y, Z move; the preview follows. Or drag a control point in the view: it moves in the plane through it square to the view (the move becomes Compass plane, X, Y, Z), and dragging the same point again adds to that edit; all points picked with it go too. Hold Shift for a drag ten times slower; the arrow keys move by the step typed, along the axis nearest that direction on the screen."),
+            en("Read Joints: it says when a border no longer meets the skin beside it as it did. Hold the joints keeps the rows that takes."),
+            en("Click another point for a next edit, Apply to keep the edits so far, OK to finish."),
+        ],
+        inputs: &[
+            en("Element: one curve, or one untrimmed face of any surface type (an extrusion or a cylinder is taken as its exact B-spline form)."),
+            en("Move: Normal moves each point along the surface normal; Compass plane by the X, Y, Z vector; Mesh lines along the U and V mesh lines (X, Y) and the normal (Z). Straighten row lays the row of points through the picked one onto the line between its two ends, each point square to the line; the reach counts neighbouring rows. For a curve the row is all its points. Turn and Scale go about the middle of the points picked; Lay on a mean plane needs three of them; Smooth takes out short waves and keeps long ones; Lay between the points around lays a box as the patch between the rows around it."),
+            en("Rows held (0 to 3 at each border): 1 keeps the border, 2 its tangent plane too, 3 its curvature, exactly. A new edit starts with what the joints there need."),
+            en("Same reach along V: off, the second direction has a law and a reach of its own, and the two shares are multiplied."),
+            en("Half ends on (optional): a plane the surface is one half beside. Its border is laid onto the plane, the other half is shown, not made. Smooth at the middle lays the next row square over the plane, so the two run into each other with one curvature."),
+            en("Show how far it moved: the distance to the element as it was, by the nearest point, in colours, with the furthest out and in. No place moves further than the largest move of a point."),
+            en("Law: Constant, Linear, Concave, Convex or Bell; how the move falls off over the reach."),
+            en("Symmetry plane (optional): a plane or planar face the control points lie alike about; every move is made on both sides. A point on the plane stays on it, and one reached from both sides goes no further than from one."),
+            en("Reach (points): where the move has died out, in rings of points round the picked one. The picked point moves in full, the rings inside the reach by the law, the ring at the reach and beyond stay put; 0 and 1 move the picked point alone, 2 also moves its next ring."),
+            en("Add Row U, Add Row V: a row of points beside the last point picked, or in the widest field, without a change of the shape; Raise Degree U and V the same with the degree. The edits made before stay as they are and new ones go onto the finer net; Take Back Rows returns to the net before with its edits. Only the edits on the last net are parameters."),
+            en("Distance, X, Y, Z, Angle, FactorX to FactorZ, Radius, RadiusV and Rounds are parameters: Edit.<n>\\Distance, Edit.<n>\\X ..."),
+        ],
+        creates: en("Control Points.N in the geometrical set holding the list of edits. They are applied again on every update: a change upstream moves the edited shape with it. If the input's control net changes size, the feature goes stale: it keeps its input's shape and shows a warning (yellow, not a failure) in the tree and Update Diagnosis. Each Apply or OK is one undo step."),
+        shortcuts: en("Double-click Control Points.N in the tree to change its edits."),
+        tips: en("Rebuild the input first for a light net. A trimmed surface is refused: rebuild it to edit its points. Swapping the element keeps the edits that fit the new net and drops the others. A reach that ends on the boundary leaves the boundary in place. Turn the view to drag a point in another direction: a drag moves it square to the line of sight."),
+        dev: Dev {
+            code: "commands::freeform (FreeformCommand, FfTool::ControlPoints); freeform::{control_points, apply_edits, halve, moved}",
+            files: &[
+                "crates/kangal-cmd-surface/src/commands/freeform.rs",
+                "crates/kangal-cmd-surface/src/commands/freeform/points.rs",
+                "crates/kangal-cmd-surface/src/commands/freeform/joints.rs",
+                "crates/kangal-model/src/freeform_edits.rs",
+                "crates/kangal-model/src/freeform_moves.rs",
+                "crates/kangal-model/src/freeform_moved.rs",
+                "crates/kangal-model/src/freeform_points.rs",
+                "crates/kangal-model/src/freeform_stages.rs",
+                "crates/kangal-cmd-surface/src/commands/freeform/stages.rs",
+            ],
+            events: "run ff_control_points; click (fills Element); click_handle (a pole); drag_handle (a pole and its move in mm, from a drag in the view; journal step DragHandle); set_field f_ff_cp_mode / f_ff_cp_law / f_ff_cp_radius / f_ff_cp_i / f_ff_cp_j / f_ff_cp_distance / f_ff_cp_x / f_ff_cp_y / f_ff_cp_z; f_ff_cp_pick (what click_handle takes) / f_ff_cp_alike / f_ff_cp_law_v / f_ff_cp_radius_v / f_ff_cp_angle / f_ff_cp_about / f_ff_cp_factor_x.. / f_ff_cp_rounds / f_ff_cp_held_u0.. / f_ff_cp_step / f_ff_cp_show_moved / f_ff_half_smooth; press f_ff_cp_add_u / f_ff_cp_add_v / f_ff_cp_raise_u / f_ff_cp_raise_v / f_ff_cp_add_back / f_ff_cp_new / f_ff_cp_remove / f_ff_cp_apply / f_ff_cp_hold; ok / cancel; activate to redefine",
+            data: "FeatureKind::ControlPoints(ControlPoints)",
+            kernel: "kangal_kernel::bspline (poles, normals); the edits are in kangal-model",
+            tests: &[
+                TRIAL,
+                "crates/kangal-commands/tests/surface/session_freeform_tests.rs::control_points_follow_a_swapped_input_and_label_only_real_poles",
+                "crates/kangal-commands/tests/surface/session_freeform_tests.rs::control_points_dragged_in_the_view_move_by_the_drag",
+                "crates/kangal-model/src/freeform.rs::tests::no_law_moves_the_ring_at_the_reach",
+                "crates/kangal-model/src/freeform_moves/tests.rs::held_rows_keep_place_slope_and_bend_exactly",
+                "crates/kangal-commands/tests/surface/session_control_points_tests.rs::a_joint_that_breaks_is_told_and_held",
+                "crates/kangal-commands/tests/surface/session_match_sides_tests.rs::a_row_is_added_and_the_edits_stay",
+                "crates/kangal-model/src/freeform_stages.rs::tests::a_row_put_in_keeps_the_shape_with_its_edits",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "ff_match_curve",
+        summary: en("Changes one end of a curve so it meets another curve in point, tangent, curvature or G3."),
+        when: en("To join two curves smoothly without a connect curve between them."),
+        steps: &[
+            en("Click Match Curve; select the curve to change, then the curve to meet."),
+            en("Choose which end moves, the continuity (G0 to G3, default G2) and whether the other end stays put."),
+            en("Read the gap, angle and curvature reached; press OK."),
+        ],
+        inputs: &[
+            en("Curve: the curve that changes."),
+            en("Target: the curve met at its end nearer the moving end; its direction there is the way it runs out of that end, also at a sharp turn."),
+            en("At point (optional): the target is met at its place nearest this point, inside it, instead of at an end; Other way turns the curve to run on along the target the other way."),
+            en("End: Start or End of the curve."),
+            en("Continuity: G0 point, G1 tangent, G2 curvature, G3 also the rate at which the curvature changes."),
+            en("Keep other end: the far end keeps its point, tangent and curvature."),
+        ],
+        creates: en("Match Curve.N in the geometrical set: the changed curve. It matches again when either curve changes. One undo step."),
+        shortcuts: en("Double-click Match Curve.N in the tree to change it."),
+        tips: en("A curve with too few control points for the order and the kept end is refused: rebuild it with more points. An arc or circle to change is fitted without weights first; picking a surface is refused with the reason in the dialog."),
+        dev: Dev {
+            code: "commands::freeform (FreeformCommand, FfTool::MatchCurve); freeform::match_curve",
+            files: &[
+                "crates/kangal-cmd-surface/src/commands/freeform.rs",
+                "crates/kangal-model/src/freeform.rs",
+            ],
+            events: "run ff_match_curve; click (fills Curve, then Target); set_field f_ff_end / f_ff_order / f_ff_keep_other; ok / cancel; activate to redefine",
+            data: "FeatureKind::MatchCurve(MatchCurve)",
+            kernel: "kangal_kernel::bspline::{match_curve_to, curve_end_continuity}",
+            tests: &["crates/kangal-commands/tests/surface/session_freeform_tests.rs::match_curve_meets_its_target_at_g2"],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "ff_match_surface",
+        summary: en("Changes a surface at one boundary or up to four so it meets those of other surfaces in point, tangent, curvature or the rate at which the curvature changes."),
+        when: en("To join two surfaces smoothly along an edge."),
+        steps: &[
+            en("Click Match Surface; select the boundary edge of the surface to change, then the boundary edge to meet. To match another side as well, select that edge and its target."),
+            en("Choose the continuity (G0 to G3, default G2) and whether the opposite edge stays put."),
+            en("Read the gap, angle, curvature and change of curvature reached and the connect check; press OK."),
+        ],
+        inputs: &[
+            en("Edge: an edge that runs a whole side of an untrimmed face; that surface changes (a rational or analytic one is fitted to a plain B-spline first). Of a trimmed face with four corners the part inside its outline is refitted first, and the note says how near."),
+            en("Target: an edge of another face of any surface type, along a side of it or across it, or a face itself, which is met where the edge falls on it (the shortest way)."),
+            en("Continuity: G0 point, G1 tangent, G2 curvature, G3 also the rate at which the curvature changes, for highlights without a kink. G3 sets four rows of points across the edge, and needs eight with the opposite edge kept: rows are added where the surface has fewer."),
+            en("Second, third and fourth edge and target (optional): other sides of the same surface and what they meet, each with a continuity of its own if wanted (up to G2). With three sides or more, or any of the options below, all are solved together."),
+            en("Rows that move: how many rows of control points from the edge may change; 0 is all of them. Tension (0.3 to 3): how far the surface runs on the way of its target before it turns."),
+            en("Both surfaces change: the edge and the target meet half the way, in place, plane and bend. The result holds both surfaces, and the two it is made of are hidden."),
+            en("Keep opposite edge: the edge across the surface keeps its rows of points."),
+            en("Project ends: the edge's corners are projected onto the target's boundary, and the edge meets only the stretch between them (a target longer than the edge)."),
+        ],
+        creates: en("Match Surface.N in the geometrical set: the changed surface. It matches again when either surface changes; the measured continuity (gap, angle, curvature) is shown after each update and over MCP. One undo step."),
+        shortcuts: en("Double-click Match Surface.N in the tree to change it."),
+        tips: en("An edge that is only part of a side of its face is met along its own stretch. The values shown are the worst of all sides. At a common corner two sides can only be met where their targets fit each other; where they do not, a warning names the side and the angle left. A surface with no normal on the edge (a collapsed side) is matched but its continuity cannot be read: a warning says so. Limits of the connect check: 0.001 mm, 0.5 degrees, 5 % for the curvature and, with G3, for its change. The change is measured by the square of the curvature where it is small itself, as on a tube."),
+        dev: Dev {
+            code: "commands::freeform (FreeformCommand, FfTool::MatchSurface); freeform_match::match_surface; freeform::surface_continuity",
+            files: &[
+                "crates/kangal-cmd-surface/src/commands/freeform.rs",
+                "crates/kangal-model/src/freeform.rs",
+                "crates/kangal-model/src/freeform_match.rs",
+                "crates/kangal-model/src/freeform_match_sides.rs",
+                "crates/kangal-cmd-surface/src/commands/freeform/sides.rs",
+                "crates/kangal-geom/src/bspline/match_sides.rs",
+                "crates/kangal-kernel/src/used_part.rs",
+            ],
+            events: "run ff_match_surface; click_sub (an edge fills Edge, then Target, then the second pair); set_field f_ff_order / f_ff_order2.. / f_ff_keep_opposite / f_ff_project_ends / f_ff_both / f_ff_match_depth / f_ff_match_tension; ok / cancel; activate to redefine",
+            data: "FeatureKind::MatchSurface(MatchSurface)",
+            kernel: "kangal_kernel::bspline::{match_surface_edge_on, match_sides, half_way, edge_continuity}; used_part",
+            tests: &[
+                TRIAL,
+                "crates/kangal-commands/tests/surface/session_freeform_tests.rs::match_surface_meets_a_cylinder_edge",
+                "crates/kangal-commands/tests/surface/session_match_two_tests.rs::a_surface_meets_a_wall_on_either_side",
+                "crates/kangal-commands/tests/surface/session_match_sides_tests.rs::a_patch_meets_four_walls_at_once",
+                "crates/kangal-geom/src/bspline/match_sides_tests.rs::a_patch_cut_out_comes_back_from_its_four_sides",
+                "crates/kangal-commands/tests/surface/session_match_two_tests.rs::a_match_of_the_third_order_reads_the_change_of_the_bend",
+                "crates/kangal-geom/src/bspline/tests_shape.rs::a_disturbed_half_is_healed_up_to_the_rate_of_its_bend",
+            ],
+            notes: NOTES,
+        },
+    },
+];

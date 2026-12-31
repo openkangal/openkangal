@@ -1,0 +1,47 @@
+{
+  "description": "H5-e as in the trial: a closed surface body (an extruded circle R5, 20 long from the xy plane, closed); a circle R2 on the xy plane, which holds its bottom, pocketed 4 in the default direction (against the plane normal, out of the material).",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 5
+          }
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "close_surface",
+      "surface": 1
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 2
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 4
+    }
+  ]
+}

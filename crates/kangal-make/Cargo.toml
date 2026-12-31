@@ -1,0 +1,22 @@
+[package]
+name = "kangal-make"
+description = "OpenKangal manufacturability: a solid measured against a way of making it (machining, printing in layers, sheet metal, moulding and casting), with a rough time and cost. Pure Rust, no window, no documents."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Prices, and which of them are not known.
+kangal-base = { path = "../kangal-base" }
+kangal-kernel = { path = "../kangal-kernel" }
+# Threads, tap drills and the holes screws pass through.
+kangal-standard = { path = "../kangal-standard" }
+# Powder and resin that cannot get out (printing/grid.rs).
+kangal-voxel = { path = "../kangal-voxel" }
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true

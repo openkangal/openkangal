@@ -1,0 +1,16 @@
+[package]
+name = "kangal-topology"
+description = "OpenKangal topology optimisation: linear elasticity on a voxel grid by multigrid, and where in a design space the material should be."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-field = { path = "../kangal-field" }
+kangal-linsolve = { path = "../kangal-linsolve" }
+kangal-voxel = { path = "../kangal-voxel" }

@@ -1,0 +1,15 @@
+[package]
+name = "kangal-rotor"
+description = "OpenKangal rotor dynamics: shafts of beams with discs on bearings, their whirling, critical speeds, stability and response to unbalance."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-field = { path = "../kangal-field" }
+faer = { version = "0.24", default-features = false, features = ["std", "linalg"] }
+kangal-response = { path = "../kangal-response" }

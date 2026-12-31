@@ -1,0 +1,52 @@
+[package]
+name = "kangal-mcp"
+description = "OpenKangal MCP server: drives an kangal-core Session through the Model Context Protocol (JSON-RPC 2.0). A front end like the GUI; no modelling logic."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "openkangal-mcp"
+path = "src/main.rs"
+
+[dependencies]
+kangal-core = { path = "../kangal-core" }
+kangal-card = { path = "../kangal-card" }
+# The commands: installed once at start (ADR-0009).
+kangal-commands = { path = "../kangal-commands", default-features = false }
+kangal-vault = { path = "../kangal-vault" }
+# run_macro.
+kangal-macro = { path = "../kangal-macro" }
+kangal-plugin = { path = "../kangal-plugin" }
+kangal-script = { path = "../kangal-script" }
+serde_json.workspace = true
+# The documents in a vault folder are kept as gzip files.
+flate2 = "1"
+
+[dev-dependencies]
+# The texture tests read the mesher's invariants on the parts they build.
+kangal-mesh = { path = "../kangal-mesh" }
+# The program as a worker (tests/worker.rs).
+kangal-simjob = { path = "../kangal-simjob" }
+
+[features]
+# The workbenches (docs/DEVELOPING.md, "Small builds"):
+# cargo build -p kangal-app --no-default-features --features part
+default = ["all"]
+all = ["kangal-commands/all"]
+part = ["kangal-commands/part"]
+surface = ["kangal-commands/surface"]
+assembly = ["kangal-commands/assembly"]
+drafting = ["kangal-commands/drafting"]
+analysis = ["kangal-commands/analysis"]
+texture = ["kangal-commands/texture"]
+graph = ["kangal-commands/graph"]
+composite = ["kangal-commands/composite"]
+make = ["kangal-commands/make"]
+# Tests that take more than about 20 s each (ignored without it):
+# cargo test -p kangal-mcp --features slow-tests
+slow-tests = []

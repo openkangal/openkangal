@@ -1,0 +1,882 @@
+{
+  "document": {
+    "counters": {
+      "Chamfer": 1,
+      "Draft": 1,
+      "EdgeFillet": 2,
+      "FaceFillet": 1,
+      "Pad": 1,
+      "Plane": 2,
+      "Sketch": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      30.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      30.0,
+                      0.0
+                    ],
+                    "b": [
+                      30.0,
+                      40.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      30.0,
+                      40.0
+                    ],
+                    "b": [
+                      24.0,
+                      40.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      24.0,
+                      40.0
+                    ],
+                    "b": [
+                      24.0,
+                      7.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      24.0,
+                      7.0
+                    ],
+                    "b": [
+                      22.5,
+                      7.0
+                    ]
+                  }
+                },
+                "id": 5,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      22.5,
+                      7.0
+                    ],
+                    "b": [
+                      22.5,
+                      6.0
+                    ]
+                  }
+                },
+                "id": 6,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      22.5,
+                      6.0
+                    ],
+                    "b": [
+                      0.0,
+                      6.0
+                    ]
+                  }
+                },
+                "id": 7,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      6.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 8,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 9,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 40.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "RefPlane": {
+            "Offset": {
+              "offset": 10.0,
+              "plane": {
+                "Plane": 1
+              },
+              "reversed": false
+            }
+          }
+        },
+        "name": "Plane.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "RefPlane": {
+            "Offset": {
+              "offset": 30.0,
+              "plane": {
+                "Plane": 1
+              },
+              "reversed": false
+            }
+          }
+        },
+        "name": "Plane.2"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "DraftAngle": {
+            "angle": 0.03490658503988659,
+            "faces": [
+              {
+                "element": 1,
+                "feature": 6,
+                "role": "Side",
+                "seen": {
+                  "alike": 1,
+                  "at": [
+                    15.0,
+                    0.0,
+                    20.0
+                  ],
+                  "dir": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "kind": "Plane",
+                  "made": 8,
+                  "of": 1,
+                  "size": 140.0
+                }
+              }
+            ],
+            "limit": {
+              "Plane": 7
+            },
+            "neutral": {
+              "Plane": 1
+            },
+            "parting": null,
+            "pulling": null,
+            "second_limit": {
+              "Plane": 8
+            },
+            "second_limit_reversed": true
+          }
+        },
+        "name": "Draft.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "FaceFillet": {
+            "faces": [
+              {
+                "element": 7,
+                "feature": 6,
+                "role": "Side",
+                "seen": {
+                  "alike": 1,
+                  "at": [
+                    11.25,
+                    6.0,
+                    20.0
+                  ],
+                  "dir": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "kind": "Plane",
+                  "made": 10,
+                  "of": 1,
+                  "size": 125.0
+                }
+              },
+              {
+                "element": 4,
+                "feature": 6,
+                "role": "Side",
+                "seen": {
+                  "alike": 1,
+                  "at": [
+                    24.0,
+                    23.5,
+                    20.0
+                  ],
+                  "dir": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "kind": "Plane",
+                  "made": 10,
+                  "of": 1,
+                  "size": 146.0
+                }
+              }
+            ],
+            "radius": 8.0,
+            "section": "Curvature",
+            "tension": 0.6
+          }
+        },
+        "name": "FaceFillet.1"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "EdgeFillet": {
+            "objects": [
+              {
+                "Edge": {
+                  "ends": [
+                    [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "StartCap"
+                      }
+                    ],
+                    [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "EndCap"
+                      }
+                    ]
+                  ],
+                  "faces": [
+                    {
+                      "element": 7,
+                      "feature": 6,
+                      "role": "Side"
+                    },
+                    {
+                      "element": 8,
+                      "feature": 6,
+                      "role": "Side"
+                    }
+                  ]
+                }
+              }
+            ],
+            "options": {
+              "conic": 0.6,
+              "limits": [
+                {
+                  "at": [
+                    0.0,
+                    6.0,
+                    20.0
+                  ],
+                  "element": {
+                    "Sub": {
+                      "Edge": {
+                        "ends": [
+                          [
+                            {
+                              "element": 1,
+                              "feature": 6,
+                              "role": "StartCap",
+                              "seen": {
+                                "alike": 1,
+                                "at": [
+                                  20.722195,
+                                  14.395013,
+                                  0.0
+                                ],
+                                "dir": [
+                                  0.0,
+                                  0.0,
+                                  -1.0
+                                ],
+                                "kind": "Plane",
+                                "made": 1,
+                                "of": 1,
+                                "size": 136.793334
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "element": 1,
+                              "feature": 6,
+                              "role": "EndCap",
+                              "seen": {
+                                "alike": 1,
+                                "at": [
+                                  20.722195,
+                                  14.395013,
+                                  40.0
+                                ],
+                                "dir": [
+                                  0.0,
+                                  0.0,
+                                  1.0
+                                ],
+                                "kind": "Plane",
+                                "made": 1,
+                                "of": 1,
+                                "size": 136.793334
+                              }
+                            }
+                          ]
+                        ],
+                        "faces": [
+                          {
+                            "element": 7,
+                            "feature": 6,
+                            "role": "Side",
+                            "seen": {
+                              "alike": 1,
+                              "at": [
+                                8.0,
+                                6.0,
+                                20.0
+                              ],
+                              "dir": [
+                                0.0,
+                                1.0,
+                                0.0
+                              ],
+                              "kind": "Plane",
+                              "made": 8,
+                              "of": 1,
+                              "size": 112.0
+                            }
+                          },
+                          {
+                            "element": 8,
+                            "feature": 6,
+                            "role": "Side",
+                            "seen": {
+                              "alike": 1,
+                              "at": [
+                                0.0,
+                                3.110905,
+                                20.07477
+                              ],
+                              "dir": [
+                                -1.0,
+                                0.0,
+                                0.0
+                              ],
+                              "kind": "Plane",
+                              "made": 8,
+                              "of": 1,
+                              "size": 93.409022
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "other_side": true
+                }
+              ],
+              "section": "Conic",
+              "size": "Radius"
+            },
+            "radius": 3.0
+          }
+        },
+        "name": "EdgeFillet.1"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "EdgeFillet": {
+            "objects": [
+              {
+                "Edge": {
+                  "ends": [
+                    [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "StartCap"
+                      }
+                    ],
+                    [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "EndCap"
+                      }
+                    ]
+                  ],
+                  "faces": [
+                    {
+                      "element": 3,
+                      "feature": 6,
+                      "role": "Side"
+                    },
+                    {
+                      "element": 4,
+                      "feature": 6,
+                      "role": "Side"
+                    }
+                  ]
+                }
+              }
+            ],
+            "options": {
+              "keep": [
+                {
+                  "ends": [
+                    [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "StartCap",
+                        "seen": {
+                          "alike": 1,
+                          "at": [
+                            20.872008,
+                            14.451271,
+                            0.0
+                          ],
+                          "dir": [
+                            0.0,
+                            0.0,
+                            -1.0
+                          ],
+                          "kind": "Plane",
+                          "made": 1,
+                          "of": 1,
+                          "size": 135.832009
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "EndCap",
+                        "seen": {
+                          "alike": 1,
+                          "at": [
+                            20.722195,
+                            14.395013,
+                            40.0
+                          ],
+                          "dir": [
+                            0.0,
+                            0.0,
+                            1.0
+                          ],
+                          "kind": "Plane",
+                          "made": 1,
+                          "of": 1,
+                          "size": 136.793334
+                        }
+                      }
+                    ]
+                  ],
+                  "faces": [
+                    {
+                      "element": 2,
+                      "feature": 6,
+                      "role": "Side",
+                      "seen": {
+                        "alike": 1,
+                        "at": [
+                          30.0,
+                          19.91578,
+                          20.04327
+                        ],
+                        "dir": [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        "kind": "Plane",
+                        "made": 8,
+                        "of": 1,
+                        "size": 161.409022
+                      }
+                    },
+                    {
+                      "element": 3,
+                      "feature": 6,
+                      "role": "Side",
+                      "seen": {
+                        "alike": 1,
+                        "at": [
+                          27.0,
+                          40.0,
+                          20.0
+                        ],
+                        "dir": [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        "kind": "Plane",
+                        "made": 8,
+                        "of": 1,
+                        "size": 92.0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "section": "Circular",
+              "size": "Width",
+              "width": 10.0
+            },
+            "radius": 5.0
+          }
+        },
+        "name": "EdgeFillet.2"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "Chamfer": {
+            "angle": 0.7853981633974483,
+            "length1": 1.0,
+            "length2": 1.0,
+            "limits": [
+              {
+                "at": [
+                  30.0,
+                  20.0,
+                  40.0
+                ],
+                "element": {
+                  "Sub": {
+                    "Edge": {
+                      "ends": [
+                        [
+                          {
+                            "element": 1,
+                            "feature": 6,
+                            "piece": 2,
+                            "role": "Side",
+                            "seen": {
+                              "alike": 2,
+                              "at": [
+                                15.0,
+                                0.0,
+                                35.0
+                              ],
+                              "dir": [
+                                0.0,
+                                -1.0,
+                                0.0
+                              ],
+                              "kind": "Plane",
+                              "made": 7,
+                              "of": 3,
+                              "size": 80.0
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "element": 1,
+                            "feature": 12,
+                            "role": "Fillet",
+                            "seen": {
+                              "alike": 1,
+                              "at": [
+                                26.825329,
+                                36.131004,
+                                20.0
+                              ],
+                              "dir": [
+                                0.0,
+                                0.0,
+                                1.0
+                              ],
+                              "kind": "Cylinder",
+                              "made": 1,
+                              "of": 1,
+                              "radius": 8.333333,
+                              "size": 101.357632
+                            }
+                          }
+                        ]
+                      ],
+                      "faces": [
+                        {
+                          "element": 1,
+                          "feature": 6,
+                          "role": "EndCap",
+                          "seen": {
+                            "alike": 1,
+                            "at": [
+                              20.679475,
+                              13.727346,
+                              40.0
+                            ],
+                            "dir": [
+                              0.0,
+                              0.0,
+                              1.0
+                            ],
+                            "kind": "Plane",
+                            "made": 1,
+                            "of": 1,
+                            "size": 133.47215
+                          }
+                        },
+                        {
+                          "element": 2,
+                          "feature": 6,
+                          "role": "Side",
+                          "seen": {
+                            "alike": 1,
+                            "at": [
+                              30.0,
+                              19.91578,
+                              20.04327
+                            ],
+                            "dir": [
+                              1.0,
+                              0.0,
+                              0.0
+                            ],
+                            "kind": "Plane",
+                            "made": 7,
+                            "of": 1,
+                            "size": 161.409022
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "other_side": true
+              }
+            ],
+            "mode": "HeightAngle",
+            "objects": [
+              {
+                "Edge": {
+                  "ends": [
+                    [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "piece": 2,
+                        "role": "Side"
+                      }
+                    ],
+                    [
+                      {
+                        "element": 1,
+                        "feature": 12,
+                        "role": "Fillet"
+                      }
+                    ]
+                  ],
+                  "faces": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "role": "EndCap"
+                    },
+                    {
+                      "element": 2,
+                      "feature": 6,
+                      "role": "Side"
+                    }
+                  ]
+                }
+              }
+            ],
+            "propagation": "Tangency",
+            "reversed": false
+          }
+        },
+        "name": "Chamfer.1"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 14
+  },
+  "format": "kpart",
+  "id": "2d0962e6-afdc-4532-a31a-eaa9f265d3f7",
+  "modified": "2026-12-24T18:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

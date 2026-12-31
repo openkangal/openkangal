@@ -1,0 +1,89 @@
+{
+  "description": "A turned cylinder with a ring groove turned into it.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "shaft",
+      "angle": 360
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              15,
+              10
+            ],
+            [
+              25,
+              10
+            ],
+            [
+              25,
+              20
+            ],
+            [
+              15,
+              20
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "groove",
+      "angle": 360
+    }
+  ]
+}

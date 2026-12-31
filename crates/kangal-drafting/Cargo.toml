@@ -1,0 +1,21 @@
+[package]
+name = "kangal-drafting"
+description = "OpenKangal: drawings: sheets, views, dimensions, annotations, and the symbols of drafting. No document, no files."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-base = { path = "../kangal-base" }
+kangal-exchange = { path = "../kangal-exchange" }
+kangal-kernel = { path = "../kangal-kernel" }
+kangal-notes = { path = "../kangal-notes" }
+kangal-standard = { path = "../kangal-standard" }
+kangal-sketch = { path = "../kangal-sketch" }
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true

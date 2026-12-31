@@ -1,0 +1,232 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! Tool library: Part Design's TRANSFORM group (Translation, Rotation,
+//! Symmetry of the body).
+
+use super::{en, Dev, ToolHelp};
+
+const FILES: &[&str] = &[
+    "crates/kangal-cmd-part/src/commands/body_transform.rs",
+    "crates/kangal-model/src/transformation.rs",
+    "crates/kangal-model/src/build/apply.rs",
+    "crates/kangal-model/src/doc/transform.rs",
+    "crates/kangal-geom/src/transform.rs",
+];
+
+const NOTES: &[&str] = &["docs/design/features.md", "docs/design/transform.md"];
+
+pub const ENTRIES: &[ToolHelp] = &[
+    ToolHelp {
+        id: "part_translation",
+        summary: en("Moves the whole solid of the body along a direction by a distance, from one point to another, or by a vector given as X, Y and Z."),
+        when: en("To place a body that was modelled somewhere convenient (on the origin planes) where it belongs."),
+        steps: &[
+            en("Click Translation (TRANSFORM group); the dialog opens at once. Selection first works too: with a plane, face, edge or line selected, it is taken as the direction."),
+            en("Vector definition Direction, distance: click a plane, a planar face, a straight edge or a line of a sketch in the view or the tree, then type the distance."),
+            en("Vector definition Point to point: click the start point, then the end point (a point, a vertex or a sketch point)."),
+            en("Vector definition Coordinates: type X, Y and Z."),
+            en("The translucent preview shows the body moved. Press OK (Enter) or Cancel (Esc)."),
+        ],
+        inputs: &[
+            en("Vector definition: Direction, distance, Point to point or Coordinates; only the rows of the chosen one show."),
+            en("Element: read-only, the body that moves (the body in work, or the transformation's body when redefined)."),
+            en("Direction: a selection box. A plane or planar face gives its normal (out of the material for a face), an edge or a sketch line runs from its start to its end."),
+            en("Distance: how far along the direction; a negative distance goes the other way."),
+            en("Start point, End point: selection boxes of Point to point; the body moves by the vector from the start to the end. Equal points move nothing."),
+            en("X, Y, Z: the move in Coordinates mode."),
+        ],
+        creates: en(
+            "A Translate feature at the end of the body. The faces keep their names, so sketches on them and later features follow the body. One undo step.",
+        ),
+        shortcuts: en("Double-click the feature in the tree, or Definition... in its context menu, to change it."),
+        tips: en(
+            "References are looked up in the body as it is just before the translation. A body without material, or a reference that no longer exists, is explained in the dialog and in the tree (red, with the reason).",
+        ),
+        dev: Dev {
+            code: "commands::body_transform::BodyTransform (Kind::Translation); transformation::{transform_of, apply}; build::build",
+            files: FILES,
+            events: "run; click / click_sub / click_sketch_element (SelFilter::Direction, SelFilter::RefPoint); set_field f_tr_mode (Choice), f_tr_direction, f_tr_start, f_tr_end (Slot), f_tr_distance, f_tr_x, f_tr_y, f_tr_z (Length); ok / cancel; activate to redefine",
+            data: "FeatureKind::Translation(Translation { mode, direction: Option<Reference>, distance, vector, points: Vec<Reference> })",
+            kernel: "kangal_kernel::transform::Transform::translation; Solid::transformed (index i stays index i)",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::translation_by_direction_then_redefined_by_coordinates_with_undo_and_redo",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::translation_along_an_edge_and_a_face_normal_selected_first",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::translation_point_to_point_moves_from_the_start_to_the_end",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::a_pocket_on_a_moved_body_lands_where_expected_and_follows_redefinition",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::transformations_save_and_open",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::failures_are_explained_in_words",
+                "crates/kangal-app/src/app_transform_tests.rs::translation_from_the_ribbon_takes_a_plane_clicked_in_the_tree",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "part_rotation",
+        summary: en("Turns the whole solid of the body about an axis by an angle, about an axis from one element to another, or as three points give."),
+        when: en("To orient a body: stand it up, turn it to face another direction, line a face up with another."),
+        steps: &[
+            en("Click Rotation (TRANSFORM group); the dialog opens at once."),
+            en("Axis-Angle: click the axis (a straight edge, a line of a sketch, or a cylindrical or conical face), then type the angle."),
+            en("Axis-Two Elements: click the axis, then the first and the second element; the body turns about the axis so that the first comes to the second."),
+            en("Three Points: click three points; the body turns about the axis through the second point, normal to the three, by the angle from the first to the third."),
+            en("The preview shows the body turned. Press OK or Cancel."),
+        ],
+        inputs: &[
+            en("Definition mode: Axis-Angle, Axis-Two Elements or Three Points; only the rows of the chosen one show."),
+            en("Element: read-only, the body that moves (the body in work, or the transformation's body when redefined)."),
+            en("Axis: a selection box. An edge or line is directed from its start to its end; the angle turns right-handed about it (a negative angle the other way)."),
+            en("Angle: the turn (Axis-Angle)."),
+            en("First element, Second element: a point (seen from the axis), a straight edge or line (its direction) or a plane or planar face (its normal), each seen in the plane normal to the axis. The axis's sense does not change the result."),
+            en("First point, Second point, Third point: the turn is less than a half turn; points in a line give no axis and are explained in the dialog."),
+        ],
+        creates: en("A Rotate feature at the end of the body; the faces keep their names. One undo step."),
+        shortcuts: en("Double-click the feature in the tree to change it."),
+        tips: en("A plane or a curved edge gives no axis: the box does not take it. An element along the axis gives no direction about it: the dialog says so."),
+        dev: Dev {
+            code: "commands::body_transform::BodyTransform (Kind::Rotation); transformation::{transform_of, rotation_of}",
+            files: FILES,
+            events: "run; click_sub / click_sketch_element (SelFilter::Axis, SelFilter::RotationElement, SelFilter::RefPoint); set_field f_rot_mode (Choice), f_rot_axis, f_rot_first, f_rot_second, f_rot_point1, f_rot_point2, f_rot_point3 (Slot), f_rot_angle (Angle); ok / cancel; activate to redefine",
+            data: "FeatureKind::Rotation(Rotation { mode: RotationMode, axis: Option<Reference>, angle, elements: Vec<Reference> })",
+            kernel: "kangal_kernel::transform::Transform::rotation; Solid::transformed",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::rotation_about_an_edge_a_sketch_line_and_a_cylinder_axis",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::rotation_by_three_points_turns_about_the_second",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::rotation_by_two_elements_takes_the_first_to_the_second",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::transformations_save_and_open",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::failures_are_explained_in_words",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "part_symmetry",
+        summary: en("Replaces the whole solid of the body by its mirror image in a plane, its image through a point, or its image turned half a turn about a line."),
+        when: en("To flip a body to the other side of a plane, or to make the left-hand part from the right-hand one."),
+        steps: &[
+            en("Click Symmetry (TRANSFORM group); the dialog opens at once."),
+            en("Click the reference: a plane or planar face, a vertex or a sketch point, a straight edge or a sketch line. The Type row says what it gives."),
+            en("Press OK or Cancel."),
+        ],
+        inputs: &[
+            en("Type: shown, given by the reference (mirror in a plane, symmetry about a point, half turn about a line)."),
+            en("Element: read-only, the body that moves (the body in work, or the transformation's body when redefined)."),
+            en("Reference: a selection box."),
+        ],
+        creates: en("A Symmetry feature at the end of the body; the faces keep their names. One undo step."),
+        shortcuts: en("Double-click the feature in the tree to change it."),
+        tips: en("The body is moved, not copied; to keep both halves, use Mirror."),
+        dev: Dev {
+            code: "commands::body_transform::BodyTransform (Kind::Symmetry); transformation::Geometry::symmetry",
+            files: FILES,
+            events: "run; click / click_sub / click_sketch_element (SelFilter::SymmetryElement); set_field f_sym_reference (Slot); ok / cancel; activate to redefine",
+            data: "FeatureKind::Symmetry(Symmetry { reference: Reference })",
+            kernel: "kangal_kernel::transform::Transform::{mirror, point_symmetry, rotation}; Solid::transformed (mirrors reverse the loops)",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::symmetry_in_a_plane_about_a_vertex_and_about_a_line",
+                "crates/kangal-commands/tests/part/session_transform_tests.rs::transformations_save_and_open",
+                "crates/kangal-app/src/app_transform_tests.rs::symmetry_takes_a_sketch_line_clicked_in_the_view",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "part_scaling",
+        summary: en("Scales the whole solid of the body: uniformly about a point, or along the normal of a plane with the plane fixed."),
+        when: en("To resize a part by a factor (shrinkage allowance, a scale model) or to stretch it in one direction."),
+        steps: &[
+            en("Click Scaling (TRANSFORM group, in the transformations); the dialog opens at once."),
+            en("Click the reference: a point, a vertex, an axis system's origin (uniform), or a plane, a planar face, an axis system's plane (along its normal). Set the Ratio; the preview shows the scaled body. Press OK."),
+        ],
+        inputs: &[
+            en("Element: read-only, the body that moves (the body in work, or the transformation's body when redefined)."),
+            en("Reference: a selection box."),
+            en("Ratio: greater than 0 (1 leaves the body as it is)."),
+            en("Size along the normal (a plane), Longest side (a point): how long the scaled body is there. Type the size you want and the Ratio follows; the ratio is what the feature keeps, so a later change of the body scales with it."),
+            en("Note: why the values make no scaling."),
+        ],
+        creates: en("A Scaling feature at the end of the body; the faces keep their names. One undo step."),
+        shortcuts: en("Double-click the feature in the tree to change it."),
+        tips: en("Uniform scaling keeps every surface. Along a plane's normal, a cylinder or cone stays one only when its axis is along the normal, and spheres and tori never do: such a body is refused with the face named (the kernel holds analytic surfaces only)."),
+        dev: Dev {
+            code: "commands::body_transform::BodyTransform (Kind::Scaling); transformation::{scaling_of, scale_body}",
+            files: &[
+                "crates/kangal-cmd-part/src/commands/body_transform.rs",
+                "crates/kangal-cmd-part/src/commands/scaling_size.rs",
+                "crates/kangal-model/src/transformation.rs",
+                "crates/kangal-geom/src/transform.rs",
+            ],
+            events: "run; click / click_sub / click_frame (SelFilter::ScalingReference); set_field f_scale_reference (Slot), f_scale_ratio (Number), f_scale_size_normal / f_scale_size_longest (Length); ok / cancel; activate to redefine",
+            data: "FeatureKind::Scaling(Scaling { reference: Reference, ratio })",
+            kernel: "kangal_kernel::transform::Scaling::{uniform, about_plane}; Solid::scaled",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_axis_system_and_scaling_tests.rs::uniform_scaling_about_a_point_multiplies_the_volume_by_the_cube_and_keeps_names",
+                "crates/kangal-commands/tests/part/session_axis_system_and_scaling_tests.rs::a_wanted_size_sets_the_ratio",
+                "crates/kangal-commands/tests/part/session_axis_system_and_scaling_tests.rs::scaling_along_a_plane_normal_stretches_a_box_and_keeps_a_cylinder_along_it",
+                "crates/kangal-commands/tests/part/session_axis_system_and_scaling_tests.rs::scaling_a_cylinder_across_its_axis_is_refused_with_the_face_named",
+                "crates/kangal-app/src/app_axis_system_and_user_pattern_tests.rs::scaling_from_the_ribbon_about_a_plane_clicked_in_the_tree",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "part_axis_to_axis",
+        summary: en("Moves the whole solid of the body from one axis system to another: what lies at the reference's origin along its axes goes to the target's origin along the target's axes."),
+        when: en("To place a part drawn about the part origin onto a mounting frame, or to move it between two frames that later edits may move."),
+        steps: &[
+            en("Click Axis To Axis (TRANSFORM group, in the transformations); the Reference box waits."),
+            en("Click the reference axis system (in the tree, or one of its arrows or planes in the view); a click on the part origin's axes takes the part origin. The Target box waits next: click the target axis system. The preview shows the moved body. Press OK."),
+        ],
+        inputs: &[
+            en("Element: read-only, the body that moves."),
+            en("Reference: the axis system the body is placed by (empty: none yet)."),
+            en("Target: the axis system the body goes to."),
+            en("Note: why the values make no transformation (a pick that is no axis system, a target made after the feature)."),
+        ],
+        creates: en("An Axis To Axis feature at the end of the body; the faces keep their names, and the body follows both axis systems when they are edited. One undo step."),
+        shortcuts: en("Double-click the feature in the tree to change it."),
+        tips: en("A left-handed axis system is taken as its right-handed frame (X, Y and X cross Y): the move is always rigid, never a mirror."),
+        dev: Dev {
+            code: "commands::body_transform::BodyTransform (Kind::AxisToAxis); transformation::{frame_of, frame_to_frame}",
+            files: FILES,
+            events: "run; click / click_frame (SelFilter::AxisSystem); set_field f_a2a_reference, f_a2a_target (Slot); ok / cancel; activate to redefine",
+            data: "FeatureKind::AxisToAxis(AxisToAxis { reference: Reference, target: Reference })",
+            kernel: "kangal_kernel::transform::Transform::from_parts; Solid::transformed",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_affinity_and_multi_pad_tests.rs::axis_to_axis_moves_the_flange_onto_a_turned_axis_system_and_follows_it",
+                "crates/kangal-commands/tests/part/session_affinity_and_multi_pad_tests.rs::the_target_axis_system_lists_axis_to_axis_among_its_users",
+            ],
+            notes: &["docs/design/transform.md", "docs/design/axis-to-axis-affinity.md"],
+        },
+    },
+    ToolHelp {
+        id: "part_affinity",
+        summary: en("Scales the whole solid of the body by a separate ratio along X, Y and Z of a frame: an origin, a plane holding X and Y, and the X direction in it."),
+        when: en("To stretch a part differently in each direction: a shrinkage allowance per direction, a family of parts with one length changed."),
+        steps: &[
+            en("Click Affinity (TRANSFORM group, in the transformations); the dialog opens at once with the part origin's frame and ratios of 1."),
+            en("Optionally click the origin (a point or vertex), the XY plane (a plane or planar face) and the X axis (a line or straight edge; it is projected into the plane). Set the X, Y and Z ratios; the preview shows the result. Press OK."),
+        ],
+        inputs: &[
+            en("Element: read-only, the body that changes."),
+            en("Origin: a point (empty: the part origin)."),
+            en("XY plane: a plane (empty: the part's XY plane)."),
+            en("X axis: a direction in that plane (empty: the plane's own X)."),
+            en("Ratio X, Ratio Y, Ratio Z: greater than 0; 1 leaves that direction as it is."),
+            en("Note: why the values make no affinity."),
+        ],
+        creates: en("An Affinity feature at the end of the body; the faces keep their names, and the ratios are parameters. One undo step."),
+        shortcuts: en("Double-click the feature in the tree to change it."),
+        tips: en("The body is scaled uniformly by the shared part of the ratios and then along each axis whose ratio differs. A cylinder or cone stays one only when the two ratios across its axis are equal (a round boss on the XY plane with X equal to Y); a sphere, torus or slanted cylinder that would turn into an ellipsoid or an elliptic cylinder is refused with the face named, as the kernel holds analytic surfaces only."),
+        dev: Dev {
+            code: "commands::body_transform::BodyTransform (Kind::Affinity); transformation::{affinity_frame, affinity_steps, affine_body}",
+            files: FILES,
+            events: "run; click / click_sub (point, plane, line); set_field f_aff_origin, f_aff_plane, f_aff_axis (Slot), f_aff_x, f_aff_y, f_aff_z (Number); ok / cancel; activate to redefine",
+            data: "FeatureKind::Affinity(Affinity { origin, plane, axis: Option<Reference>, ratios: [f64; 3] })",
+            kernel: "kangal_kernel::transform::Scaling::{uniform, along}; Solid::scaled",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_affinity_and_multi_pad_tests.rs::affinity_with_equal_x_and_y_keeps_the_boss_and_bore_round",
+                "crates/kangal-commands/tests/part/session_affinity_and_multi_pad_tests.rs::affinity_across_the_bore_is_refused_with_the_face_named_and_a_turned_frame_works",
+            ],
+            notes: &["docs/design/transform.md", "docs/design/axis-to-axis-affinity.md"],
+        },
+    },
+];

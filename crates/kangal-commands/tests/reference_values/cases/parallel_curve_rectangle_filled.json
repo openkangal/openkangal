@@ -1,0 +1,44 @@
+{
+  "description": "Parallel Curve at 5 on xy of a rectangle 40 x 20, filled to measure it: 50 x 30 (1500) when the offset goes out with sharp corners, 30 x 10 (300) when it goes in.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "parallel_curve",
+      "curve": 0,
+      "support": "xy",
+      "distance": 5
+    },
+    {
+      "op": "fill",
+      "boundary": [
+        1
+      ]
+    }
+  ],
+  "measure": "last"
+}

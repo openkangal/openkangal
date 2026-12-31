@@ -1,0 +1,55 @@
+{
+  "area": 9235.69905155274,
+  "case": "q10_step_block_hole",
+  "cog": [
+    30.1227182947013,
+    20.0629037827981,
+    0.219332945992562
+  ],
+  "counts": {
+    "edges": 17,
+    "faces": 9,
+    "vertices": 10
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Sketch.2",
+      "op": "sketch",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Pocket.1",
+      "op": "pocket",
+      "status": "ok",
+      "step": 3
+    },
+    {
+      "message": "",
+      "name": "EdgeFillet.1",
+      "op": "fillet",
+      "status": "ok",
+      "step": 4
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 45834.8673793324
+}

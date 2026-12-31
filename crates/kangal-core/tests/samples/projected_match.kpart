@@ -1,0 +1,703 @@
+{
+  "document": {
+    "counters": {
+      "Control Points": 1,
+      "Geometrical Set": 1,
+      "Match Surface": 2,
+      "Multi-sections Surface": 2,
+      "Point": 16,
+      "Rebuild": 2,
+      "Spline": 4
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 10.0,
+              "y": 0.0,
+              "z": 2.0
+            }
+          }
+        },
+        "name": "Point.2"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 0.0,
+              "z": 1.0
+            }
+          }
+        },
+        "name": "Point.3"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.4"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 15.0,
+              "z": 3.0
+            }
+          }
+        },
+        "name": "Point.5"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 10.0,
+              "y": 15.0,
+              "z": 5.0
+            }
+          }
+        },
+        "name": "Point.6"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 15.0,
+              "z": 4.0
+            }
+          }
+        },
+        "name": "Point.7"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 15.0,
+              "z": 3.0
+            }
+          }
+        },
+        "name": "Point.8"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 30.0,
+              "z": 1.0
+            }
+          }
+        },
+        "name": "Point.9"
+      },
+      {
+        "hidden": false,
+        "id": 17,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 10.0,
+              "y": 30.0,
+              "z": 3.0
+            }
+          }
+        },
+        "name": "Point.10"
+      },
+      {
+        "hidden": false,
+        "id": 18,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 30.0,
+              "z": 2.0
+            }
+          }
+        },
+        "name": "Point.11"
+      },
+      {
+        "hidden": false,
+        "id": 19,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 30.0,
+              "z": 1.0
+            }
+          }
+        },
+        "name": "Point.12"
+      },
+      {
+        "hidden": false,
+        "id": 24,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 45.0,
+              "z": -4.0
+            }
+          }
+        },
+        "name": "Point.13"
+      },
+      {
+        "hidden": false,
+        "id": 25,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 10.0,
+              "y": 45.0,
+              "z": -2.0
+            }
+          }
+        },
+        "name": "Point.14"
+      },
+      {
+        "hidden": false,
+        "id": 26,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 45.0,
+              "z": -3.0
+            }
+          }
+        },
+        "name": "Point.15"
+      },
+      {
+        "hidden": false,
+        "id": 27,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 45.0,
+              "z": -4.0
+            }
+          }
+        },
+        "name": "Point.16"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 5
+              },
+              {
+                "Plane": 6
+              },
+              {
+                "Plane": 7
+              },
+              {
+                "Plane": 8
+              }
+            ]
+          }
+        },
+        "name": "Spline.1"
+      },
+      {
+        "hidden": false,
+        "id": 15,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 11
+              },
+              {
+                "Plane": 12
+              },
+              {
+                "Plane": 13
+              },
+              {
+                "Plane": 14
+              }
+            ]
+          }
+        },
+        "name": "Spline.2"
+      },
+      {
+        "hidden": false,
+        "id": 20,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 16
+              },
+              {
+                "Plane": 17
+              },
+              {
+                "Plane": 18
+              },
+              {
+                "Plane": 19
+              }
+            ]
+          }
+        },
+        "name": "Spline.3"
+      },
+      {
+        "hidden": false,
+        "id": 21,
+        "kind": {
+          "MultiSectionsSurface": {
+            "coupling": "Ratio",
+            "sections": [
+              {
+                "curve": {
+                  "Plane": 10
+                },
+                "reversed": false
+              },
+              {
+                "curve": {
+                  "Plane": 15
+                },
+                "reversed": false
+              },
+              {
+                "curve": {
+                  "Plane": 20
+                },
+                "reversed": false
+              }
+            ]
+          }
+        },
+        "name": "Multi-sections Surface.1"
+      },
+      {
+        "hidden": false,
+        "id": 22,
+        "kind": {
+          "Rebuild": {
+            "count": [
+              6,
+              5
+            ],
+            "degree": [
+              3,
+              3
+            ],
+            "element": {
+              "Plane": 21
+            },
+            "pins": [
+              "Position",
+              "Position"
+            ]
+          }
+        },
+        "name": "Rebuild.1"
+      },
+      {
+        "hidden": false,
+        "id": 23,
+        "kind": {
+          "ControlPoints": {
+            "edits": [
+              {
+                "distance": 3.0,
+                "index": [
+                  2,
+                  2
+                ],
+                "law": "Bell",
+                "mode": "Normal",
+                "radius": 2,
+                "vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ],
+            "element": {
+              "Plane": 22
+            },
+            "net": [
+              6,
+              5
+            ]
+          }
+        },
+        "name": "Control Points.1"
+      },
+      {
+        "hidden": false,
+        "id": 28,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 24
+              },
+              {
+                "Plane": 25
+              },
+              {
+                "Plane": 26
+              },
+              {
+                "Plane": 27
+              }
+            ]
+          }
+        },
+        "name": "Spline.4"
+      },
+      {
+        "hidden": false,
+        "id": 29,
+        "kind": {
+          "MultiSectionsSurface": {
+            "coupling": "Ratio",
+            "sections": [
+              {
+                "curve": {
+                  "Plane": 20
+                },
+                "reversed": false
+              },
+              {
+                "curve": {
+                  "Plane": 28
+                },
+                "reversed": false
+              }
+            ]
+          }
+        },
+        "name": "Multi-sections Surface.2"
+      },
+      {
+        "hidden": false,
+        "id": 30,
+        "kind": {
+          "Rebuild": {
+            "count": [
+              6,
+              5
+            ],
+            "degree": [
+              3,
+              3
+            ],
+            "element": {
+              "Plane": 29
+            },
+            "pins": [
+              "Position",
+              "Position"
+            ]
+          }
+        },
+        "name": "Rebuild.2"
+      },
+      {
+        "hidden": false,
+        "id": 31,
+        "kind": {
+          "MatchSurface": {
+            "edge": {
+              "Sub": {
+                "Edge": {
+                  "faces": [
+                    {
+                      "element": 1,
+                      "feature": 30,
+                      "role": "Side"
+                    }
+                  ],
+                  "k": 2,
+                  "seen": {
+                    "alike": 4,
+                    "at": [
+                      14.917274,
+                      30.0,
+                      2.691657
+                    ],
+                    "kind": "Curve",
+                    "of": 4,
+                    "size": 30.341848
+                  }
+                }
+              }
+            },
+            "order": "G2",
+            "target": {
+              "Sub": {
+                "Edge": {
+                  "faces": [
+                    {
+                      "element": 1,
+                      "feature": 23,
+                      "role": "Side"
+                    }
+                  ],
+                  "k": 3,
+                  "seen": {
+                    "alike": 4,
+                    "at": [
+                      14.917274,
+                      30.0,
+                      2.691657
+                    ],
+                    "kind": "Curve",
+                    "of": 4,
+                    "size": 30.341848
+                  }
+                }
+              }
+            }
+          }
+        },
+        "name": "Match Surface.1"
+      },
+      {
+        "hidden": false,
+        "id": 32,
+        "kind": {
+          "MatchSurface": {
+            "edge": {
+              "Sub": {
+                "Edge": {
+                  "faces": [
+                    {
+                      "element": 1,
+                      "feature": 30,
+                      "role": "Side"
+                    }
+                  ],
+                  "k": 2,
+                  "seen": {
+                    "alike": 4,
+                    "at": [
+                      14.917274,
+                      30.0,
+                      2.691657
+                    ],
+                    "kind": "Curve",
+                    "of": 4,
+                    "size": 30.341848
+                  }
+                }
+              }
+            },
+            "order": "G2",
+            "project_ends": true,
+            "target": {
+              "Sub": {
+                "Edge": {
+                  "faces": [
+                    {
+                      "element": 1,
+                      "feature": 23,
+                      "role": "Side"
+                    }
+                  ],
+                  "k": 3,
+                  "seen": {
+                    "alike": 4,
+                    "at": [
+                      14.917274,
+                      30.0,
+                      2.691657
+                    ],
+                    "kind": "Curve",
+                    "of": 4,
+                    "size": 30.341848
+                  }
+                }
+              }
+            }
+          }
+        },
+        "name": "Match Surface.2"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 33
+  },
+  "format": "kpart",
+  "id": "63e6babb-94df-462e-a9b6-68c7ff19653c",
+  "modified": "2026-12-17T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

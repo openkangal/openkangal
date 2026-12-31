@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Web build entry point. From this directory: trunk serve --release -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenKangal</title>
+    <meta name="description" content="OpenKangal: an open-source, parametric CAD program in the browser." />
+    <meta name="theme-color" content="#25282E" />
+    <!-- The logo (assets/logo/). -->
+    <link data-trunk rel="icon" type="image/png" sizes="32x32" href="../../assets/logo/png/openkangal-icon-32.png" />
+    <link data-trunk rel="copy-file" href="../../assets/logo/png/openkangal-icon-256.png" />
+    <link data-trunk rel="rust" href="Cargo.toml" data-bin="openkangal" />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1018; }
+      /* The canvas covers the placeholder as soon as the first frame is drawn;
+         until then (the download and start-up of the wasm) the icon shows. */
+      canvas { display: block; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+      #loading { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; }
+      #loading img { width: min(40vw, 160px); height: auto; }
+    </style>
+  </head>
+  <body>
+    <div id="loading" aria-hidden="true">
+      <img src="openkangal-icon-256.png" alt="" />
+    </div>
+    <canvas id="canvas"></canvas>
+  </body>
+</html>

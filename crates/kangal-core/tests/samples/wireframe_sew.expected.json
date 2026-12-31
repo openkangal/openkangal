@@ -1,0 +1,84 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "SewSurface.1",
+      "SewSurface"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "3D Curve Offset.1",
+      "CurveOffset3D"
+    ],
+    [
+      "Spiral.1",
+      "Spiral"
+    ],
+    [
+      "Extremum Polar.1",
+      "ExtremumPolar"
+    ],
+    [
+      "Extremum.1",
+      "Extremum"
+    ],
+    [
+      "Revolute.1",
+      "SurfaceRevolve"
+    ]
+  ],
+  "name": "Part1",
+  "points": 2,
+  "sheets": 1,
+  "sketch_elements": {
+    "Sketch.1": 3,
+    "Sketch.2": 4,
+    "Sketch.3": 2
+  },
+  "solids": 1,
+  "volume": 64845.972622385416,
+  "wires": 2
+}

@@ -1,0 +1,85 @@
+[package]
+name = "kangal-commands"
+description = "OpenKangal commands: the dialogs and drawing tools, the modules that register them with their ribbon places, texts and tool help. Above kangal-core; no GUI, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-core = { path = "../kangal-core" }
+# The commands of the workbenches.
+kangal-cmd-base = { path = "../kangal-cmd-base" }
+kangal-cmd-sketch = { path = "../kangal-cmd-sketch" }
+kangal-cmd-part = { path = "../kangal-cmd-part", optional = true }
+kangal-cmd-surface = { path = "../kangal-cmd-surface", optional = true }
+kangal-cmd-assembly = { path = "../kangal-cmd-assembly", optional = true }
+kangal-cmd-drafting = { path = "../kangal-cmd-drafting", optional = true }
+kangal-cmd-analysis = { path = "../kangal-cmd-analysis", optional = true }
+kangal-cmd-texture = { path = "../kangal-cmd-texture", optional = true }
+kangal-cmd-composite = { path = "../kangal-cmd-composite", optional = true }
+kangal-cmd-make = { path = "../kangal-cmd-make", optional = true }
+# Design graphs: above analysis.
+kangal-cmd-graph = { path = "../kangal-cmd-graph", optional = true }
+kangal-cmd-general = { path = "../kangal-cmd-general" }
+# Macros: their language and functions.
+kangal-macro = { path = "../kangal-macro" }
+
+[dev-dependencies]
+kangal-script = { path = "../kangal-script" }
+# The case an analysis hands over is looked at (tests/analysis).
+kangal-analysis = { path = "../kangal-analysis" }
+kangal-handcalc = { path = "../kangal-handcalc" }
+# A recorded sound is written and judged (tests/analysis).
+kangal-sound = { path = "../kangal-sound" }
+# A study over the border to a worker and back.
+kangal-simjob = { path = "../kangal-simjob" }
+kangal-matdata = { path = "../kangal-matdata" }
+# Seen by the tests only: the parts under the commands.
+kangal-base = { path = "../kangal-base" }
+kangal-kernel = { path = "../kangal-kernel" }
+kangal-solve = { path = "../kangal-solve" }
+kangal-artisan = { path = "../kangal-artisan" }
+kangal-implicit = { path = "../kangal-implicit" }
+kangal-mesh = { path = "../kangal-mesh" }
+kangal-motion = { path = "../kangal-motion" }
+kangal-condensed = { path = "../kangal-condensed" }
+kangal-paths = { path = "../kangal-paths" }
+kangal-vault = { path = "../kangal-vault" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+glam.workspace = true
+serde_json.workspace = true
+log = { version = "0.4", features = ["kv"] }
+
+[features]
+# The workbenches of the program. The sketcher and what every workbench has
+# (files, tree, measuring) are always there; surfaces and textures start from
+# the sketches and planes that `part` brings. A program without a workbench
+# opens documents that use it: the core holds, builds and saves their
+# features; only their dialogs are missing (docs/DEVELOPING.md, "Small builds").
+default = ["all"]
+all = ["part", "surface", "assembly", "drafting", "analysis", "texture", "graph", "composite", "make"]
+part = ["dep:kangal-cmd-part"]
+surface = ["part", "dep:kangal-cmd-surface"]
+assembly = ["dep:kangal-cmd-assembly"]
+drafting = ["dep:kangal-cmd-drafting"]
+analysis = ["dep:kangal-cmd-analysis"]
+texture = ["part", "dep:kangal-cmd-texture"]
+graph = ["analysis", "dep:kangal-cmd-graph"]
+# Plies are laid on surfaces.
+composite = ["surface", "dep:kangal-cmd-composite"]
+# A body against the ways of making it.
+make = ["part", "dep:kangal-cmd-make"]
+# Tests that take more than about 20 s each (ignored without it):
+# cargo test --workspace --features kangal-kernel/slow-tests,kangal-commands/slow-tests
+slow-tests = []
+# The timings (tests/timings), by hand only.
+timings = []
+
+[[test]]
+name = "timings"
+path = "tests/timings/main.rs"
+required-features = ["timings"]

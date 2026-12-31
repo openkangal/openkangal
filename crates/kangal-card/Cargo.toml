@@ -1,0 +1,27 @@
+[package]
+name = "kangal-card"
+description = "OpenKangal: large sparse systems solved on the graphics card in single precision, for the solvers to correct in double."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-linsolve = { path = "../kangal-linsolve" }
+
+# In a browser nothing may wait for the card, which the solvers here do: there
+# the crate has no backend yet.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# The version and the interfaces of the window (MIT OR Apache-2.0).
+wgpu = { version = "30.0", default-features = false, features = ["std", "wgsl", "dx12", "vulkan", "metal"] }
+bytemuck = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+kangal-limits = { path = "../kangal-limits" }
+kangal-fe = { path = "../kangal-fe" }
+kangal-field = { path = "../kangal-field" }
+kangal-flow = { path = "../kangal-flow" }
+glam = { workspace = true }

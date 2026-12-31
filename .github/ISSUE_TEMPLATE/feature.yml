@@ -1,0 +1,33 @@
+name: Feature
+description: A tool or an improvement you would like to see.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: The task you are trying to get done, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: Which command, which inputs, what result. Check docs/TOOLS.md and docs/BACKLOG.md first: it may be there or noted already.
+  - type: dropdown
+    id: whom
+    attributes:
+      label: Who needs it?
+      description: Helps to decide between the program, a plugin and a macro. Each answer is fine.
+      options:
+        - People in many trades
+        - Everybody in one trade
+        - One kind of product, one firm or one competition
+        - I do not know
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today instead?
+  - type: markdown
+    attributes:
+      value: Wishes are looked at in turn.

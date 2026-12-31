@@ -1,0 +1,380 @@
+{
+  "document": {
+    "counters": {
+      "Corner": 1,
+      "Deform": 1,
+      "Extrude": 2,
+      "Geometrical Set": 1,
+      "Point": 5,
+      "Sketch": 2,
+      "Spline": 1,
+      "Untrim": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -10.0,
+                      0.0
+                    ],
+                    "b": [
+                      10.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Plane": 2
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": -70.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": -35.0,
+              "y": 30.0,
+              "z": 6.0
+            }
+          }
+        },
+        "name": "Point.2"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 36.0,
+              "z": 9.0
+            }
+          }
+        },
+        "name": "Point.3"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 35.0,
+              "y": 30.0,
+              "z": 6.0
+            }
+          }
+        },
+        "name": "Point.4"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 70.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.5"
+      },
+      {
+        "hidden": false,
+        "id": 17,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      60.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      60.0,
+                      0.0
+                    ],
+                    "b": [
+                      60.0,
+                      40.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 3,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.2"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "SurfaceExtrude": {
+            "first": 120.0,
+            "mirrored": false,
+            "reversed": false,
+            "second": 0.0,
+            "sketch": 5
+          }
+        },
+        "name": "Extrude.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Deform": {
+            "angle": 0.7853981633974483,
+            "distance": 5.0,
+            "element": {
+              "Plane": 7
+            },
+            "factor": 0.8,
+            "from_middle": false,
+            "kind": "Bend",
+            "radius": 30.0,
+            "reversed": false,
+            "to_ends": true
+          }
+        },
+        "name": "Deform.1"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 9
+              },
+              {
+                "Plane": 10
+              },
+              {
+                "Plane": 11
+              },
+              {
+                "Plane": 12
+              },
+              {
+                "Plane": 13
+              }
+            ]
+          }
+        },
+        "name": "Spline.1"
+      },
+      {
+        "hidden": false,
+        "id": 15,
+        "kind": {
+          "SurfaceExtrude": {
+            "curves": [
+              {
+                "Plane": 14
+              }
+            ],
+            "direction": {
+              "Plane": 1
+            },
+            "first": 20.0,
+            "mirrored": false,
+            "reversed": false,
+            "second": 0.0
+          }
+        },
+        "name": "Extrude.2"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "Untrim": {
+            "element": {
+              "Plane": 15
+            },
+            "holes_only": false
+          }
+        },
+        "name": "Untrim.1"
+      },
+      {
+        "hidden": false,
+        "id": 18,
+        "kind": {
+          "Corner": {
+            "first": {
+              "Plane": 17
+            },
+            "radius": 5.0,
+            "solution": 0,
+            "trim_first": true,
+            "trim_second": true
+          }
+        },
+        "name": "Corner.1"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 19
+  },
+  "format": "kpart",
+  "id": "bd3e0732-380b-4942-91c9-df60a8ee9a25",
+  "modified": "2026-12-24T18:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

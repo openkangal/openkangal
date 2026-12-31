@@ -1,0 +1,41 @@
+{
+  "area": 2749.13708498985,
+  "case": "chamfer_one_edge",
+  "cog": [
+    20.0,
+    10.0942760942761,
+    4.95622895622896
+  ],
+  "counts": {
+    "edges": 15,
+    "faces": 7,
+    "vertices": 10
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Chamfer.1",
+      "op": "chamfer",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 7920.0
+}

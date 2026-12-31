@@ -1,0 +1,25 @@
+// openkangal macro 1
+// The block of stock a part is milled from
+// Select a feature of the body first; else it is the first body.
+let more = ask("Allowance on each side", 2, 0);
+let step = ask("Round the block up to", 5, 0.001);
+let density = ask("Density, if the part has no material (kg/m3)", 2700, 1);
+let of = nil;
+for f in selected() { if of == nil && f.solid != nil { of = f; } }
+for f in features() { if of == nil && f.solid != nil { of = f; } }
+if of == nil { fail("the part has no solid"); }
+
+let m = measure(of);
+let size = [];
+let stock = 1;
+for i in 0..3 {
+    let needed = m.high[i] - m.low[i] + 2 * more;
+    // A hair less, so that 50 stays 50.
+    let rounded = ceil(needed / step - 0.000001) * step;
+    size.push(rounded);
+    stock *= rounded;
+}
+if m.mass != nil { density = m.mass / m.volume * 1000000000; }
+print(`block ${size[0]} x ${size[1]} x ${size[2]} mm for ${of.solid.name}`);
+print(`stock ${fixed(stock * density / 1000000000, 3)} kg, part ${fixed(m.volume * density / 1000000000, 3)} kg, ` +
+      `${fixed(100 * (1 - m.volume / stock), 0)} % becomes chips`);

@@ -1,0 +1,19 @@
+[package]
+name = "kangal-implicit"
+description = "OpenKangal implicit modelling kernel: signed distance expressions, tape evaluators (point, batch, interval, gradient), octree search and a Surface Nets preview mesher. Pure Rust, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+# JSON of expressions (versioned op names); already in the workspace.
+serde_json.workspace = true
+# The B-rep distance leaf.
+kangal-geom = { path = "../kangal-geom" }
+# Stored voxel grids as leaves.
+kangal-voxel = { path = "../kangal-voxel" }

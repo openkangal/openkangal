@@ -1,0 +1,306 @@
+{
+  "document": {
+    "counters": {
+      "Geometrical Set": 1,
+      "Helix": 2,
+      "Line": 1,
+      "Point": 6,
+      "Spline": 2
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 10.0
+            }
+          }
+        },
+        "name": "Point.2"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "RefLine": {
+            "PointPoint": {
+              "end": 0.0,
+              "first": {
+                "Plane": 5
+              },
+              "second": {
+                "Plane": 6
+              },
+              "start": 0.0
+            }
+          }
+        },
+        "name": "Line.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 8.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.3"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 20.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.4"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 15.0,
+              "y": 30.0,
+              "z": 6.0
+            }
+          }
+        },
+        "name": "Point.5"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 20.0,
+              "z": 2.0
+            }
+          }
+        },
+        "name": "Point.6"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "Helix": {
+            "axis": {
+              "Plane": 7
+            },
+            "clockwise": false,
+            "height": 12.0,
+            "inward": false,
+            "kind": "HeightPitch",
+            "pitch": 3.0,
+            "revolutions": 10.0,
+            "start": {
+              "Plane": 8
+            },
+            "start_angle": 0.0,
+            "taper": 0.0
+          }
+        },
+        "name": "Helix.1"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "Helix": {
+            "axis": {
+              "Plane": 7
+            },
+            "clockwise": true,
+            "height": 12.0,
+            "inward": false,
+            "kind": "HeightPitch",
+            "pitch": 3.0,
+            "revolutions": 10.0,
+            "start": {
+              "Plane": 8
+            },
+            "start_angle": 0.0,
+            "taper": 0.08
+          }
+        },
+        "name": "Helix.2"
+      },
+      {
+        "hidden": false,
+        "id": 15,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 12
+              },
+              {
+                "Plane": 13
+              },
+              {
+                "Plane": 14
+              }
+            ]
+          }
+        },
+        "name": "Spline.1"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "Spline": {
+            "closed": true,
+            "points": [
+              {
+                "Plane": 12
+              },
+              {
+                "Plane": 13
+              },
+              {
+                "Plane": 14
+              }
+            ]
+          }
+        },
+        "name": "Spline.2"
+      }
+    ],
+    "name": "helices and splines",
+    "next_id": 17
+  },
+  "format": "kpart",
+  "id": "f1090a52-e5d8-4de4-a52d-0ea77562f22f",
+  "modified": "2026-12-10T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

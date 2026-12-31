@@ -1,0 +1,218 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! The part of module `assembly` that adds up the tolerances of a gap
+//! (docs/design/tolerance-chain.md).
+
+use crate::commands::tolerance_chain::ToleranceChain;
+use crate::registry::{Cmd, Registrar};
+use crate::workbench::WorkbenchId::Assembly as ASM;
+
+pub(super) fn register(r: &mut Registrar) {
+    r.command(
+        Cmd::new("asm_tolerance_chain")
+            .on(ASM)
+            .create(|_| Box::new(ToleranceChain::new())),
+    );
+    r.item("tb_space_analysis", 38, "asm_tolerance_chain");
+    r.help(crate::help::tolerance_chain::ENTRIES);
+    r.strings(TEXT);
+}
+
+const TEXT: &[(&str, &str, &str)] = &[
+    ("asm_tolerance_chain", "Tolerance Chain", ""),
+    ("asm_tolerance_chain_title", "Tolerance Chain", ""),
+    (
+        "prompt_chain_gap",
+        "Select the two faces of the gap, or type the sizes into the table",
+        "",
+    ),
+    (
+        "prompt_chain_size",
+        "Select the two faces of each size, on the way from one side of the gap to the other",
+        "",
+    ),
+    ("f_chain_gap_from", "Gap from", ""),
+    ("f_chain_gap_to", "Gap to", ""),
+    ("f_chain_measure", "Measured is", ""),
+    ("chain_distance", "the distance", ""),
+    ("chain_angle", "the angle", ""),
+    ("f_chain_model", "Gap in the model", ""),
+    ("f_chain_general", "General tolerance \u{b1}", ""),
+    (
+        "f_chain_general_help",
+        "For every length of the parts that carries no tolerance of its own. Empty: only sizes with a tolerance count. Read by Find the Chain",
+        "",
+    ),
+    ("f_chain_zone", "Zone of flat faces", ""),
+    (
+        "f_chain_zone_help",
+        "How wide the zone is that the flat faces held by constraints lie in: they shift by half of it and lean by the whole of it over the width they touch on. Empty: they are exact. Read by Find the Chain",
+        "",
+    ),
+    ("f_chain_find", "Find the Chain", ""),
+    (
+        "f_chain_find_help",
+        "Takes the sizes from the sketches, holes and constraints themselves: each part is made again with each size a little smaller and larger. Works round corners and with angles",
+        "",
+    ),
+    ("f_chain_found", "Found", ""),
+    ("f_chain_play", "In round joints with room", ""),
+    ("chain_play_none", "the parts lie in the middle", ""),
+    ("chain_play_full", "the parts are pushed to the bad side", ""),
+    (
+        "f_chain_play_help",
+        "A pin that is smaller than its hole can shift and lean in it, as far as the length on which the two touch lets it",
+        "",
+    ),
+    ("f_chain_size_from", "Take a size from", ""),
+    ("f_chain_size_to", "Take a size to", ""),
+    (
+        "f_chain_size_help",
+        "The size between two faces becomes a row of the table. Going from the first face of the gap to the second, a step forward widens the gap and a step back narrows it",
+        "",
+    ),
+    ("f_chain_sizes", "Sizes of the chain", ""),
+    (
+        "f_chain_sizes_help",
+        "Tolerance: 0.1 is plus-minus, +0.2 -0.1 are deviations, H7 or g6 is a class of ISO 286. A size can be an angle: 30 deg. A table can be pasted: name, + or - or a factor, size, tolerance",
+        "",
+    ),
+    ("f_chain_add", "Add a Size", ""),
+    ("f_chain_remove", "Remove", ""),
+    ("f_chain_clear", "Empty the Table", ""),
+    ("f_chain_least", "Gap wanted at least", ""),
+    ("f_chain_greatest", "Gap wanted at most", ""),
+    ("f_chain_nominal", "Nominal gap", ""),
+    ("f_chain_worst", "Worst case", ""),
+    ("f_chain_likely", "Likely", ""),
+    (
+        "f_chain_likely_help",
+        "The root of the sum of the squares: about 27 of 10 000 products lie outside, if the sizes are independent and centred between their limits",
+        "",
+    ),
+    ("f_chain_drawn", "Drawn at random", ""),
+    ("f_chain_bent", "Straight line", ""),
+    ("f_chain_rests", "Rests on", ""),
+    ("f_chain_share_by", "Share the wanted gap by", ""),
+    ("chain_share_worst", "the worst case", ""),
+    ("chain_share_likely", "the likely spread", ""),
+    ("f_chain_share", "Propose Tolerances", ""),
+    (
+        "f_chain_share_help",
+        "Shares what the gap may be off over the sizes with even effort: a size with a large effect gets less, a large size more. No prices are behind it",
+        "",
+    ),
+    ("f_chain_share_take", "Take the Proposed", ""),
+    ("f_chain_save", "Export Table", ""),
+    ("chain_col_name", "Name", ""),
+    ("chain_col_way", "Effect", ""),
+    ("chain_col_size", "Size", ""),
+    ("chain_col_tolerance", "Tolerance", ""),
+    ("chain_col_upper", "Upper deviation", ""),
+    ("chain_col_lower", "Lower deviation", ""),
+    ("chain_col_made", "Parts lie", ""),
+    ("chain_col_share", "Share", ""),
+    ("chain_col_proposed", "Proposed \u{b1}", ""),
+    ("chain_size", "Size", ""),
+    ("chain_adds", "+ widens", ""),
+    ("chain_takes", "- narrows", ""),
+    ("chain_usual", "about the middle", ""),
+    ("chain_even", "anywhere", ""),
+    ("chain_closes", "{}, as the chain says", ""),
+    (
+        "chain_open",
+        "{}, but the chain gives {}: {} are missing, a size is left out or has the wrong effect",
+        "",
+    ),
+    ("chain_from_to", "{} to {}", ""),
+    ("chain_kept", "always as wanted", ""),
+    ("chain_not_kept", "not always as wanted", ""),
+    ("chain_likely", "{} to {} (middle {}, give or take {})", ""),
+    ("chain_drawn", "{} products: {} to {}", ""),
+    ("chain_outside", "{} % not as wanted", ""),
+    ("chain_found", "{} sizes", ""),
+    ("chain_free", "Nothing holds {} in the way of the gap: a constraint is missing", ""),
+    ("chain_not_updated", "The constraints do not hold now: run Update first", ""),
+    (
+        "chain_flat",
+        "The two are parallel: their angle grows whichever way they lean, so there is no chain. Take the distance",
+        "",
+    ),
+    ("chain_no_sizes", "No size with a tolerance changes it: give the sizes in the sketches and holes a tolerance, or type a general one", ""),
+    ("chain_other_kind", "{} is left out: with another size a constraint would hold in another way", ""),
+    ("chain_held_twice", "Held twice, so with other sizes only the older counts: {}. Deactivate the one that does not hold the parts", ""),
+    ("chain_rigid_inside", "A sub-product moves as one here: what holds its parts together counts once it is flexible", ""),
+    ("chain_small", "{} sizes with less than a thousandth of the whole are not listed", ""),
+    ("chain_too_many", "{} has more sizes than the {} that were tried", ""),
+    ("chain_stopped", "stopped before all sizes were tried", ""),
+    ("chain_face_gone", "a face of the chain is gone with another size", ""),
+    ("chain_play_free", "Without the round joints with room nothing holds the parts in the way of the gap: their play is not counted", ""),
+    ("chain_face_shift", "{}, face of {}: shift", ""),
+    ("chain_face_lean", "{}, face of {}: lean", ""),
+    ("chain_face_lean_across", "{}, face of {}: lean across", ""),
+    ("chain_bent", "The gap does not follow the sizes on a straight line: the parts put together at the limits lie {} % of the band further. The worst case is that of the parts", ""),
+    ("chain_two_corners", "Only the two bad corners were tried", ""),
+    ("chain_not_together", "At some limits the parts cannot be put together", ""),
+    ("chain_touch_seldom", "the two can touch, seldom", ""),
+    ("chain_touch", "the two can touch", ""),
+    ("progress_chain", "Trying the sizes of {feature}{place}", ""),
+    ("chain_none_outside", "none of them outside", ""),
+    (
+        "chain_rests",
+        "The worst case is certain as long as every size is within its limits. Likely and drawn are no promise: they take the sizes for independent, and for made as the table says",
+        "",
+    ),
+    ("err_chain_name", "A size needs a name", ""),
+    ("err_chain_same_name", "Another size has this name", ""),
+    (
+        "err_chain_way",
+        "Type + for a size that widens the gap, - for one that narrows it, or a factor such as -0.5",
+        "",
+    ),
+    ("err_chain_from_model", "This size comes from the model: change it there. Its tolerance can be typed here", ""),
+    ("err_chain_no_gap", "Select the two faces of the gap first", ""),
+    (
+        "err_chain_angle_sizes",
+        "For an angle the sizes come from Find the Chain, or are typed with a factor",
+        "",
+    ),
+    ("err_chain_angle_class", "An angle has no class of ISO 286: type deviations", ""),
+    ("err_chain_share_wanted", "Type what the gap must keep to first", ""),
+    (
+        "err_chain_share_room",
+        "The middle of the gap, with the play in the joints, is not inside of what is wanted: change a size first",
+        "",
+    ),
+    ("err_chain_number", "Type a length, such as 12.5", ""),
+    (
+        "err_chain_tolerance",
+        "Type 0.1 for plus-minus, +0.2 -0.1 for deviations, or a class such as H7",
+        "",
+    ),
+    (
+        "err_chain_class",
+        "Not a class of ISO 286 for this size: H7, g6, for sizes up to 500 mm",
+        "",
+    ),
+    (
+        "err_chain_no_values",
+        "OpenKangal does not hold the deviations of this class at this size (t is held above 24 mm, x up to 40 mm): type those of your table, such as +0.009 -0.004",
+        "",
+    ),
+    ("err_chain_made", "Choose how the parts lie between the limits", ""),
+    (
+        "err_chain_paste",
+        "A line of the table has no size: name, + or -, size, tolerance, parted by tabs or semicolons",
+        "",
+    ),
+    ("err_chain_limits", "The least gap must be below the greatest", ""),
+    (
+        "err_chain_no_way",
+        "These two are in the same place: select two flat faces",
+        "",
+    ),
+    (
+        "err_chain_aslant",
+        "These two are not square to the way across the gap: a chain adds up sizes along one line",
+        "",
+    ),
+];

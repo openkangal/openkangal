@@ -1,0 +1,69 @@
+{
+  "area": 9600.0,
+  "case": "pd9_pad_up_to_next_stepped",
+  "cog": [
+    25.7317073170732,
+    20.0,
+    10.609756097561
+  ],
+  "counts": {
+    "edges": 36,
+    "faces": 14,
+    "vertices": 24
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Sketch.2",
+      "op": "sketch",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Pad.2",
+      "op": "pad",
+      "status": "ok",
+      "step": 3
+    },
+    {
+      "message": "",
+      "name": "Plane.1",
+      "op": "plane",
+      "status": "ok",
+      "step": 4
+    },
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 5
+    },
+    {
+      "message": "",
+      "name": "Pad.3",
+      "op": "pad",
+      "status": "ok",
+      "step": 6
+    }
+  ],
+  "measured": "2026-12-16",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 41000.0
+}

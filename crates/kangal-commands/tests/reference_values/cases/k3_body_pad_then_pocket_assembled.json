@@ -1,0 +1,96 @@
+{
+  "description": "CF-31. A pad then a pocket in a new body (ordinary positive body), assembled.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10,
+      "mirrored": true
+    },
+    {
+      "op": "body"
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              50,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              60,
+              10
+            ],
+            [
+              50,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 5
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              20,
+              10
+            ],
+            "radius": 5
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 4
+    },
+    {
+      "op": "in_work",
+      "body": "main"
+    },
+    {
+      "op": "assemble",
+      "body": 2
+    }
+  ]
+}

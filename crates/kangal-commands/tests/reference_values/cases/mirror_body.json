@@ -1,0 +1,47 @@
+{
+  "description": "An L-shaped pad mirrored in the yz plane.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              5,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              10
+            ],
+            [
+              15,
+              10
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              5,
+              25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "mirror",
+      "plane": "yz"
+    }
+  ]
+}

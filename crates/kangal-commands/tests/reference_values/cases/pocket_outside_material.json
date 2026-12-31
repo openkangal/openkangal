@@ -1,0 +1,55 @@
+{
+  "description": "A pocket whose profile lies beside the part.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10,
+      "mirrored": true
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              100,
+              100
+            ],
+            "radius": 5
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 4
+    }
+  ]
+}

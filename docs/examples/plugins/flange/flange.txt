@@ -1,0 +1,26 @@
+let hole = 0;
+for row in table("screws.csv") {
+    if row.size == value("size") { hole = row.hole; }
+}
+let circle = value("circle");
+let count = value("count");
+if circle + hole >= value("outside") {
+    fail("the holes do not fit inside the outside diameter");
+}
+
+run("sketch");
+click(feature("xy plane"));
+run("circle");
+point(0, 0);
+point(value("outside") / 2, 0);
+for i in 0..count {
+    let at = on_circle(circle / 2, count, i);
+    run("circle");
+    point(at[0], at[1]);
+    point(at[0] + hole / 2, at[1]);
+}
+run("exit_sketch");
+run("pad");
+set("f_length", value("thickness"));
+ok();
+rename(made("Pad", 1), `Flange ${value("size")}`);

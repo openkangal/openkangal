@@ -1,0 +1,72 @@
+[package]
+name = "kangal-model"
+description = "OpenKangal: the document model: documents and their files, features, parameters, products, drawings, analyses, and the update that builds their geometry. No session, no commands, no GUI, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-sketch = { path = "../kangal-sketch" }
+kangal-drafting = { path = "../kangal-drafting" }
+kangal-base = { path = "../kangal-base" }
+kangal-exchange = { path = "../kangal-exchange" }
+kangal-kernel = { path = "../kangal-kernel" }
+kangal-notes = { path = "../kangal-notes" }
+kangal-solve = { path = "../kangal-solve" }
+# Skins from a coarse cage (cage_skin.rs).
+kangal-cage = { path = "../kangal-cage" }
+# Bladed wheels: sizing, blade geometry, solids (bladed_wheel.rs).
+kangal-turbo = { path = "../kangal-turbo" }
+# Lenses by their rows (lens.rs).
+kangal-optics = { path = "../kangal-optics" }
+# Motions told by a table over time (kinematics/time_table.rs).
+kangal-motion = { path = "../kangal-motion" }
+# Bundles of wires (cable_bundle/).
+kangal-cable = { path = "../kangal-cable" }
+# Runs of pipe, and the twist of a hose (pipe_run/, hose/).
+kangal-pipe = { path = "../kangal-pipe" }
+# Thread and screw tables; standard parts.
+kangal-standard = { path = "../kangal-standard" }
+# The language of macros, for the block that computes with one.
+kangal-script = { path = "../kangal-script" }
+# Plies on surfaces (layup/).
+kangal-composite = { path = "../kangal-composite" }
+kangal-layup = { path = "../kangal-layup" }
+kangal-artisan = { path = "../kangal-artisan" }
+# Design graphs: rounds of design and analysis (design_loop/).
+kangal-loop = { path = "../kangal-loop" }
+# Plans of designs (analysis/design_plan.rs).
+kangal-optimize = { path = "../kangal-optimize" }
+# Films, membranes and hanging nets between curves (form_finding/).
+kangal-form = { path = "../kangal-form" }
+# Structural analysis: a static case on a solid (analysis_run.rs).
+kangal-analysis = { path = "../kangal-analysis" }
+# Generative Texture: implicit bodies and their meshes (implicit.rs).
+kangal-implicit = { path = "../kangal-implicit" }
+kangal-voxel = { path = "../kangal-voxel" }
+# Full material data: tables, curves, sources, libraries (material/).
+kangal-matdata = { path = "../kangal-matdata" }
+kangal-mesh = { path = "../kangal-mesh" }
+# Drilled lines of a mould: how near they come, which hang together.
+kangal-mould = { path = "../kangal-mould" }
+# Values at loose points (analysis/varies.rs).
+kangal-field = { path = "../kangal-field" }
+# The rules that find the faces of a group (analysis/groups.rs).
+kangal-simulation = { path = "../kangal-simulation" }
+# The vault core (docs/design/vault.md): revision labels, content hash, items
+# and their lifecycle, with no I/O.
+kangal-vault = { path = "../kangal-vault" }
+# Image Texture: the PNG stored in the part, decoded to gray (MIT OR
+# Apache-2.0; already in the tree through the app).
+image = { version = "0.25", default-features = false, features = ["png"] }
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# The `log` facade (MIT OR Apache-2.0), already in the tree; `kv` adds the
+# key-value pairs of structured records and pulls in nothing else
+# (docs/design/diagnostics.md).
+log = { version = "0.4", features = ["kv"] }

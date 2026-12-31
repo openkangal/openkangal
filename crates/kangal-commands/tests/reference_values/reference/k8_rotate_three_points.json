@@ -1,0 +1,62 @@
+{
+  "area": 2800.0,
+  "case": "k8_rotate_three_points",
+  "cog": [
+    7.07106781186547,
+    21.2132034355964,
+    5.0
+  ],
+  "counts": {
+    "edges": 12,
+    "faces": 6,
+    "vertices": 8
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Point.1",
+      "op": "point",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Point.2",
+      "op": "point",
+      "status": "ok",
+      "step": 3
+    },
+    {
+      "message": "",
+      "name": "Point.3",
+      "op": "point",
+      "status": "ok",
+      "step": 4
+    },
+    {
+      "message": "",
+      "name": "Rotate.1",
+      "op": "rotate",
+      "status": "ok",
+      "step": 5
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 8000.0
+}

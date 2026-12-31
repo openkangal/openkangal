@@ -1,0 +1,2526 @@
+{
+  "created": "2026-12-07T00:12:38Z",
+  "document": {
+    "counters": {
+      "Constraint": 24,
+      "Draft": 1,
+      "EdgeFillet": 1,
+      "Hole": 1,
+      "Mirror": 1,
+      "Pad": 3,
+      "Pocket": 1,
+      "RectPattern": 2,
+      "Shell": 1,
+      "Sketch": 6,
+      "Stiffener": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [
+              {
+                "id": 1,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 1
+              },
+              {
+                "id": 2,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 2
+              },
+              {
+                "id": 3,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 3
+              },
+              {
+                "id": 4,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 4
+              },
+              {
+                "id": 5,
+                "kind": {
+                  "Horizontal": {
+                    "line": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 5
+              },
+              {
+                "id": 6,
+                "kind": {
+                  "Vertical": {
+                    "line": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 6
+              },
+              {
+                "id": 7,
+                "kind": {
+                  "Horizontal": {
+                    "line": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 7
+              },
+              {
+                "id": 8,
+                "kind": {
+                  "Vertical": {
+                    "line": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 8
+              },
+              {
+                "id": 9,
+                "kind": {
+                  "Length": {
+                    "line": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 180.0
+                  }
+                },
+                "label": null,
+                "number": 9
+              },
+              {
+                "id": 10,
+                "kind": {
+                  "Length": {
+                    "line": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 110.0
+                  }
+                },
+                "label": null,
+                "number": 10
+              },
+              {
+                "id": 11,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 55.0
+                  }
+                },
+                "label": null,
+                "number": 11
+              },
+              {
+                "id": 12,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Curve"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 90.0
+                  }
+                },
+                "label": null,
+                "number": 12
+              }
+            ],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -89.99999999999999,
+                      -55.0
+                    ],
+                    "b": [
+                      90.0,
+                      -55.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      90.0,
+                      -55.0
+                    ],
+                    "b": [
+                      90.0,
+                      55.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      90.0,
+                      55.0
+                    ],
+                    "b": [
+                      -89.99999999999999,
+                      55.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -89.99999999999999,
+                      55.0
+                    ],
+                    "b": [
+                      -89.99999999999999,
+                      -55.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 13,
+            "next_element": 5,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 60.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "DraftAngle": {
+            "angle": 0.03490658503988659,
+            "by_neutral": true,
+            "faces": [],
+            "neutral": {
+              "Sub": {
+                "Face": {
+                  "element": 1,
+                  "feature": 6,
+                  "role": "StartCap",
+                  "seen": {
+                    "alike": 1,
+                    "at": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "dir": [
+                      0.0,
+                      0.0,
+                      -1.0
+                    ],
+                    "kind": "Plane",
+                    "made": 1,
+                    "of": 1,
+                    "size": 580.0
+                  }
+                }
+              }
+            },
+            "parting": null,
+            "pulling": {
+              "Sub": {
+                "Face": {
+                  "element": 1,
+                  "feature": 6,
+                  "role": "StartCap",
+                  "seen": {
+                    "alike": 1,
+                    "at": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "dir": [
+                      0.0,
+                      0.0,
+                      -1.0
+                    ],
+                    "kind": "Plane",
+                    "made": 1,
+                    "of": 1,
+                    "size": 580.0
+                  }
+                }
+              }
+            },
+            "reverse": true
+          }
+        },
+        "name": "Draft.1"
+      },
+      {
+        "hidden": false,
+        "id": 22,
+        "kind": {
+          "EdgeFillet": {
+            "objects": [
+              {
+                "Edge": [
+                  {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "Side"
+                  },
+                  {
+                    "element": 4,
+                    "feature": 6,
+                    "role": "Side"
+                  }
+                ]
+              },
+              {
+                "Edge": [
+                  {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "Side"
+                  },
+                  {
+                    "element": 2,
+                    "feature": 6,
+                    "role": "Side"
+                  }
+                ]
+              },
+              {
+                "Edge": [
+                  {
+                    "element": 2,
+                    "feature": 6,
+                    "role": "Side"
+                  },
+                  {
+                    "element": 3,
+                    "feature": 6,
+                    "role": "Side"
+                  }
+                ]
+              },
+              {
+                "Edge": [
+                  {
+                    "element": 3,
+                    "feature": 6,
+                    "role": "Side"
+                  },
+                  {
+                    "element": 4,
+                    "feature": 6,
+                    "role": "Side"
+                  }
+                ]
+              }
+            ],
+            "radius": 12.0
+          }
+        },
+        "name": "EdgeFillet.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Shell": {
+            "inside": 6.0,
+            "others": [],
+            "outside": 0.0,
+            "removed": [
+              {
+                "element": 1,
+                "feature": 6,
+                "role": "StartCap",
+                "seen": {
+                  "alike": 1,
+                  "at": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "dir": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "kind": "Plane",
+                  "made": 1,
+                  "of": 1,
+                  "size": 558.931625
+                }
+              }
+            ]
+          }
+        },
+        "name": "Shell.1"
+      },
+      {
+        "hidden": true,
+        "id": 9,
+        "kind": {
+          "Sketch": {
+            "constraints": [
+              {
+                "id": 1,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 1
+              },
+              {
+                "id": 2,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 2
+              },
+              {
+                "id": 3,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 3
+              },
+              {
+                "id": 4,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 4
+              },
+              {
+                "id": 5,
+                "kind": {
+                  "Horizontal": {
+                    "line": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 5
+              },
+              {
+                "id": 6,
+                "kind": {
+                  "Vertical": {
+                    "line": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 6
+              },
+              {
+                "id": 7,
+                "kind": {
+                  "Horizontal": {
+                    "line": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 7
+              },
+              {
+                "id": 8,
+                "kind": {
+                  "Vertical": {
+                    "line": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 8
+              },
+              {
+                "id": 9,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 5
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 6
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 9
+              },
+              {
+                "id": 10,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 6
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 7
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 10
+              },
+              {
+                "id": 11,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 7
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 8
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 11
+              },
+              {
+                "id": 12,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 8
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 5
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 12
+              },
+              {
+                "id": 13,
+                "kind": {
+                  "Horizontal": {
+                    "line": {
+                      "geom": {
+                        "Element": 5
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 13
+              },
+              {
+                "id": 14,
+                "kind": {
+                  "Vertical": {
+                    "line": {
+                      "geom": {
+                        "Element": 6
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 14
+              },
+              {
+                "id": 15,
+                "kind": {
+                  "Horizontal": {
+                    "line": {
+                      "geom": {
+                        "Element": 7
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 15
+              },
+              {
+                "id": 16,
+                "kind": {
+                  "Vertical": {
+                    "line": {
+                      "geom": {
+                        "Element": 8
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 16
+              },
+              {
+                "id": 17,
+                "kind": {
+                  "Length": {
+                    "line": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 216.0
+                  }
+                },
+                "label": null,
+                "number": 17
+              },
+              {
+                "id": 18,
+                "kind": {
+                  "Length": {
+                    "line": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 146.0
+                  }
+                },
+                "label": null,
+                "number": 18
+              },
+              {
+                "id": 19,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 73.0
+                  }
+                },
+                "label": null,
+                "number": 19
+              },
+              {
+                "id": 20,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Curve"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 108.0
+                  }
+                },
+                "label": null,
+                "number": 20
+              },
+              {
+                "id": 21,
+                "kind": {
+                  "Length": {
+                    "line": {
+                      "geom": {
+                        "Element": 5
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 158.0
+                  }
+                },
+                "label": null,
+                "number": 21
+              },
+              {
+                "id": 22,
+                "kind": {
+                  "Length": {
+                    "line": {
+                      "geom": {
+                        "Element": 6
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 88.0
+                  }
+                },
+                "label": null,
+                "number": 22
+              },
+              {
+                "id": 23,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 5
+                      },
+                      "part": "Curve"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 44.0
+                  }
+                },
+                "label": null,
+                "number": 23
+              },
+              {
+                "id": 24,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 6
+                      },
+                      "part": "Curve"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 79.0
+                  }
+                },
+                "label": null,
+                "number": 24
+              }
+            ],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -107.99999999999999,
+                      -73.0
+                    ],
+                    "b": [
+                      108.0,
+                      -73.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      108.0,
+                      -73.0
+                    ],
+                    "b": [
+                      108.0,
+                      73.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      108.0,
+                      73.0
+                    ],
+                    "b": [
+                      -107.99999999999999,
+                      73.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -107.99999999999999,
+                      73.0
+                    ],
+                    "b": [
+                      -107.99999999999999,
+                      -73.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -78.99999999999999,
+                      -44.0
+                    ],
+                    "b": [
+                      79.0,
+                      -44.0
+                    ]
+                  }
+                },
+                "id": 5,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      79.0,
+                      -44.0
+                    ],
+                    "b": [
+                      79.0,
+                      44.0
+                    ]
+                  }
+                },
+                "id": 6,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      79.0,
+                      44.0
+                    ],
+                    "b": [
+                      -78.99999999999999,
+                      44.0
+                    ]
+                  }
+                },
+                "id": 7,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -78.99999999999999,
+                      44.0
+                    ],
+                    "b": [
+                      -78.99999999999999,
+                      -44.0
+                    ]
+                  }
+                },
+                "id": 8,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 25,
+            "next_element": 9,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.2"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 10.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 9
+          }
+        },
+        "name": "Pad.2"
+      },
+      {
+        "hidden": true,
+        "id": 11,
+        "kind": {
+          "Sketch": {
+            "constraints": [
+              {
+                "id": 1,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Start"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 1
+              },
+              {
+                "id": 2,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 2
+              },
+              {
+                "id": 3,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "End"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 3
+              },
+              {
+                "id": 4,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Start"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 4
+              },
+              {
+                "id": 5,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Center"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 5
+              },
+              {
+                "id": 6,
+                "kind": {
+                  "Radius": {
+                    "circle": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 28.0
+                  }
+                },
+                "label": null,
+                "number": 6
+              },
+              {
+                "id": 7,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Center"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": -1,
+                    "value": 40.0
+                  }
+                },
+                "label": null,
+                "number": 7
+              },
+              {
+                "id": 8,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "Start"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 8
+              },
+              {
+                "id": 9,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 9
+              },
+              {
+                "id": 10,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "End"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 10
+              },
+              {
+                "id": 11,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Start"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 11
+              },
+              {
+                "id": 12,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Center"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 12
+              },
+              {
+                "id": 13,
+                "kind": {
+                  "Radius": {
+                    "circle": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 24.0
+                  }
+                },
+                "label": null,
+                "number": 13
+              },
+              {
+                "id": 14,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Center"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 50.0
+                  }
+                },
+                "label": null,
+                "number": 14
+              }
+            ],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      7.850462293418876e-17,
+                      -68.0
+                    ],
+                    "b": [
+                      -3.279526536383194e-16,
+                      -12.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Arc": {
+                    "center": [
+                      1.3035309055188912e-33,
+                      -40.0
+                    ],
+                    "end": [
+                      -3.279526536383194e-16,
+                      -12.0
+                    ],
+                    "start": [
+                      7.850462293418876e-17,
+                      -68.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -4.868888923935944e-16,
+                      25.999999999999996
+                    ],
+                    "b": [
+                      -3.1401849173675503e-16,
+                      74.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Arc": {
+                    "center": [
+                      0.0,
+                      50.0
+                    ],
+                    "end": [
+                      -3.1401849173675503e-16,
+                      74.0
+                    ],
+                    "start": [
+                      -4.868888923935944e-16,
+                      25.999999999999996
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 15,
+            "next_element": 5,
+            "support": {
+              "Plane": 3
+            }
+          }
+        },
+        "name": "Sketch.3"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 63.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": true,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 11
+          }
+        },
+        "name": "Pad.3"
+      },
+      {
+        "hidden": true,
+        "id": 15,
+        "kind": {
+          "Sketch": {
+            "constraints": [
+              {
+                "id": 1,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Start"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 12.0
+                  }
+                },
+                "label": null,
+                "number": 1
+              },
+              {
+                "id": 2,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Start"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    },
+                    "side": -1,
+                    "value": 66.0
+                  }
+                },
+                "label": null,
+                "number": 2
+              },
+              {
+                "id": 3,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 40.0
+                  }
+                },
+                "label": null,
+                "number": 3
+              },
+              {
+                "id": 4,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    },
+                    "side": -1,
+                    "value": 53.0
+                  }
+                },
+                "label": null,
+                "number": 4
+              }
+            ],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      66.0,
+                      12.0
+                    ],
+                    "b": [
+                      53.0,
+                      40.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 5,
+            "next_element": 2,
+            "support": {
+              "Plane": 2
+            }
+          }
+        },
+        "name": "Sketch.5"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "Stiffener": {
+            "mode": "FromSide",
+            "neutral": true,
+            "reverse_depth": false,
+            "reverse_thickness": false,
+            "sketch": 15,
+            "thickness1": 6.0,
+            "thickness2": 1.0
+          }
+        },
+        "name": "Stiffener.1"
+      },
+      {
+        "hidden": false,
+        "id": 17,
+        "kind": {
+          "RectPattern": {
+            "first": {
+              "instances": 2,
+              "length": 40.0,
+              "mode": "InstancesSpacing",
+              "reference": {
+                "Frame": {
+                  "part": "X"
+                }
+              },
+              "reversed": false,
+              "spacing": 40.0
+            },
+            "objects": [
+              16
+            ],
+            "second": {
+              "instances": 1,
+              "length": 20.0,
+              "mode": "InstancesSpacing",
+              "reference": null,
+              "reversed": false,
+              "spacing": 20.0
+            },
+            "skipped": []
+          }
+        },
+        "name": "RectPattern.1"
+      },
+      {
+        "hidden": false,
+        "id": 18,
+        "kind": {
+          "Mirror": {
+            "element": {
+              "Plane": 3
+            },
+            "objects": [
+              16,
+              17
+            ]
+          }
+        },
+        "name": "Mirror.1"
+      },
+      {
+        "hidden": true,
+        "id": 19,
+        "kind": {
+          "Sketch": {
+            "constraints": [
+              {
+                "id": 1,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": -1,
+                    "value": 64.0
+                  }
+                },
+                "label": null,
+                "number": 1
+              },
+              {
+                "id": 2,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 99.0
+                  }
+                },
+                "label": null,
+                "number": 2
+              }
+            ],
+            "elements": [
+              {
+                "curve": {
+                  "Point": {
+                    "p": [
+                      -99.0,
+                      -64.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 3,
+            "next_element": 2,
+            "support": {
+              "Face": {
+                "element": 1,
+                "feature": 10,
+                "role": "EndCap",
+                "seen": {
+                  "alike": 5,
+                  "at": [
+                    -78.976167,
+                    0.0,
+                    10.0
+                  ],
+                  "dir": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "kind": "Plane",
+                  "made": 5,
+                  "of": 5,
+                  "size": 250.002142
+                }
+              }
+            }
+          }
+        },
+        "name": "Sketch.6"
+      },
+      {
+        "hidden": false,
+        "id": 20,
+        "kind": {
+          "Hole": {
+            "bottom": "Flat",
+            "bottom_angle": 2.0943951023931953,
+            "diameter": 11.0,
+            "head_angle": 1.5707963267948966,
+            "head_depth": 5.0,
+            "head_diameter": 16.0,
+            "kind": "Counterbored",
+            "limit": {
+              "kind": "UpToLast",
+              "length": 10.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "reversed": false,
+            "sketch": 19,
+            "taper": 0.08726646259971647,
+            "thread": {
+              "depth": 10.0,
+              "diameter": 12.0,
+              "pitch": 1.75,
+              "standard": "Custom",
+              "threaded": false
+            }
+          }
+        },
+        "name": "Hole.1"
+      },
+      {
+        "hidden": false,
+        "id": 21,
+        "kind": {
+          "RectPattern": {
+            "first": {
+              "instances": 3,
+              "length": 40.0,
+              "mode": "InstancesSpacing",
+              "reference": {
+                "Frame": {
+                  "part": "X"
+                }
+              },
+              "reversed": false,
+              "spacing": 99.0
+            },
+            "objects": [
+              20
+            ],
+            "second": {
+              "instances": 2,
+              "length": 20.0,
+              "mode": "InstancesSpacing",
+              "reference": {
+                "Frame": {
+                  "part": "Y"
+                }
+              },
+              "reversed": false,
+              "spacing": 128.0
+            },
+            "skipped": []
+          }
+        },
+        "name": "RectPattern.2"
+      },
+      {
+        "hidden": true,
+        "id": 13,
+        "kind": {
+          "Sketch": {
+            "constraints": [
+              {
+                "id": 1,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Center"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 1
+              },
+              {
+                "id": 2,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Center"
+                    },
+                    "b": {
+                      "geom": "VAxis",
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 2
+              },
+              {
+                "id": 3,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Center"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": -1,
+                    "value": 40.0
+                  }
+                },
+                "label": null,
+                "number": 3
+              },
+              {
+                "id": 4,
+                "kind": {
+                  "Diameter": {
+                    "circle": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 40.0
+                  }
+                },
+                "label": null,
+                "number": 4
+              },
+              {
+                "id": 5,
+                "kind": {
+                  "Distance": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Center"
+                    },
+                    "b": {
+                      "geom": "HAxis",
+                      "part": "Curve"
+                    },
+                    "side": 1,
+                    "value": 50.0
+                  }
+                },
+                "label": null,
+                "number": 5
+              },
+              {
+                "id": 6,
+                "kind": {
+                  "Diameter": {
+                    "circle": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 32.0
+                  }
+                },
+                "label": null,
+                "number": 6
+              }
+            ],
+            "elements": [
+              {
+                "curve": {
+                  "Circle": {
+                    "center": [
+                      0.0,
+                      -40.0
+                    ],
+                    "radius": 20.0
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Circle": {
+                    "center": [
+                      0.0,
+                      50.0
+                    ],
+                    "radius": 16.0
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 7,
+            "next_element": 3,
+            "support": {
+              "Plane": 3
+            }
+          }
+        },
+        "name": "Sketch.4"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "Pocket": {
+            "first": {
+              "kind": "Dimension",
+              "length": 80.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": true,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 13
+          }
+        },
+        "name": "Pocket.1"
+      }
+    ],
+    "name": "Part2",
+    "next_id": 23,
+    "parameters": {
+      "counters": {
+        "Formula": 30
+      },
+      "next_id": 44,
+      "relations": [
+        {
+          "formula": "{u:1}",
+          "id": 6,
+          "name": "Formula.1",
+          "target": {
+            "Feature": {
+              "feature": 5,
+              "path": "Dimension.9"
+            }
+          }
+        },
+        {
+          "formula": "{u:2}",
+          "id": 7,
+          "name": "Formula.2",
+          "target": {
+            "Feature": {
+              "feature": 5,
+              "path": "Dimension.10"
+            }
+          }
+        },
+        {
+          "formula": "{u:2} / 2",
+          "id": 8,
+          "name": "Formula.3",
+          "target": {
+            "Feature": {
+              "feature": 5,
+              "path": "Dimension.11"
+            }
+          }
+        },
+        {
+          "formula": "{u:1} / 2",
+          "id": 9,
+          "name": "Formula.4",
+          "target": {
+            "Feature": {
+              "feature": 5,
+              "path": "Dimension.12"
+            }
+          }
+        },
+        {
+          "formula": "{u:3}",
+          "id": 10,
+          "name": "Formula.5",
+          "target": {
+            "Feature": {
+              "feature": 6,
+              "path": "FirstLimit\\Length"
+            }
+          }
+        },
+        {
+          "formula": "{u:5}",
+          "id": 11,
+          "name": "Formula.6",
+          "target": {
+            "Feature": {
+              "feature": 7,
+              "path": "Angle"
+            }
+          }
+        },
+        {
+          "formula": "{u:4}",
+          "id": 12,
+          "name": "Formula.7",
+          "target": {
+            "Feature": {
+              "feature": 8,
+              "path": "InsideThickness"
+            }
+          }
+        },
+        {
+          "formula": "{u:1} + 2 * {u:13}",
+          "id": 15,
+          "name": "Formula.8",
+          "target": {
+            "Feature": {
+              "feature": 9,
+              "path": "Dimension.17"
+            }
+          }
+        },
+        {
+          "formula": "{u:2} + 2 * {u:13}",
+          "id": 16,
+          "name": "Formula.9",
+          "target": {
+            "Feature": {
+              "feature": 9,
+              "path": "Dimension.18"
+            }
+          }
+        },
+        {
+          "formula": "{u:2} / 2 + {u:13}",
+          "id": 17,
+          "name": "Formula.10",
+          "target": {
+            "Feature": {
+              "feature": 9,
+              "path": "Dimension.19"
+            }
+          }
+        },
+        {
+          "formula": "{u:1} / 2 + {u:13}",
+          "id": 18,
+          "name": "Formula.11",
+          "target": {
+            "Feature": {
+              "feature": 9,
+              "path": "Dimension.20"
+            }
+          }
+        },
+        {
+          "formula": "{u:1} - 2 * {u:4} - 10mm",
+          "id": 19,
+          "name": "Formula.12",
+          "target": {
+            "Feature": {
+              "feature": 9,
+              "path": "Dimension.21"
+            }
+          }
+        },
+        {
+          "formula": "{u:2} - 2 * {u:4} - 10mm",
+          "id": 20,
+          "name": "Formula.13",
+          "target": {
+            "Feature": {
+              "feature": 9,
+              "path": "Dimension.22"
+            }
+          }
+        },
+        {
+          "formula": "({u:2} - 2 * {u:4} - 10mm) / 2",
+          "id": 21,
+          "name": "Formula.14",
+          "target": {
+            "Feature": {
+              "feature": 9,
+              "path": "Dimension.23"
+            }
+          }
+        },
+        {
+          "formula": "({u:1} - 2 * {u:4} - 10mm) / 2",
+          "id": 22,
+          "name": "Formula.15",
+          "target": {
+            "Feature": {
+              "feature": 9,
+              "path": "Dimension.24"
+            }
+          }
+        },
+        {
+          "formula": "{u:14}",
+          "id": 23,
+          "name": "Formula.16",
+          "target": {
+            "Feature": {
+              "feature": 10,
+              "path": "FirstLimit\\Length"
+            }
+          }
+        },
+        {
+          "formula": "{u:26}",
+          "id": 28,
+          "name": "Formula.17",
+          "target": {
+            "Feature": {
+              "feature": 11,
+              "path": "Dimension.6"
+            }
+          }
+        },
+        {
+          "formula": "{u:24}",
+          "id": 29,
+          "name": "Formula.18",
+          "target": {
+            "Feature": {
+              "feature": 11,
+              "path": "Dimension.7"
+            }
+          }
+        },
+        {
+          "formula": "{u:27}",
+          "id": 30,
+          "name": "Formula.19",
+          "target": {
+            "Feature": {
+              "feature": 11,
+              "path": "Dimension.13"
+            }
+          }
+        },
+        {
+          "formula": "{u:25}",
+          "id": 31,
+          "name": "Formula.20",
+          "target": {
+            "Feature": {
+              "feature": 11,
+              "path": "Dimension.14"
+            }
+          }
+        },
+        {
+          "formula": "{u:2} / 2 + 8mm",
+          "id": 33,
+          "name": "Formula.22",
+          "target": {
+            "Feature": {
+              "feature": 12,
+              "path": "FirstLimit\\Length"
+            }
+          }
+        },
+        {
+          "formula": "{u:24}",
+          "id": 36,
+          "name": "Formula.23",
+          "target": {
+            "Feature": {
+              "feature": 13,
+              "path": "Dimension.3"
+            }
+          }
+        },
+        {
+          "formula": "{u:34}",
+          "id": 37,
+          "name": "Formula.24",
+          "target": {
+            "Feature": {
+              "feature": 13,
+              "path": "Dimension.4"
+            }
+          }
+        },
+        {
+          "formula": "{u:25}",
+          "id": 38,
+          "name": "Formula.25",
+          "target": {
+            "Feature": {
+              "feature": 13,
+              "path": "Dimension.5"
+            }
+          }
+        },
+        {
+          "formula": "{u:35}",
+          "id": 39,
+          "name": "Formula.26",
+          "target": {
+            "Feature": {
+              "feature": 13,
+              "path": "Dimension.6"
+            }
+          }
+        },
+        {
+          "formula": "({u:2} + {u:13}) / 2",
+          "id": 40,
+          "name": "Formula.27",
+          "target": {
+            "Feature": {
+              "feature": 19,
+              "path": "Dimension.1"
+            }
+          }
+        },
+        {
+          "formula": "({u:1} + {u:13}) / 2",
+          "id": 41,
+          "name": "Formula.28",
+          "target": {
+            "Feature": {
+              "feature": 19,
+              "path": "Dimension.2"
+            }
+          }
+        },
+        {
+          "formula": "({u:1} + {u:13}) / 2",
+          "id": 42,
+          "name": "Formula.29",
+          "target": {
+            "Feature": {
+              "feature": 21,
+              "path": "FirstDirection\\Spacing"
+            }
+          }
+        },
+        {
+          "formula": "{u:2} + {u:13}",
+          "id": 43,
+          "name": "Formula.30",
+          "target": {
+            "Feature": {
+              "feature": 21,
+              "path": "SecondDirection\\Spacing"
+            }
+          }
+        }
+      ],
+      "user": [
+        {
+          "id": 1,
+          "kind": "Length",
+          "name": "L",
+          "value": 180.0
+        },
+        {
+          "id": 2,
+          "kind": "Length",
+          "name": "W",
+          "value": 110.0
+        },
+        {
+          "id": 3,
+          "kind": "Length",
+          "name": "H",
+          "value": 60.0
+        },
+        {
+          "id": 4,
+          "kind": "Length",
+          "name": "Wall",
+          "value": 6.0
+        },
+        {
+          "id": 5,
+          "kind": "Angle",
+          "name": "Dr",
+          "value": 0.03490658503988659
+        },
+        {
+          "id": 13,
+          "kind": "Length",
+          "name": "Fl",
+          "value": 18.0
+        },
+        {
+          "id": 14,
+          "kind": "Length",
+          "name": "FlT",
+          "value": 10.0
+        },
+        {
+          "id": 24,
+          "kind": "Length",
+          "name": "Bx1",
+          "value": 40.0
+        },
+        {
+          "id": 25,
+          "kind": "Length",
+          "name": "Bx2",
+          "value": 50.0
+        },
+        {
+          "id": 26,
+          "kind": "Length",
+          "name": "Rb1",
+          "value": 28.0
+        },
+        {
+          "id": 27,
+          "kind": "Length",
+          "name": "Rb2",
+          "value": 24.0
+        },
+        {
+          "id": 34,
+          "kind": "Length",
+          "name": "Db1",
+          "value": 40.0
+        },
+        {
+          "id": 35,
+          "kind": "Length",
+          "name": "Db2",
+          "value": 32.0
+        }
+      ]
+    }
+  },
+  "format": "kpart",
+  "id": "02746b58-b436-4437-aeae-6d8a7d46ea43",
+  "modified": "2026-12-07T00:21:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

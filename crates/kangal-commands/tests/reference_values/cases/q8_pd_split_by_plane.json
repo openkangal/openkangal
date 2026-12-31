@@ -1,0 +1,44 @@
+{
+  "description": "A 40 x 20 x 10 block split by a plane 15 from the yz plane: the side of the plane's normal is kept.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "plane",
+      "plane": "yz",
+      "offset": 15
+    },
+    {
+      "op": "split",
+      "cutter": 2
+    }
+  ]
+}

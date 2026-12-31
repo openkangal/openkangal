@@ -1,0 +1,35 @@
+{
+  "description": "A pad of length 0 (both tools should refuse it).",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 0
+    }
+  ]
+}

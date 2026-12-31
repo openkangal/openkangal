@@ -1,0 +1,496 @@
+{
+  "document": {
+    "counters": {
+      "EdgeFillet": 1,
+      "Pad": 2,
+      "Sketch": 2,
+      "TritangentFillet": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      80.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      80.0,
+                      0.0
+                    ],
+                    "b": [
+                      80.0,
+                      40.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      80.0,
+                      40.0
+                    ],
+                    "b": [
+                      0.0,
+                      40.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      40.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 5,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 8.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": true,
+        "id": 7,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      10.0,
+                      17.0
+                    ],
+                    "b": [
+                      70.0,
+                      17.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      70.0,
+                      17.0
+                    ],
+                    "b": [
+                      70.0,
+                      23.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      70.0,
+                      23.0
+                    ],
+                    "b": [
+                      10.0,
+                      23.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      10.0,
+                      23.0
+                    ],
+                    "b": [
+                      10.0,
+                      17.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 5,
+            "support": {
+              "Face": {
+                "element": 1,
+                "feature": 6,
+                "role": "EndCap",
+                "seen": {
+                  "alike": 1,
+                  "at": [
+                    40.0,
+                    20.0,
+                    8.0
+                  ],
+                  "dir": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "kind": "Plane",
+                  "made": 1,
+                  "of": 1,
+                  "size": 240.0
+                }
+              }
+            }
+          }
+        },
+        "name": "Sketch.2"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 22.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 7
+          }
+        },
+        "name": "Pad.2"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "TritangentFillet": {
+            "faces": [
+              {
+                "element": 1,
+                "feature": 8,
+                "role": "Side",
+                "seen": {
+                  "alike": 1,
+                  "at": [
+                    40.0,
+                    17.0,
+                    19.0
+                  ],
+                  "dir": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "kind": "Plane",
+                  "made": 4,
+                  "of": 1,
+                  "size": 164.0
+                }
+              },
+              {
+                "element": 3,
+                "feature": 8,
+                "role": "Side",
+                "seen": {
+                  "alike": 1,
+                  "at": [
+                    40.0,
+                    23.0,
+                    19.0
+                  ],
+                  "dir": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "kind": "Plane",
+                  "made": 4,
+                  "of": 1,
+                  "size": 164.0
+                }
+              }
+            ],
+            "removed": [
+              {
+                "element": 1,
+                "feature": 8,
+                "role": "EndCap",
+                "seen": {
+                  "alike": 1,
+                  "at": [
+                    40.0,
+                    20.0,
+                    30.0
+                  ],
+                  "dir": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "kind": "Plane",
+                  "made": 1,
+                  "of": 1,
+                  "size": 132.0
+                }
+              }
+            ]
+          }
+        },
+        "name": "TritangentFillet.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "EdgeFillet": {
+            "objects": [
+              {
+                "Edge": {
+                  "ends": [
+                    [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "StartCap"
+                      }
+                    ],
+                    [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "EndCap"
+                      }
+                    ]
+                  ],
+                  "faces": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "role": "Side"
+                    },
+                    {
+                      "element": 2,
+                      "feature": 6,
+                      "role": "Side"
+                    }
+                  ]
+                }
+              }
+            ],
+            "radius": 3.0,
+            "variable": {
+              "points": [
+                {
+                  "at": [
+                    80.0,
+                    0.0,
+                    2.0
+                  ],
+                  "radius": 2.0,
+                  "vertex": {
+                    "ends": [
+                      [
+                        {
+                          "element": 1,
+                          "feature": 6,
+                          "role": "StartCap"
+                        }
+                      ],
+                      [
+                        {
+                          "element": 1,
+                          "feature": 6,
+                          "role": "EndCap"
+                        }
+                      ]
+                    ],
+                    "faces": [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "Side"
+                      },
+                      {
+                        "element": 2,
+                        "feature": 6,
+                        "role": "Side"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "name": "EdgeFillet.1"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 11
+  },
+  "format": "kpart",
+  "id": "55b81d98-c869-4b6c-b459-74a1c78ac9d3",
+  "modified": "2026-12-18T01:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

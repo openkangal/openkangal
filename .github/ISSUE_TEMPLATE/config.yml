@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How reports and wishes are judged
+    url: https://github.com/openkangal/openkangal/blob/main/docs/rules/judging.md
+    about: The steps from a report to a repair, a tool, a plugin or a friendly no.
+  - name: Questions and ideas
+    url: https://github.com/openkangal/openkangal/discussions
+    about: Ask how something works or talk about an idea in Discussions.

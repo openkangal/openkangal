@@ -1,0 +1,101 @@
+{
+  "constraints": {
+    "Sketch.1": 9,
+    "Sketch.2": 0,
+    "Sketch.3": 9
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Plane.1",
+      "RefPlane"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Pad.2",
+      "Pad"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Point.2",
+      "RefPoint"
+    ],
+    [
+      "Point.3",
+      "RefPoint"
+    ],
+    [
+      "Point.4",
+      "RefPoint"
+    ],
+    [
+      "Point.5",
+      "RefPoint"
+    ],
+    [
+      "Line.1",
+      "RefLine"
+    ],
+    [
+      "Line.2",
+      "RefLine"
+    ],
+    [
+      "Plane.2",
+      "RefPlane"
+    ],
+    [
+      "Plane.3",
+      "RefPlane"
+    ],
+    [
+      "Plane.4",
+      "RefPlane"
+    ]
+  ],
+  "name": "geometrical set",
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 1,
+    "Sketch.3": 4
+  },
+  "solids": 1,
+  "volume": 8500.0
+}

@@ -1,0 +1,56 @@
+{
+  "description": "H5-e: a closed surface body (an extruded circle R5, 20 long, closed); a circle R2 sketched on its outer bottom face, pocketed 4 in the default direction. The recorded values have the sketch origin of that cap at (0, 2.36, 0), taken from an internal cap surface (CO-10), so only the centre of gravity differs.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 5
+          }
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "close_surface",
+      "surface": 1
+    },
+    {
+      "op": "sketch",
+      "face": [
+        0,
+        0,
+        0
+      ],
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 2
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 4
+    }
+  ],
+  "expected_mismatch": {
+    "CO-10": [
+      "cog"
+    ]
+  }
+}

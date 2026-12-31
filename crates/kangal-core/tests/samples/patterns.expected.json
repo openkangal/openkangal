@@ -1,0 +1,101 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0,
+    "Sketch.4": 0,
+    "Sketch.5": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Pocket.1",
+      "Pocket"
+    ],
+    [
+      "RectPattern.1",
+      "RectPattern"
+    ],
+    [
+      "Chamfer.1",
+      "Chamfer"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Pad.2",
+      "Pad"
+    ],
+    [
+      "Mirror.1",
+      "Mirror"
+    ],
+    [
+      "Add.1",
+      "Add"
+    ],
+    [
+      "Body.2",
+      "Body"
+    ],
+    [
+      "Sketch.4",
+      "Sketch"
+    ],
+    [
+      "Pad.3",
+      "Pad"
+    ],
+    [
+      "Sketch.5",
+      "Sketch"
+    ],
+    [
+      "Pocket.2",
+      "Pocket"
+    ],
+    [
+      "CircPattern.1",
+      "CircPattern"
+    ]
+  ],
+  "name": "patterns",
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 1,
+    "Sketch.3": 4,
+    "Sketch.4": 1,
+    "Sketch.5": 1
+  },
+  "solids": 1,
+  "volume": 49067.17441350587
+}

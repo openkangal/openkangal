@@ -1,0 +1,48 @@
+{
+  "area": 5504.26916492085,
+  "case": "q10b_step_loft",
+  "cog": [
+    3.14286114031604,
+    1.9642857497343,
+    15.7142837530982
+  ],
+  "counts": {
+    "edges": 2,
+    "faces": 3,
+    "vertices": 0
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Plane.1",
+      "op": "plane",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Sketch.2",
+      "op": "sketch",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Multi-sections Solid.1",
+      "op": "loft",
+      "status": "ok",
+      "step": 3
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 29321.4997917445
+}

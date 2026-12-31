@@ -1,0 +1,357 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! Tool library: the Sketcher's CONSTRAINTS group.
+
+use super::{en, t, Dev, ToolHelp, NONE};
+
+const CONSTRAINT: &str = "crates/kangal-cmd-sketch/src/commands/constraint/pick.rs";
+const CONSTRAIN: &str = "crates/kangal-sketch/src/constrain/mod.rs";
+const SKETCHER_VIEW: &str = "crates/kangal-app/src/viewport/sketcher.rs";
+
+pub const ENTRIES: &[ToolHelp] = &[
+    ToolHelp {
+        id: "constraint_dialog",
+        summary: t(
+            "Opens a dialog with the constraints that fit the selected elements; tick the ones to apply.",
+            "Seçili elemanlara uyan kısıtlarla bir iletişim kutusu açar; uygulanacakları işaretleyin.",
+        ),
+        when: t(
+            "To apply several constraints at once, or to see and remove those that exist.",
+            "Birkaç kısıtı birden uygulamak veya var olanları görüp kaldırmak için.",
+        ),
+        steps: &[
+            t(
+                "Selection first: select one or two elements or points, click the tool: the selection boxes are filled.",
+                "Önce seçim: bir veya iki eleman ya da nokta seçin, araca tıklayın: seçim kutuları dolar.",
+            ),
+            t(
+                "Command first: click the tool; the dialog opens with empty boxes; click elements, points, the origin or an axis in the view: each fills the active box. Click a box to make it active, click the active box again to empty it.",
+                "Önce komut: araca tıklayın; iletişim kutusu boş kutularla açılır; görünümde eleman, nokta, orijin veya bir eksene tıklayın: her biri etkin kutuyu doldurur. Bir kutuyu etkin yapmak için ona, boşaltmak için etkin kutuya yeniden tıklayın.",
+            ),
+            t(
+                "Tick the constraints to add, untick existing ones to remove them, press OK.",
+                "Eklenecek kısıtları işaretleyin, kaldırılacak var olanların işaretini kaldırın, Tamam'a basın.",
+            ),
+        ],
+        inputs: &[
+            t("First element, Second element, Third element (symmetry axis): selection boxes; a pick fills the first empty one.", "Birinci eleman, İkinci eleman, Üçüncü eleman (simetri ekseni): seçim kutuları; bir seçim ilk boş kutuyu doldurur."),
+            en("Offered constraints: one point: Fix; one line: Length, Horizontal, Vertical, Fix; one circle: Radius, Diameter, Fix; one arc: Radius, Diameter, Length (along the arc), Angle (the angle it spans), Fix; two points: Distance, Coincidence; point and line: Distance, Coincidence, Midpoint; point and circle: Distance (from the centre), Coincidence, Concentricity; two lines (or a line and the H or V axis): Distance (parallel lines only, or when that distance exists already), Angle, Coincidence (the second line's ends on the first, or the line's ends on the axis), Parallelism, Perpendicularity, Equal Length / Radius; line and circle: Distance (from the centre), Tangency; two circles: Distance (between the centres), Tangency, Concentricity, Equal Length / Radius; two points or two lines and a line or axis picked third: Symmetry about it (two lines: their ends in pairs)."),
+            en("Two ellipses: Concentricity, Equal Length / Radius (both semi-axes), Parallelism and Perpendicularity of their first semi-axes. A point and an ellipse: Focus (the point stays at the nearer focus), Coincidence, Concentricity. Two circles or arcs, two ellipses or two splines and then an axis: Symmetry of the whole curves. Three points: Equidistant point (the third as far from the first as from the second)."),
+            en("Three or more elements of one kind (select them first, or fill the three boxes and pick on in Further elements): each constraint for all of them at once. Lines: Equal Length, Parallelism, Horizontal, Vertical, Fix; circles and arcs: Equal Radius, Concentricity, Fix; ellipses: Concentricity, Fix; points: Coincidence, Fix. What the sketch holds already is left out, so nothing gets over-constrained; unticking removes those among the elements. A selection of more than three used to count only its first three; now all of it counts, and more than three elements of different kinds offer nothing."),
+        ],
+        creates: en("The ticked constraints, dimensions at their measured value, on the branch the geometry is on now (nothing flips); unticked existing ones are removed. A Distance between two lines keeps them parallel by itself (to the H or V axis a Parallelism comes with it). A Tangency or Coincidence with a circle or arc moves it and keeps its radius. A Midpoint, a Coincidence of two points, a Concentricity or a Fix replaces a point-on-curve coincidence it makes redundant (a point on a line made its midpoint). After OK nothing stays selected. One undo step."),
+        shortcuts: t("Enter is OK, Esc is Cancel.", "Enter Tamam, Esc İptal'dir."),
+        tips: t(
+            "Nothing selected is not an error: the dialog waits for picks. OK with empty boxes says what is missing.",
+            "Hiçbir şey seçili değilse hata değildir: iletişim kutusu seçim bekler. Boş kutularla Tamam neyin eksik olduğunu söyler.",
+        ),
+        dev: Dev {
+            code: "commands::constraint_dialog::ConstraintDialog (Command); constraint::applicable(); existing()",
+            files: &[CONSTRAINT, CONSTRAIN, "crates/kangal-sketch/src/sketch.rs", "crates/kangal-cmd-sketch/src/commands/constraint_group.rs"],
+            events: "run; click_element / click_point (SelFilter::SketchGeometry); set_field (f_element_1, f_element_2, f_element_3, f_element_more, c_*); ok / cancel",
+            data: "ConstraintKind::* added with Sketch::constrain, removed with Sketch::unconstrain",
+            kernel: "",
+            tests: &[
+                "crates/kangal-commands/tests/general/base/constraints.rs::the_constraint_dialog_adds_and_removes_constraints",
+                "crates/kangal-commands/tests/sketch/session_sketch_arc_dimensions_tests.rs::arc_angle_and_arc_length_dimensions_drive_the_arc",
+                "crates/kangal-commands/tests/sketch/session_sketch_angles_and_tangency_tests.rs::two_lines_and_an_axis_are_made_symmetric_in_the_dialog",
+                "crates/kangal-commands/tests/surface/session_symmetry_tests.rs::a_mirrored_key_profile_has_one_symmetry_per_element",
+                "crates/kangal-commands/tests/surface/session_symmetry_tests.rs::three_points_and_two_circles_take_equidistance_and_symmetry",
+                "crates/kangal-commands/tests/sketch/session_sketch_angles_and_tangency_tests.rs::a_circle_takes_a_distance_from_a_point_a_line_or_another_circle",
+                "crates/kangal-commands/tests/sketch/session_sketch_auto_tests.rs::the_constraint_dialog_puts_a_line_on_an_axis_with_coincidence",
+                "crates/kangal-commands/tests/sketch/session_sketch_auto_tests.rs::a_midpoint_replaces_the_point_on_line_it_implies",
+                "crates/kangal-commands/tests/sketch/session_sketch_ways_tests.rs::several_lines_are_made_equal_and_free_again",
+                "crates/kangal-app/src/app_modify_tests.rs::ok_in_the_constraint_dialog_leaves_nothing_selected",
+                "crates/kangal-app/src/app/tests/constraints.rs::the_constraint_dialog_opens_with_selection_boxes_and_takes_an_axis",
+            ],
+            notes: &["docs/design/solver.md", "docs/design/sketch-inference.md"],
+        },
+    },
+    ToolHelp {
+        id: "constraint",
+        summary: t(
+            "Quick dimension: one element gives its length, a circle its diameter, an arc its radius; two give their distance or angle.",
+            "Hızlı ölçü: bir eleman uzunluğunu, bir daire çapını, bir yay yarıçapını; iki eleman mesafelerini veya açılarını verir.",
+        ),
+        when: t("For dimensions, one at a time.", "Ölçüler için, birer birer."),
+        steps: &[
+            t(
+                "Click Constraint, click an element: its dimension follows the cursor; click where the value should go.",
+                "Kısıt'a tıklayın, bir elemana tıklayın: ölçüsü imleci izler; değerin gideceği yere tıklayın.",
+            ),
+            t(
+                "Or click a second element instead: their distance (parallel lines, points, centres) or the angle (lines that are not parallel) is added at once, and its value follows the cursor; click where it should go. Esc, another command or leaving the sketch keeps the dimension and leaves its value where the view puts it.",
+                "Veya bunun yerine ikinci bir elemana tıklayın: mesafeleri (paralel çizgiler, noktalar, merkezler) veya açı (paralel olmayan çizgiler) hemen eklenir ve değeri imleci izler; gideceği yere tıklayın. Esc, başka bir komut veya taslaktan çıkmak ölçüyü korur ve değerini görünümün koyduğu yerde bırakır.",
+            ),
+            en("Starting Constraint again, or Esc, forgets a first pick that waits for its second: the next click is a new first pick."),
+            t(
+                "Selection first: with two suitable elements selected the dimension is added at once and its value follows the cursor to be placed; with one, it is the first pick.",
+                "Önce seçim: uygun iki eleman seçiliyse ölçü hemen eklenir ve değeri yerleştirilmek üzere imleci izler; biri seçiliyse ilk seçimdir.",
+            ),
+            t(
+                "Between two points, the settings window's Measure direction row chooses True distance (the default), Horizontal Measure Direction or Vertical Measure Direction: the dimension then measures only the H or the V difference and is drawn with extension lines along the other direction.",
+                "İki nokta arasında, ayar penceresindeki Ölçü yönü satırı Gerçek mesafe (varsayılan), Yatay ölçü yönü veya Dikey ölçü yönü seçer: ölçü yalnızca yatay veya dikey farkı ölçer ve uzatma çizgileri diğer yönde çizilir.",
+            ),
+        ],
+        inputs: &[en("Measure direction; under More, Circles measured from: Centre (the default), Nearest side or Farthest side, for a distance to or between circles and arcs. The definition of such a dimension (double-click) has the same choice for each circle."), en("A size too many becomes: Read-only (the default) or A size. When the others give a size already, the new one would make the sketch over-defined: it is made read-only (its value in brackets follows the geometry), the prompt says so and this row moves up into sight while the value waits to be placed; with A size chosen it is solved like the others and the sketch shows what is over-defined. Constraints Defined in Dialog Box shows the row as soon as such a size is ticked. Once another size is gone, untick Reference in its definition to make it a size.")],
+        creates: en("ConstraintKind::Length, Diameter (a full circle), Radius (an arc), Distance, DirectedDistance (horizontal or vertical, between two points) or Angle at the measured value (double-click its value to change it). A distance between two lines keeps them parallel by itself (to the H or V axis a Parallelism comes with it). The tree and MCP name constraints: a distance is Offset.n, horizontal and vertical are Parallelism.n, a fix is Fixed.n; n comes from one counter for every constraint of the part, so a second sketch goes on after the first one's numbers. The Constraint Definition dialog (double-click) has Reference (a driven dimension: not solved, its value follows the geometry and is shown in brackets), Deactivate (kept, not solved, drawn dimmed), Measure direction (Along the elements, Horizontal, Vertical) for a length or a distance between points, and Radius / Diameter for a circle. Its element boxes put the constraint on another element (reconnect): click a box, then the element; the value is measured again. A geometric constraint opens the same way by a double-click on its symbol. Right-click any constraint for Deactivate / Activate. A placed value is kept relative to what it measures and moves with it when the geometry changes. One undo step, placement included."),
+        shortcuts: t(
+            "Double-click the button: repeats until Esc. Double-click a dimension's value to edit it, or right-click it for Definition... (the same dialog) and Edit formula... (the same dialog with the f(x) formula line open); drag the value to move it. In the dialog Enter is OK, Esc is Cancel.",
+            "Düğmeye çift tıklama: Esc'e kadar tekrarlar. Düzenlemek için bir ölçünün değerine çift tıklayın ya da sağ tıklayıp Tanım... (aynı pencere) veya Formülü düzenle... (f(x) formül satırı açık aynı pencere) seçin; taşımak için değeri sürükleyin. Pencerede Enter Tamam, Esc İptal'dir.",
+        ),
+        tips: en("An axis alone has no length. Circles and arcs are measured from their centres unless another side is chosen. Two lines that are not parallel never get a distance, only an angle."),
+        dev: Dev {
+            code: "commands::constraint::PickConstraint::quick() (Command); quick(); DimensionEdit (Constraint Definition) for double-click; Session::set_constraint_deactivated; DocState::number_constraints",
+            files: &[CONSTRAINT, CONSTRAIN, SKETCHER_VIEW],
+            events: "run; click_element / click_point; hover; point (places a dimension's value); edit_constraint; drag_label",
+            data: "ConstraintKind::Length / Radius / Distance / DirectedDistance / Angle with a sketch_label::Label relative to its geometry",
+            kernel: "",
+            tests: &[
+                "crates/kangal-commands/tests/general/base/sketch_drawing.rs::quick_constraint_and_contact_commands",
+                "crates/kangal-commands/tests/sketch/session_directed_tests.rs::horizontal_and_vertical_dimensions_to_the_origin_place_the_point",
+                "crates/kangal-commands/tests/sketch/session_sketch_auto_tests.rs::starting_constraint_again_forgets_the_pending_first_pick",
+                "crates/kangal-commands/tests/sketch/session_sketch_auto_tests.rs::a_distance_between_two_lines_needs_them_parallel_and_keeps_them_so",
+                "crates/kangal-commands/tests/sketch/session_sketch_auto_tests.rs::the_constraint_tool_gives_a_full_circle_a_diameter",
+                "crates/kangal-commands/tests/sketch/session_sketch_auto_tests.rs::a_distance_between_two_lines_adds_no_parallelism",
+                "crates/kangal-sketch/src/constrain/tests/conformance.rs::a_distance_between_two_lines_makes_them_parallel",
+                "crates/kangal-sketch/src/constrain/tests/conformance.rs::constraints_have_their_usual_names",
+                "crates/kangal-app/src/app/tests/constraints.rs::the_constraint_command_places_a_dimension_that_can_be_moved",
+                "crates/kangal-app/src/app/tests/constraints.rs::dimensions_open_on_double_click_and_geometry_follows_a_drag",
+                "crates/kangal-commands/tests/sketch/session_dimension_tests.rs::a_two_element_dimension_follows_the_cursor_and_a_click_places_it",
+                "crates/kangal-commands/tests/sketch/session_dimension_tests.rs::ending_a_placement_any_other_way_keeps_the_dimension_where_the_view_puts_it",
+                "crates/kangal-commands/tests/sketch/session_dimension_tests.rs::a_placed_value_moves_with_its_geometry",
+                "crates/kangal-commands/tests/sketch/session_surplus_tests.rs::a_diagonal_too_many_is_read_only",
+                "crates/kangal-app/src/app/tests/constraints.rs::a_dimension_of_two_elements_follows_the_mouse_and_a_click_places_it",
+                "crates/kangal-commands/tests/sketch/session_constraint_definition_tests.rs::a_constraint_is_put_on_another_element",
+                "crates/kangal-commands/tests/sketch/session_constraint_definition_tests.rs::a_geometric_constraint_is_put_on_another_line",
+                "crates/kangal-commands/tests/sketch/session_constraint_definition_tests.rs::a_reference_dimension_follows_the_geometry_and_is_not_solved",
+                "crates/kangal-commands/tests/sketch/session_constraint_definition_tests.rs::a_deactivated_constraint_stays_but_is_not_solved",
+                "crates/kangal-commands/tests/sketch/session_constraint_definition_tests.rs::the_radius_diameter_switch_keeps_the_circle",
+                "crates/kangal-commands/tests/sketch/session_constraint_definition_tests.rs::the_measure_direction_turns_a_length_into_a_horizontal_distance_and_back",
+                "crates/kangal-commands/tests/sketch/session_constraint_definition_tests.rs::constraints_are_numbered_across_the_part",
+                "crates/kangal-commands/tests/sketch/session_constraint_definition_tests.rs::a_saved_part_keeps_its_modes_and_numbers",
+            ],
+            notes: &["docs/design/solver.md", "docs/design/sketch-dimensions.md"],
+        },
+    },
+    ToolHelp {
+        id: "contact",
+        summary: t(
+            "Brings two elements into contact: coincidence (two lines: collinear), tangency or concentricity.",
+            "İki elemanı temasa getirir: çakışıklık (iki çizgi: doğrusal), teğetlik veya eş merkezlilik.",
+        ),
+        when: t("To join or touch two elements.", "İki elemanı birleştirmek veya değdirmek için."),
+        steps: &[
+            t("Click Contact Constraint, then two elements or points.", "Temas Kısıtı'na, sonra iki elemana veya noktaya tıklayın."),
+            t(
+                "Selection first: with two suitable elements selected it is applied at once.",
+                "Önce seçim: uygun iki eleman seçiliyse hemen uygulanır.",
+            ),
+        ],
+        inputs: &[],
+        creates: en("A point with a point or a curve: Coincidence; two lines: Coincidence, kept as the second line's ends on the first (collinear); a line and a circle or arc: Tangency; two circles: Concentricity. A circle or arc moves to touch and keeps its radius (when nothing else can satisfy the contact, the radius gives way). One undo step."),
+        shortcuts: t("Double-click the button: repeats until Esc.", "Düğmeye çift tıklama: Esc'e kadar tekrarlar."),
+        tips: t(
+            "Two lines become collinear; use the dialog for parallelism and the like.",
+            "İki çizgi doğrusal olur; paralellik gibileri için iletişim kutusunu kullanın.",
+        ),
+        dev: Dev {
+            code: "commands::constraint::PickConstraint::contact() (Command); contact()",
+            files: &[CONSTRAINT, CONSTRAIN],
+            events: "run; click_element / click_point",
+            data: "ConstraintKind::Coincident (two lines: two point-on-line coincidences) / Tangent / Concentric",
+            kernel: "",
+            tests: &[
+                "crates/kangal-commands/tests/general/base/sketch_drawing.rs::quick_constraint_and_contact_commands",
+                "crates/kangal-commands/tests/sketch/session_sketch_auto_tests.rs::contact_between_a_circle_and_a_line_moves_the_circle_and_keeps_its_radius",
+                "crates/kangal-commands/tests/sketch/session_sketch_auto_tests.rs::contact_on_two_lines_makes_them_collinear",
+            ],
+            notes: &["docs/design/solver.md"],
+        },
+    },
+    ToolHelp {
+        id: "auto_constraint",
+        summary: en("Adds the geometric constraints a set of elements already has: joints, centres, axis-parallel lines, smooth joints."),
+        when: en("After drawing freely or importing an outline: to tie its ends together and hold its lines level before dimensioning."),
+        steps: &[
+            en("Select the elements (or click Auto Constraint and pick them into the Elements box)."),
+            en("To dimension as well: click the Reference elements box, pick lines or the H / V axis, choose Chained or Stacked."),
+            en("For a symmetric outline: click the Symmetry lines box and pick the axis or line it is symmetric about."),
+            en("Set the Tolerance (how far apart ends may be and still meet) and press OK."),
+        ],
+        inputs: &[en("Elements to be constrained (box, several); Reference elements (box: lines of the sketch, the H and V axes; a second pick takes one out); Symmetry lines (box, the same kinds); Constraint mode: Chained or Stacked (only with references); Tolerance.")],
+        creates: en(
+            "Coincidences of ends closer than the tolerance, Concentricity of circles and arcs whose centres meet, Horizontal / Vertical for lines within about 0.5 degrees of the axes, Tangency where an arc joins a line or an arc smoothly. Points, lines, circles and arcs that are mirror images about a symmetry line get a Symmetry about it. With reference elements also dimensions: points on a reference lie on it; every other point gets its distance from each reference, Stacked (all from the reference) or Chained (nearest first, each from the level before; for a slanted reference Chained works as Stacked); circles their diameter, arcs their radius. A constraint the others imply already is left out, so the sketch never becomes over-constrained. One undo step; an empty box does nothing.",
+        ),
+        shortcuts: NONE,
+        tips: en("Running it again on the same elements adds nothing."),
+        dev: Dev {
+            code: "commands::auto_constrain::AutoConstrain (Command); auto_constrain()",
+            files: &["crates/kangal-cmd-sketch/src/commands/auto_constrain.rs", "crates/kangal-cmd-sketch/src/auto_constraint.rs"],
+            events: "run; set_field (elements box, tolerance); pick; ok; cancel",
+            data: "ConstraintKind::Coincident / Concentric / Horizontal / Vertical / Tangent / Distance / DirectedDistance / Radius / Diameter",
+            kernel: "",
+            tests: &[
+                "crates/kangal-cmd-sketch/src/commands/auto_constrain.rs::tests::an_unconstrained_slot_gets_its_joints_axes_and_centres",
+                "crates/kangal-commands/tests/sketch/session_sketch_arc_dimensions_tests.rs::auto_constraint_dimensions_from_the_axes_chained_and_stacked",
+                "crates/kangal-commands/tests/sketch/session_ellipse_tests.rs::auto_constraint_ties_a_selected_outline_in_one_undo_step",
+            ],
+            notes: &["docs/design/sketch-relimit-shapes.md", "docs/design/sketch-inference.md"],
+        },
+    },
+    ToolHelp {
+        id: "tidy_dimensions",
+        summary: en("Puts the values of all dimensions of the sketch in rows around it, so that none covers another."),
+        when: en("When a sketch has become hard to read."),
+        steps: &[en("Click Tidy Dimensions, change the distance between the rows if wanted, then OK.")],
+        inputs: &[en("Distance between rows; Also those placed by hand.")],
+        creates: en("New places of the values, the short dimensions inside and the long ones outside. No geometry moves. One undo step."),
+        shortcuts: NONE,
+        tips: en("Radii, angles and slanted dimensions stay beside their element, where they cover least."),
+        dev: Dev {
+            code: "commands::tidy_sizes::TidySizes (Command); kangal_sketch::tidy_sizes::places",
+            files: &["crates/kangal-cmd-sketch/src/commands/tidy_sizes.rs", "crates/kangal-sketch/src/tidy_sizes.rs"],
+            events: "run; set_field(td_spacing, td_all); ok",
+            data: "Constraint label positions (Sketch::place_label)",
+            kernel: "",
+            tests: &["crates/kangal-commands/tests/sketch/session_clash_and_curve_tests.rs::dimensions_are_tidied_in_one_undo_step"],
+            notes: &["docs/design/sketch-dimensions.md"],
+        },
+    },
+    ToolHelp {
+        id: "sketch_other_solutions",
+        summary: en("Pages through the other places an element can take with the same constraints."),
+        when: en("When an arc, a circle or a line has settled on the wrong side."),
+        steps: &[
+            en("Click Other Solutions, then the element (selection first works too)."),
+            en("Next and Previous show each solution; OK takes the one shown."),
+        ],
+        inputs: &[en("Element; Solution; Next; Previous.")],
+        creates: en("The sketch as shown, with the sides its constraints keep from now on. One undo step."),
+        shortcuts: NONE,
+        tips: en("The nearest solution comes first. At most six constraints of the element are tried on their other side."),
+        dev: Dev {
+            code: "commands::other_solutions::OtherSolutions (Command); constrain::others",
+            files: &["crates/kangal-cmd-sketch/src/commands/other_solutions.rs", "crates/kangal-sketch/src/constrain/others.rs"],
+            events: "run; click_element; press(os_next, os_back); ok",
+            data: "ConstraintKind side, ccw, reversed",
+            kernel: "kangal_solve",
+            tests: &["crates/kangal-commands/tests/sketch/session_clash_and_curve_tests.rs::a_circle_is_taken_to_the_other_side_of_its_line"],
+            notes: &["docs/design/sketch-clashes.md"],
+        },
+    },
+    ToolHelp {
+        id: "sketch_status",
+        summary: en("Tells how well the sketch is defined, which constraints clash and what is still free, with a way out for each."),
+        when: en("Before padding, when a dimension is refused, or to find what is still missing."),
+        steps: &[
+            en("Click Sketch Solving Status in INSPECT and read the report."),
+            en("At a clash: choose one of its constraints and set it to the value that fits, make it read-only or take it out."),
+            en("At a motion: choose it, watch it move, and add the dimension that holds it."),
+        ],
+        inputs: &[
+            en("Read-only: Status, Degrees of freedom, Redundant constraints, Conflicting constraints, Closed profiles, Open ends."),
+            en("Clashing constraints: the smallest sets that cannot hold together, each with the value asked for and the one that fits; What is still free: the motions, with Place in the swing."),
+        ],
+        creates: en("Nothing by itself. Each way out and each added dimension is one undo step."),
+        shortcuts: NONE,
+        tips: en("Element colours tell the same: fully defined elements are green, conflicts red. A sketch may have several clashes at once; it moves again when the last is gone."),
+        dev: Dev {
+            code: "commands::sketch_status::SketchStatus (Command); summarize()",
+            files: &[
+                "crates/kangal-cmd-sketch/src/commands/sketch_status.rs",
+                "crates/kangal-cmd-sketch/src/commands/sketch_status/ways_out.rs",
+                "crates/kangal-cmd-sketch/src/commands/sketch_status/free.rs",
+                CONSTRAIN,
+            ],
+            events: "run; select_row(f_clash, f_motions); press(f_clash_fit, f_clash_read_only, f_clash_take_out, f_motion_play, f_motion_pause, f_motion_hold); set_field(f_motion_place); ok / cancel",
+            data: "the value or the state of a constraint; else a snapshot of constrain::solve on a copy",
+            kernel: "kangal_kernel::profile::find_loops for closed profiles; kangal_solve diagnosis",
+            tests: &[
+                "crates/kangal-commands/tests/sketch/session_clash_and_curve_tests.rs::two_clashes_are_listed_and_each_has_a_way_out",
+                "crates/kangal-commands/tests/sketch/session_clash_and_curve_tests.rs::a_free_motion_is_shown_and_held",
+                "crates/kangal-commands/tests/general/base/sketch_status.rs::sketch_status_reports_a_snapshot_and_closes_with_ok_or_cancel",
+                "crates/kangal-app/src/app/tests/constraints.rs::sketch_solving_status_button_opens_a_read_only_report",
+            ],
+            notes: &["docs/design/solver.md", "docs/design/sketch-clashes.md"],
+        },
+    },
+    ToolHelp {
+        id: "fix_together",
+        summary: en("Makes elements one rigid set: they keep their shape and move and turn together."),
+        when: en("To keep a drawn detail (a key, a cut-out) exactly as it is while placing it as a whole with two or three more constraints."),
+        steps: &[
+            en("Select the elements (or click Fix Together and pick them into the Elements box), then press OK."),
+        ],
+        inputs: &[en("Elements (box, several).")],
+        creates: en(
+            "One Fix Together constraint: the set has three freedoms left (two of position, one of turn). Constraints inside the set that do not place or turn it are held by the set and no longer reported as redundant; a dimension inside the set that disagrees with it is reported as conflicting. Deleting the constraint frees the elements again. One undo step; an empty box does nothing.",
+        ),
+        shortcuts: NONE,
+        tips: en("Horizontal, Vertical, Fix and directed distances between elements of the set still act on it: one Horizontal stops it turning."),
+        dev: Dev {
+            code: "commands::fix_together::FixTogether (Command); constrain::rigid_equations, held_by_set",
+            files: &["crates/kangal-cmd-sketch/src/commands/fix_together.rs", CONSTRAIN],
+            events: "run; set_field (elements box); pick; ok; cancel",
+            data: "ConstraintKind::FixTogether",
+            kernel: "",
+            tests: &[
+                "crates/kangal-commands/tests/sketch/session_sketch_lines_and_connect_tests.rs::fix_together_moves_a_key_rigidly",
+            ],
+            notes: &["docs/design/sketch-fix-together.md"],
+        },
+    },
+    ToolHelp {
+        id: "edit_multi_constraint",
+        summary: en("Lists the dimensions of the sketch and changes several of them at once."),
+        when: en("When a new size needs several values that only fit together, or to look through all dimensions of a sketch."),
+        steps: &[
+            en("Click Edit Multi-Constraint in the CONSTRAINT menu; select dimensions first to list only those."),
+            en("Click a row: its dimension is highlighted; type its value. The value it had stays beside it."),
+            en("OK solves all new values together."),
+        ],
+        inputs: &[
+            en("Dimensions; Value; Tolerance with its upper and lower deviation (typing the upper one sets the lower one to the same size until you type that); Restore this value; Restore all values."),
+        ],
+        creates: en("New values of the changed dimensions, as one undo step."),
+        shortcuts: NONE,
+        tips: en("Reference dimensions and those a formula drives are not listed. Values the sketch cannot take together are refused with a message and nothing changes."),
+        dev: Dev {
+            code: "commands::edit_dimensions::EditDimensions (Command)",
+            files: &[
+            "crates/kangal-cmd-sketch/src/commands/edit_dimensions.rs",
+        ],
+            events: "run; set_field(f_dimensions, List { selected }); set_field(f_value); ok",
+            data: "the values of ConstraintKind dimensions",
+            kernel: "",
+            tests: &[
+            "crates/kangal-commands/tests/sketch/session_sketch_options_tests.rs::several_dimensions_change_together",
+        ],
+            notes: &["docs/design/sketch-options.md"],
+        },
+    },
+    ToolHelp {
+        id: "animate_constraint",
+        summary: en("Runs a dimension from one value to another and shows how the sketch moves with it."),
+        when: en("To see a linkage or a cam move, to find the size where a profile breaks, or to check that a sketch is constrained as meant."),
+        steps: &[
+            en("Click Animate Constraint in the CONSTRAINT menu; a dimension selected before is taken."),
+            en("Choose the dimension in the list, set its first and last value and press Play. Or drag the Value slider, or go step by step."),
+            en("Keep this value makes the position the sketch's own; OK and Cancel leave the sketch as it was."),
+        ],
+        inputs: &[
+            en("Dimensions; First value, Last value (half and one and a half of its own at first); Value; Seconds for the range; At the end: stop, start again, go back and forth; Steps in the range."),
+        ],
+        creates: en("Nothing while it runs: the moving sketch is a preview. Keep this value changes the dimension, as one undo step."),
+        shortcuts: NONE,
+        tips: en("It stops where the sketch cannot take the next value and says so. More steps follow a tight turn better. Reference dimensions and those a formula drives are not listed."),
+        dev: Dev {
+            code: "commands::animate::Animate (Command: play, set_field, press, rubber); Session::tick",
+            files: &["crates/kangal-cmd-sketch/src/commands/animate.rs"],
+            events: "run; set_field(f_anim_dimensions, List { selected }); set_field(f_anim_value, Slider); press(f_anim_play, f_anim_pause, f_anim_back, f_anim_forward, f_anim_reset, f_anim_keep); ok / cancel",
+            data: "a copy of the Sketch solved at each value",
+            kernel: "",
+            tests: &["crates/kangal-commands/tests/sketch/session_animate_tests.rs::a_crank_runs_through_its_angle_and_the_document_stays"],
+            notes: &["docs/design/sketch-options.md"],
+        },
+    },
+];

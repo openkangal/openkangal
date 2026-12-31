@@ -1,0 +1,38 @@
+[package]
+name = "kangal-simjob"
+description = "Runs a computation in a process of its own, with progress, Cancel and a report of a crash"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+# The closed room of a worker that computes for others (src/process/room): what
+# the systems offer for it, as they declare it. Both MIT OR Apache-2.0.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Isolation",
+    "Win32_System_JobObjects",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+libc = "0.2"
+
+# The program the tests start as a worker (tests/process.rs); not shipped.
+[[bin]]
+name = "kangal-simjob-test-worker"
+path = "test-worker/main.rs"
+test = false
+doc = false

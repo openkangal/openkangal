@@ -1,0 +1,46 @@
+{
+  "description": "A fillet of radius 3 on a top edge of the block.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "fillet",
+      "edges": [
+        [
+          20,
+          0,
+          10
+        ]
+      ],
+      "radius": 3
+    }
+  ]
+}

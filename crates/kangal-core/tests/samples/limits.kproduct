@@ -1,0 +1,272 @@
+{
+  "created": "2026-12-09T08:00:00Z",
+  "document": {
+    "components": [
+      {
+        "id": 1,
+        "instance": "Bracket.1",
+        "placement": {
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "source": {
+          "Document": "a1000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "id": 2,
+        "instance": "Shaft.1",
+        "placement": {
+          "rotation": [
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            20.0
+          ]
+        },
+        "source": {
+          "Document": "a1000000-0000-4000-8000-000000000002"
+        }
+      },
+      {
+        "id": 3,
+        "instance": "Bolt.1",
+        "placement": {
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            30.0,
+            0.0,
+            10.0
+          ]
+        },
+        "source": {
+          "Document": "a1000000-0000-4000-8000-000000000003"
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "id": 4,
+        "kind": {
+          "Fix": {
+            "component": 1
+          }
+        },
+        "name": "Fix.1"
+      },
+      {
+        "elements": [
+          {
+            "component": 2,
+            "name": {
+              "Face": {
+                "element": 2,
+                "feature": 4,
+                "role": "Side"
+              }
+            }
+          },
+          {
+            "component": 1,
+            "name": {
+              "Face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              }
+            }
+          }
+        ],
+        "id": 5,
+        "kind": {
+          "Coincidence": {
+            "orientation": "Undefined"
+          }
+        },
+        "name": "Coincidence.1"
+      },
+      {
+        "elements": [
+          {
+            "component": 2,
+            "name": {
+              "Face": {
+                "element": 1,
+                "feature": 4,
+                "role": "StartCap"
+              }
+            }
+          },
+          {
+            "component": 1,
+            "name": {
+              "Face": {
+                "element": 1,
+                "feature": 3,
+                "role": "EndCap"
+              }
+            }
+          }
+        ],
+        "id": 6,
+        "kind": "Contact",
+        "name": "Contact.1",
+        "tangent": "Outside"
+      },
+      {
+        "elements": [
+          {
+            "component": 3,
+            "name": {
+              "Face": {
+                "element": 1,
+                "feature": 3,
+                "role": "StartCap"
+              }
+            }
+          },
+          {
+            "component": 1,
+            "name": {
+              "Face": {
+                "element": 1,
+                "feature": 3,
+                "role": "EndCap"
+              }
+            }
+          }
+        ],
+        "id": 7,
+        "kind": {
+          "Offset": {
+            "distance": 2.5,
+            "orientation": "Opposite"
+          }
+        },
+        "limits": [
+          1.0,
+          4.5
+        ],
+        "name": "Offset.1"
+      },
+      {
+        "active": false,
+        "elements": [
+          {
+            "component": 3,
+            "name": {
+              "Face": {
+                "element": 1,
+                "feature": 3,
+                "role": "Side"
+              }
+            }
+          },
+          {
+            "component": 1,
+            "name": {
+              "Face": {
+                "element": 1,
+                "feature": 3,
+                "role": "Side"
+              }
+            }
+          }
+        ],
+        "id": 8,
+        "kind": {
+          "Angle": {
+            "angle": 0.5235987755982988,
+            "mode": "Angle"
+          }
+        },
+        "limits": [
+          0.0,
+          0.7853981633974483
+        ],
+        "name": "Angle.1"
+      }
+    ],
+    "documents": [
+      {
+        "id": "a1000000-0000-4000-8000-000000000001",
+        "kind": "part",
+        "name": "Bracket",
+        "path": "Bracket.kpart"
+      },
+      {
+        "id": "a1000000-0000-4000-8000-000000000002",
+        "kind": "part",
+        "name": "Shaft",
+        "path": "parts/Shaft.kpart"
+      },
+      {
+        "id": "a1000000-0000-4000-8000-000000000003",
+        "kind": "part",
+        "name": "Bolt"
+      }
+    ],
+    "name": "Gearbox",
+    "next_id": 9
+  },
+  "format": "kproduct",
+  "id": "a2000000-0000-4000-8000-0000000000fe",
+  "modified": "2026-12-09T08:30:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

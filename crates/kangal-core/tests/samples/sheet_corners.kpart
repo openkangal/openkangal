@@ -1,0 +1,509 @@
+{
+  "document": {
+    "counters": {
+      "Sheet Metal Parameter": 1,
+      "Sketch": 1,
+      "Wall": 1,
+      "Wall On Edge": 2
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "SheetMetalParameters": {
+            "bend_radius": 2.0,
+            "corner_relief": "TearDrop",
+            "extremity": "Minimum",
+            "k_factor": "Din",
+            "min_bend_radius": 0.0,
+            "relief_l1": 1.0,
+            "relief_l2": 2.0,
+            "thickness": 1.5
+          }
+        },
+        "name": "Sheet Metal Parameter.1"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      120.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      120.0,
+                      0.0
+                    ],
+                    "b": [
+                      120.0,
+                      80.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      120.0,
+                      80.0
+                    ],
+                    "b": [
+                      0.0,
+                      80.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      80.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 5,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "SmWall": {
+            "invert": false,
+            "position": "Extreme",
+            "sketch": 6
+          }
+        },
+        "name": "Wall.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "SmWallOnEdge": {
+            "angle": 1.5707963267948966,
+            "clearance": 0.0,
+            "edges": [
+              {
+                "ends": [
+                  [
+                    {
+                      "element": 2,
+                      "feature": 7,
+                      "role": "Side"
+                    }
+                  ],
+                  [
+                    {
+                      "element": 4,
+                      "feature": 7,
+                      "role": "Side"
+                    }
+                  ]
+                ],
+                "faces": [
+                  {
+                    "element": 1,
+                    "feature": 7,
+                    "role": "EndCap",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        60.0,
+                        40.0,
+                        1.5
+                      ],
+                      "dir": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "kind": "Plane",
+                      "made": 1,
+                      "of": 1,
+                      "size": 400.0
+                    }
+                  },
+                  {
+                    "element": 1,
+                    "feature": 7,
+                    "role": "Side",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        60.0,
+                        0.0,
+                        0.75
+                      ],
+                      "dir": [
+                        0.0,
+                        -1.0,
+                        0.0
+                      ],
+                      "kind": "Plane",
+                      "made": 4,
+                      "of": 1,
+                      "size": 243.0
+                    }
+                  }
+                ]
+              },
+              {
+                "ends": [
+                  [
+                    {
+                      "element": 1,
+                      "feature": 7,
+                      "role": "Side"
+                    }
+                  ],
+                  [
+                    {
+                      "element": 3,
+                      "feature": 7,
+                      "role": "Side"
+                    }
+                  ]
+                ],
+                "faces": [
+                  {
+                    "element": 1,
+                    "feature": 7,
+                    "role": "EndCap",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        60.0,
+                        40.0,
+                        1.5
+                      ],
+                      "dir": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "kind": "Plane",
+                      "made": 1,
+                      "of": 1,
+                      "size": 400.0
+                    }
+                  },
+                  {
+                    "element": 2,
+                    "feature": 7,
+                    "role": "Side",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        120.0,
+                        40.0,
+                        0.75
+                      ],
+                      "dir": [
+                        1.0,
+                        0.0,
+                        0.0
+                      ],
+                      "kind": "Plane",
+                      "made": 4,
+                      "of": 1,
+                      "size": 163.0
+                    }
+                  }
+                ]
+              },
+              {
+                "ends": [
+                  [
+                    {
+                      "element": 2,
+                      "feature": 7,
+                      "role": "Side"
+                    }
+                  ],
+                  [
+                    {
+                      "element": 4,
+                      "feature": 7,
+                      "role": "Side"
+                    }
+                  ]
+                ],
+                "faces": [
+                  {
+                    "element": 1,
+                    "feature": 7,
+                    "role": "EndCap",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        60.0,
+                        40.0,
+                        1.5
+                      ],
+                      "dir": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "kind": "Plane",
+                      "made": 1,
+                      "of": 1,
+                      "size": 400.0
+                    }
+                  },
+                  {
+                    "element": 3,
+                    "feature": 7,
+                    "role": "Side",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        60.0,
+                        80.0,
+                        0.75
+                      ],
+                      "dir": [
+                        0.0,
+                        1.0,
+                        0.0
+                      ],
+                      "kind": "Plane",
+                      "made": 4,
+                      "of": 1,
+                      "size": 243.0
+                    }
+                  }
+                ]
+              }
+            ],
+            "height": 30.0,
+            "invert": false,
+            "reverse": false
+          }
+        },
+        "name": "Wall On Edge.1"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "SmWallOnEdge": {
+            "angle": 1.5707963267948966,
+            "clearance": 0.5,
+            "edges": [
+              {
+                "ends": [
+                  [
+                    {
+                      "element": 1,
+                      "feature": 8,
+                      "role": "Bend"
+                    },
+                    {
+                      "element": 3,
+                      "feature": 8,
+                      "role": "Bend"
+                    }
+                  ],
+                  [
+                    {
+                      "element": 21,
+                      "feature": 8,
+                      "role": "Bend"
+                    },
+                    {
+                      "element": 24,
+                      "feature": 8,
+                      "role": "Bend"
+                    }
+                  ]
+                ],
+                "faces": [
+                  {
+                    "element": 1,
+                    "feature": 7,
+                    "role": "EndCap",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        60.470982,
+                        40.0,
+                        1.5
+                      ],
+                      "dir": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "kind": "Plane",
+                      "made": 1,
+                      "of": 1,
+                      "size": 396.111933
+                    }
+                  },
+                  {
+                    "element": 4,
+                    "feature": 7,
+                    "role": "Side",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        0.0,
+                        40.0,
+                        0.75
+                      ],
+                      "dir": [
+                        -1.0,
+                        0.0,
+                        0.0
+                      ],
+                      "kind": "Plane",
+                      "made": 1,
+                      "of": 1,
+                      "size": 149.0
+                    }
+                  }
+                ]
+              }
+            ],
+            "height": 25.0,
+            "height_type": "InnerMould",
+            "invert": false,
+            "reverse": false
+          }
+        },
+        "name": "Wall On Edge.2"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 10
+  },
+  "format": "kpart",
+  "id": "9d860d1f-ce2f-4150-a34b-43ff9391ccc0",
+  "modified": "2026-12-16T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

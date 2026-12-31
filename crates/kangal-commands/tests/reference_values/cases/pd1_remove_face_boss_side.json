@@ -1,0 +1,10 @@
+{
+  "description": "PD1. Remove Face given only the side of a boss on a plate.",
+  "steps": [
+    {"op": "sketch", "plane": "xy", "elements": [{"polygon": [[0, 0], [60, 0], [60, 40], [0, 40]]}]},
+    {"op": "pad", "length": 10},
+    {"op": "sketch", "plane": "xy", "elements": [{"circle": {"center": [30, 20], "radius": 8}}]},
+    {"op": "pad", "length": 22},
+    {"op": "remove_face", "faces": [[38, 20, 16]]}
+  ]
+}

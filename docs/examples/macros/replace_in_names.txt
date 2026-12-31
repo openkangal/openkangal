@@ -1,0 +1,18 @@
+// openkangal macro 1
+// Replace a word in the names of all features
+let find = ask("Word to find", "Pad");
+let put = ask("Put in its place", "Boss");
+if find == "" { fail("give a word to find"); }
+if find == put { fail("both words are the same"); }
+
+let n = 0;
+for f in features() {
+    // The three planes and the bodies keep their names.
+    if f.kind != "Plane" && f.kind != "Body" && contains(f.name, find) {
+        let old = f.name;
+        rename(f, free_name(replace(old, find, put)));
+        print(`${old} -> ${f.name}`);
+        n += 1;
+    }
+}
+print(`${n} features renamed`);

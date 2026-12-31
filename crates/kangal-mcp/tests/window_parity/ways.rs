@@ -1,0 +1,290 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! The ways of an agent to what the window does by itself
+//! (docs/design/agent-parity.md).
+
+#[derive(Debug)]
+pub enum Way {
+    /// This tool does the same.
+    Tool(&'static str),
+    /// This command does, with `run_command`.
+    Command(&'static str),
+    /// Only a window needs it, or it is left to the person: why.
+    Window(&'static str),
+}
+
+use Way::{Command, Tool, Window};
+
+/// It is asked for or given back between two calls.
+const CARRIED_OUT: Way = Window("a request of the core that the window carries out");
+const STARTS: Way = Window("what the window read from the user's folder when it started");
+const CURSOR: Way = Window("a step of a drag; the tool for drags does the whole of it");
+const ACCOUNT: Way = Window("the account and its reports are for the person alone");
+const BESIDE: Way = Window("computed beside the window; a call waits for the result");
+
+/// The methods of the core that change something, are called by the window
+/// and not by the agent interface.
+pub const METHODS: &[(&str, Way)] = &[
+    ("activate_product", Tool("activate")),
+    ("activate_slot", Tool("set_field")),
+    ("answer_my_report", ACCOUNT),
+    ("artisan_edit_deferred", Tool("artisan_edit")),
+    ("artisan_update", Tool("artisan_edit")),
+    (
+        "ask_for_notices",
+        Window("the program asks once a day; problem_report tells the answer"),
+    ),
+    ("ask_delete_parameter", Tool("delete_parameter")),
+    ("ask_my_reports", ACCOUNT),
+    ("ask_tree", Command("tree_collapse_all")),
+    ("cancel_sign_in", ACCOUNT),
+    ("carry_out_orders", CARRIED_OUT),
+    ("check", Tool("answer_recovery")),
+    ("claim_report", ACCOUNT),
+    ("clear_field_formula", Tool("set_field")),
+    ("choose_decimal_sign", Command("document_units")),
+    ("choose_units", Command("document_units")),
+    ("click_constraint", Tool("click_constraint")),
+    (
+        "close_about",
+        Window("closes a window that only tells the version"),
+    ),
+    ("close_account", ACCOUNT),
+    ("close_my_reports", ACCOUNT),
+    ("command_drag_start", Tool("sketch_drag")),
+    (
+        "copy_text",
+        Window("the clipboard shared with other programs; get_state tells the values"),
+    ),
+    ("cycle_mode", Tool("set_field")),
+    (
+        "decline_notices",
+        Window("the person says that the program asks no more; the setting is theirs alone"),
+    ),
+    ("discard_all_unreadable", Tool("discard_recovery")),
+    (
+        "display_failed",
+        Window("the graphics of this window failed"),
+    ),
+    ("drag_live", CURSOR),
+    ("drawing_edit", Tool("activate")),
+    ("drawing_move_end", Tool("drag")),
+    ("drawing_move_view", Tool("drag")),
+    ("drawing_pick", Tool("click_feature")),
+    ("drop_compass", Command("compass_edit")),
+    ("drop_in_tree", Command("reorder")),
+    ("edit_compass", Command("compass_edit")),
+    ("edit_constraint", Tool("edit_constraint")),
+    ("edit_constraint_formula", Tool("set_field")),
+    ("edit_point", Tool("edit_point")),
+    ("end_polygon_trap", Tool("select_trapped")),
+    (
+        "file_not_written",
+        Window("the window writes on its own; a call that cannot write answers why"),
+    ),
+    ("filled", BESIDE),
+    ("find_failed", CARRIED_OUT),
+    ("finish_preview", BESIDE),
+    ("finish_preview_unless_cancelled", BESIDE),
+    ("click_grip", Tool("move_grip")),
+    ("grip_cancel", CURSOR),
+    ("grip_end", Tool("move_grip")),
+    ("grip_move", CURSOR),
+    ("grip_start", CURSOR),
+    ("hide_show_components", Command("hide_show")),
+    (
+        "check_for_newer",
+        Window("a person asks the site at once; problem_report tells the answer"),
+    ),
+    (
+        "close_notices",
+        Window("the list of notices, which problem_report tells"),
+    ),
+    (
+        "done_with_notice",
+        Window("what the person has read is for the person to say"),
+    ),
+    ("follow_problem_report", Tool("problem_report")),
+    ("hide_support", Tool("set_setting")),
+    ("leave_my_report", ACCOUNT),
+    (
+        "leave_for_next",
+        Window("hands the records to the next window of the program"),
+    ),
+    ("move_drag", CURSOR),
+    ("move_end", Command("compass_edit")),
+    ("move_reach", CURSOR),
+    ("move_start", CURSOR),
+    ("move_start_with", CURSOR),
+    ("my_reports_mut", ACCOUNT),
+    (
+        "note_found_in_overflow",
+        Window("the button of a found command is shown"),
+    ),
+    (
+        "offer_system_clipboard",
+        Window("the clipboard shared with other programs"),
+    ),
+    ("open_account", ACCOUNT),
+    ("open_analysis_row", Tool("activate")),
+    ("open_graph", Tool("artisan_read")),
+    ("open_inside", Tool("activate")),
+    ("open_my_reports", ACCOUNT),
+    ("open_notice", Tool("problem_report")),
+    (
+        "open_notices",
+        Window("the list of notices, which problem_report tells"),
+    ),
+    ("open_shown", Tool("activate")),
+    ("open_sign_in_page", ACCOUNT),
+    ("open_site", Tool("problem_report")),
+    ("outline_of", Command("outline_dxf")),
+    ("read_my_report", ACCOUNT),
+    ("refresh", STARTS),
+    ("run_command_line", Tool("run_command")),
+    ("run_found", Tool("run_command")),
+    ("run_journal_file", Tool("run_macro")),
+    ("save_blocks", Tool("artisan_edit")),
+    ("save_types", Tool("save_file")),
+    (
+        "send_problem_report",
+        Window("a person reads what goes to the project and sends it"),
+    ),
+    ("serve_site", CARRIED_OUT),
+    ("serve_store", CARRIED_OUT),
+    ("set_computes_beside", BESIDE),
+    ("set_graph_inside", Window("which cluster the canvas shows")),
+    (
+        "set_graph_place",
+        Window("which part of the graph the canvas shows"),
+    ),
+    ("set_interface", STARTS),
+    ("set_known_notices", STARTS),
+    ("set_material_library", STARTS),
+    (
+        "set_more_open",
+        Window("a closed section; agents are told all of its rows"),
+    ),
+    ("set_previews_later", BESIDE),
+    ("set_shortcuts", STARTS),
+    (
+        "set_status_message",
+        Window("what the window tells of its own work"),
+    ),
+    ("set_vault_user", STARTS),
+    (
+        "tell_work_failed",
+        Window("what the window tells of its own work"),
+    ),
+    ("assign_shortcut", Tool("set_shortcut")),
+    ("end_shortcut_wait", Tool("run_command")),
+    ("load_shortcuts_file", Tool("import_shortcuts")),
+    ("press_key", Tool("run_command")),
+    ("remove_shortcut", Tool("clear_shortcut")),
+    ("save_shortcuts_file", Tool("export_shortcuts")),
+    ("shortcut_wait_until", Tool("run_command")),
+    ("shortcut_editor_cancel", Tool("set_shortcut")),
+    ("shortcut_editor_mut", Tool("set_shortcut")),
+    ("shortcut_editor_ok", Tool("set_shortcut")),
+    ("show_window", Tool("customize_layout")),
+    ("sign_in", ACCOUNT),
+    ("sign_out", ACCOUNT),
+    (
+        "skip_newer_version",
+        Window("the person says of which version to hear no more"),
+    ),
+    ("start_check", Tool("run_command")),
+    ("start_filling", BESIDE),
+    ("start_study", Tool("study_map_edit")),
+    ("start_study_map", Tool("new_document")),
+    ("step_handle", Tool("drag_handle")),
+    ("step_ribbon_pin", Tool("set_ribbon_pin")),
+    ("step_ribbon_tab", Tool("switch_workbench")),
+    ("stop_filling", Tool("stop_calls")),
+    ("take_filled", BESIDE),
+    ("take_graph_fit", CARRIED_OUT),
+    ("take_graph_left", CARRIED_OUT),
+    ("take_graph_to_open", CARRIED_OUT),
+    ("take_interface_change", CARRIED_OUT),
+    ("take_macro_window", CARRIED_OUT),
+    ("take_material_library_change", CARRIED_OUT),
+    ("take_notices_change", CARRIED_OUT),
+    ("take_open_url", CARRIED_OUT),
+    ("take_options_change", CARRIED_OUT),
+    ("take_plugin_window", CARRIED_OUT),
+    ("take_shortcuts_change", CARRIED_OUT),
+    (
+        "take_system_clipboard",
+        Window("the clipboard shared with other programs"),
+    ),
+    ("take_tree_action", CARRIED_OUT),
+    (
+        "tick",
+        Window("plays a result; a place in time is set in its field"),
+    ),
+    (
+        "first_word_stands",
+        Window("the question whether the program may ask has come over the view"),
+    ),
+    (
+        "go_to_message",
+        Window("messages tells the document and the item, which click_feature takes"),
+    ),
+    (
+        "messages_mut",
+        Window("what is read, removed or cleared is the person's to say"),
+    ),
+    (
+        "told_of_notices",
+        Window("a person has read that the program asks once a day"),
+    ),
+    ("tell_typed", Tool("set_parameter")),
+    ("toggle_search_pin", Window("pins a row of the search list")),
+    (
+        "trust_macro",
+        Window("a person says that a macro of others may run"),
+    ),
+    ("wait_filling", BESIDE),
+    ("choose_catalogue_file", Tool("catalogue_file")),
+    ("choose_study", Tool("study_map_edit")),
+    ("begin_artisan_edits", Tool("artisan_edit")),
+    ("end_artisan_edits", Tool("artisan_edit")),
+    ("note_graph_canvas", Window("the canvas tells how it shows")),
+    ("take_canvas_order", CARRIED_OUT),
+    ("note_program_window", Window("the window tells its size")),
+    ("note_recent", Tool("open_file")),
+    ("take_close_tools", CARRIED_OUT),
+    ("take_window_order", CARRIED_OUT),
+];
+
+/// The windows and questions of the program: the key of the title, the name
+/// of the window, else the file it is made in.
+pub const WINDOWS: &[(&str, Way)] = &[
+    ("Results", Tool("get_state")),
+    (
+        "about_title",
+        Window("tells the version, which initialize answers"),
+    ),
+    ("msg_title", Tool("messages")),
+    ("acct_title", ACCOUNT),
+    ("mr_title", ACCOUNT),
+    ("problem_report_title", Tool("problem_report")),
+    ("ak_outside", Tool("artisan_edit")),
+    ("al_save_title", Tool("artisan_edit")),
+    ("cat_title", Tool("artisan_edit")),
+    ("confirm", Tool("answer")),
+    ("customize_title", Tool("customize_layout")),
+    // The dialog of a command, and a tool's settings.
+    ("dialog", Tool("set_field")),
+    ("gen_running", Tool("stop_calls")),
+    ("long_operation", Tool("stop_calls")),
+    ("mac_title", Tool("artisan_edit")),
+    ("macro_window_title", Tool("macros")),
+    ("parents_children_title", Tool("parents_children")),
+    ("plugin_window_title", Tool("plugins")),
+    ("recovery_dialog", Tool("answer_recovery")),
+    ("shortcuts_title", Tool("get_shortcuts")),
+    ("tool_library", Tool("list_commands")),
+    ("tool_settings", Tool("set_field")),
+    ("update_diagnosis_title", Tool("update_diagnosis")),
+    ("view_specifications", Tool("get_state")),
+];

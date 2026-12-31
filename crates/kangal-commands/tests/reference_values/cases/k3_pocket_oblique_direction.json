@@ -1,0 +1,68 @@
+{
+  "description": "CF-42. A pocket along an oblique direction.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "sketch",
+      "face": [
+        20,
+        10,
+        10
+      ],
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              20,
+              10
+            ],
+            "radius": 4
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 5,
+      "direction": [
+        0,
+        1,
+        -2
+      ]
+    }
+  ],
+  "expected_mismatch": {
+    "CO-7": [
+      "counts"
+    ]
+  }
+}

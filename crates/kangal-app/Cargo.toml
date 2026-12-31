@@ -1,0 +1,89 @@
+[package]
+name = "kangal-app"
+description = "OpenKangal desktop and web application (egui)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "openkangal"
+path = "src/main.rs"
+
+[dependencies]
+kangal-core = { path = "../kangal-core" }
+kangal-card = { path = "../kangal-card" }
+# The commands: installed once at start (ADR-0009).
+kangal-commands = { path = "../kangal-commands", default-features = false }
+glam.workspace = true
+# eframe's default features minus `default_fonts`: egui's bundled Ubuntu-Light is
+# under the Ubuntu Font Licence; we bundle our own fonts (src/fonts.rs).
+eframe = { version = "0.37", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "links",
+    "system_fonts",
+    "wayland",
+    "web_screen_reader",
+    "wgpu",
+    "x11",
+] }
+rfd = "0.18"
+bytemuck = { version = "1", features = ["derive"] }
+# The MCP server hosted against the live session (src/remote.rs).
+kangal-mcp = { path = "../kangal-mcp", default-features = false }
+kangal-vault = { path = "../kangal-vault" }
+# The macro window: runs, questions, messages at the line.
+kangal-macro = { path = "../kangal-macro" }
+kangal-plugin = { path = "../kangal-plugin" }
+# The way to the project's site (src/site/).
+kangal-net = { path = "../kangal-net" }
+kangal-script = { path = "../kangal-script" }
+serde_json.workspace = true
+# PNG encoding of the window for the MCP screenshot tool. Already in the tree
+# through egui / eframe (MIT OR Apache-2.0); no new crate.
+png = "0.18"
+# The `log` facade (MIT OR Apache-2.0), already in the tree through wgpu and
+# eframe; its backend is our own (src/logger.rs).
+log = "0.4"
+
+# The program takes a newer version of itself (src/site/update.rs). A browser has
+# the newest one by itself.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+kangal-update = { path = "../kangal-update" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures = "0.4"
+
+[features]
+# The workbenches (docs/DEVELOPING.md, "Small builds"):
+# cargo build -p kangal-app --no-default-features --features part
+default = ["all"]
+all = ["kangal-commands/all"]
+part = ["kangal-commands/part"]
+surface = ["kangal-commands/surface"]
+assembly = ["kangal-commands/assembly"]
+drafting = ["kangal-commands/drafting"]
+analysis = ["kangal-commands/analysis"]
+texture = ["kangal-commands/texture"]
+graph = ["kangal-commands/graph"]
+composite = ["kangal-commands/composite"]
+make = ["kangal-commands/make"]
+# Screenshot regression tests (renders with wgpu; see src/app_snapshots/).
+snapshots = ["egui_kittest/wgpu", "egui_kittest/eframe", "dep:image"]
+# Whole products built through the window (bicycle, gearbox, hair dryer, lamp,
+# Wankel engine), by hand before a release: src/app_harness_*_tests.rs.
+trials = ["snapshots"]
+
+[dependencies.image]
+# Only for the screenshot tests (feature `snapshots`); PNG support only.
+version = "0.25"
+default-features = false
+features = ["png"]
+optional = true
+
+[dev-dependencies]
+egui_kittest = "0.37"

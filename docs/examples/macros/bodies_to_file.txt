@@ -1,0 +1,21 @@
+// openkangal macro 1
+// Every body with size, volume, area and mass, as a file
+let lines = ["Body,Length mm,Width mm,Height mm,Volume mm3,Area mm2,Mass kg"];
+let seen = [];
+let total = 0;
+for f in features() {
+    if f.solid != nil && !contains(seen, f.solid) {
+        seen.push(f.solid);
+        let m = measure(f);
+        let size = [];
+        for i in 0..3 { size.push(fixed(m.high[i] - m.low[i], 3)); }
+        let mass = "";
+        if m.mass != nil { mass = fixed(m.mass, 4); total += m.mass; }
+        let name = replace(f.solid.name, ",", " ");
+        lines.push(`${name},${join(size, ",")},${fixed(m.volume, 2)},${fixed(m.area, 2)},${mass}`);
+        print(`${name}: ${join(size, " x ")} mm, ${fixed(m.volume / 1000, 2)} cm3 ${mass}`);
+    }
+}
+if len(seen) == 0 { fail("the part has no solid"); }
+print(`${len(seen)} bodies, ${fixed(total, 4)} kg of those with a material`);
+save_file("bodies", "csv", join(lines, "\n"));

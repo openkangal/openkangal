@@ -1,0 +1,47 @@
+{
+  "description": "CF-32. An open profile with one end off the axis.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polyline": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              5,
+              30
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              -5
+            ],
+            [
+              0,
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "shaft",
+      "angle": 360
+    }
+  ]
+}

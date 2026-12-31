@@ -1,0 +1,33 @@
+{
+  "description": "A wall of 40 x 20 thickened 2 along its normal and 1 against it.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "thick_surface",
+      "surface": 1,
+      "first": 2,
+      "second": 1
+    }
+  ]
+}

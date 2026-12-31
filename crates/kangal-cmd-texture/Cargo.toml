@@ -1,0 +1,19 @@
+[package]
+name = "kangal-cmd-texture"
+description = "OpenKangal commands: Generative Texture and the block editor."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-core = { path = "../kangal-core" }
+kangal-cmd-base = { path = "../kangal-cmd-base" }
+kangal-kernel = { path = "../kangal-kernel" }
+glam.workspace = true
+kangal-artisan = { path = "../kangal-artisan" }
+kangal-implicit = { path = "../kangal-implicit" }
+kangal-mesh = { path = "../kangal-mesh" }

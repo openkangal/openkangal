@@ -1,0 +1,57 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Pocket.1",
+      "Pocket"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Stiffener.1",
+      "Stiffener"
+    ]
+  ],
+  "name": "Part1",
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 4,
+    "Sketch.3": 2
+  },
+  "solids": 1,
+  "volume": 27840.0
+}

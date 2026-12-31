@@ -1,0 +1,59 @@
+{
+  "description": "CF-44. A hole along a picked direction, not the face normal.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "hole",
+      "at": [
+        20,
+        10,
+        10
+      ],
+      "diameter": 6,
+      "depth": 8,
+      "direction": [
+        0,
+        1,
+        -2
+      ]
+    }
+  ],
+  "expected_mismatch": {
+    "CO-8": [
+      "status",
+      "volume",
+      "area",
+      "cog",
+      "counts"
+    ]
+  }
+}

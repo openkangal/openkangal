@@ -1,0 +1,24 @@
+[package]
+name = "kangal-cmd-make"
+description = "OpenKangal commands: manufacturability: a part against machining, printing, sheet metal, moulding and casting, with a rough time and cost and the values of the user's shop."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-core = { path = "../kangal-core" }
+kangal-cmd-base = { path = "../kangal-cmd-base" }
+kangal-kernel = { path = "../kangal-kernel" }
+kangal-make = { path = "../kangal-make" }
+# Supports as bodies.
+kangal-additive = { path = "../kangal-additive" }
+# Cooling holes, pins and runners by closed formulas.
+kangal-mould = { path = "../kangal-mould" }
+# Ways of a cutter, and its program.
+kangal-paths = { path = "../kangal-paths" }
+glam.workspace = true
+serde_json.workspace = true

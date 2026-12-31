@@ -1,0 +1,15 @@
+[package]
+name = "kangal-electro"
+description = "OpenKangal electric and magnetic fields: electrostatics, magnetostatics and eddy currents on tetrahedra of bodies and the room around them."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-limits = { path = "../kangal-limits" }
+kangal-field = { path = "../kangal-field" }
+kangal-linsolve = { path = "../kangal-linsolve" }

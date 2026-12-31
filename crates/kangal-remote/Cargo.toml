@@ -1,0 +1,28 @@
+[package]
+name = "kangal-remote"
+description = "Computes for other computers of the house, and sends them what is to be computed. Off until a person switches it on."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# The program the tests start as a worker (tests/two_programs.rs); not shipped.
+[[bin]]
+name = "kangal-remote-test-worker"
+path = "test-worker/main.rs"
+test = false
+doc = false
+
+# A browser has neither sockets nor processes: there the crate is empty.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+kangal-simjob = { path = "../kangal-simjob" }
+serde.workspace = true
+serde_json.workspace = true
+log = "0.4"
+# The encrypted line, with the arithmetic kangal-net uses too: ring, which
+# needs no CMake on any system (Apache-2.0 OR ISC OR MIT; Apache-2.0 AND ISC).
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+ring = "0.17"

@@ -1,0 +1,378 @@
+{
+  "document": {
+    "counters": {
+      "Bend From Flat": 1,
+      "Cutout": 1,
+      "Hem": 1,
+      "Sheet Metal Parameter": 1,
+      "Sketch": 3,
+      "Wall": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "SheetMetalParameters": {
+            "bend_radius": 3.0,
+            "corner_relief": "Round",
+            "extremity": "Minimum",
+            "k_factor": "Din",
+            "min_bend_radius": 0.0,
+            "relief_l1": 1.0,
+            "relief_l2": 2.0,
+            "thickness": 2.0
+          }
+        },
+        "name": "Sheet Metal Parameter.1"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      100.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      100.0,
+                      0.0
+                    ],
+                    "b": [
+                      100.0,
+                      40.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      100.0,
+                      40.0
+                    ],
+                    "b": [
+                      0.0,
+                      40.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      40.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 5,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "SmWall": {
+            "invert": false,
+            "position": "Extreme",
+            "sketch": 6
+          }
+        },
+        "name": "Wall.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "SmFlange": {
+            "angle": 1.5707963267948966,
+            "edges": [
+              {
+                "ends": [
+                  [
+                    {
+                      "element": 1,
+                      "feature": 7,
+                      "role": "Side"
+                    }
+                  ],
+                  [
+                    {
+                      "element": 3,
+                      "feature": 7,
+                      "role": "Side"
+                    }
+                  ]
+                ],
+                "faces": [
+                  {
+                    "element": 1,
+                    "feature": 7,
+                    "role": "EndCap",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        50.0,
+                        20.0,
+                        2.0
+                      ],
+                      "dir": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "kind": "Plane",
+                      "made": 1,
+                      "of": 1,
+                      "size": 280.0
+                    }
+                  },
+                  {
+                    "element": 4,
+                    "feature": 7,
+                    "role": "Side",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        0.0,
+                        20.0,
+                        1.0
+                      ],
+                      "dir": [
+                        -1.0,
+                        0.0,
+                        0.0
+                      ],
+                      "kind": "Plane",
+                      "made": 4,
+                      "of": 1,
+                      "size": 84.0
+                    }
+                  }
+                ]
+              }
+            ],
+            "length": 8.0,
+            "length_type": "Straight",
+            "reverse": false,
+            "shape": "Hem"
+          }
+        },
+        "name": "Hem.1"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Circle": {
+                    "center": [
+                      40.0,
+                      20.0
+                    ],
+                    "radius": 6.0
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.2"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "SmCutout": {
+            "sketch": 9
+          }
+        },
+        "name": "Cutout.1"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      70.0,
+                      0.0
+                    ],
+                    "b": [
+                      70.0,
+                      40.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.3"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "SmBendFromFlat": {
+            "angle": 1.5707963267948966,
+            "flip_fixed": false,
+            "reverse": false,
+            "sketch": 11
+          }
+        },
+        "name": "Bend From Flat.1"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 13
+  },
+  "format": "kpart",
+  "id": "4d3a946e-2ad6-4dae-aec1-d4402fa20ea5",
+  "modified": "2026-12-19T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

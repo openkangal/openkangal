@@ -1,0 +1,13 @@
+[package]
+name = "kangal-ice"
+description = "Ice on surfaces in a stream of cloud: where drops strike, what freezes, runs on or dries, layers on cold bodies and heaters. Pure Rust, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true

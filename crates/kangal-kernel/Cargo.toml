@@ -1,0 +1,23 @@
+[package]
+name = "kangal-kernel"
+description = "OpenKangal geometry kernel: the operations: revolved, swept and lofted bodies, dress-ups, sheets and surfaces. Pure Rust, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-geom = { path = "../kangal-geom" }
+glam.workspace = true
+# The `log` facade (MIT OR Apache-2.0), already in the tree: refused
+# operations and undecided cases at debug level (docs/design/diagnostics.md).
+# The backend is the front end's (kangal_core::diag::logger).
+log = "0.4"
+
+[features]
+# Tests that take more than about 20 s each (ignored without it):
+# cargo test --workspace --features kangal-kernel/slow-tests,kangal-commands/slow-tests
+slow-tests = ["kangal-geom/slow-tests"]

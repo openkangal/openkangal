@@ -1,0 +1,41 @@
+{
+  "area": 2894.24777960769,
+  "case": "k3_hole_counterbored_middle",
+  "cog": [
+    20.0,
+    10.0,
+    4.9550266078683
+  ],
+  "counts": {
+    "edges": 14,
+    "faces": 8,
+    "vertices": 9
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Hole.1",
+      "op": "hole",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 7858.62833058846
+}

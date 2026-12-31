@@ -1,0 +1,87 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0,
+    "Sketch.4": 0,
+    "Sketch.5": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Sketch.4",
+      "Sketch"
+    ],
+    [
+      "Sketch.5",
+      "Sketch"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Extrude.1",
+      "SurfaceExtrude"
+    ],
+    [
+      "Extrude.2",
+      "SurfaceExtrude"
+    ],
+    [
+      "Join.1",
+      "Join"
+    ],
+    [
+      "Split.1",
+      "SurfaceSplit"
+    ],
+    [
+      "Trim.1",
+      "Trim"
+    ],
+    [
+      "Inverse.1",
+      "Invert"
+    ]
+  ],
+  "name": "operation follow-ups",
+  "sheets": 3,
+  "sketch_elements": {
+    "Sketch.1": 1,
+    "Sketch.2": 1,
+    "Sketch.3": 1,
+    "Sketch.4": 1,
+    "Sketch.5": 1
+  },
+  "solids": 0,
+  "volume": -0.0,
+  "wires": 3
+}

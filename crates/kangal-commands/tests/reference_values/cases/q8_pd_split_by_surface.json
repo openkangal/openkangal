@@ -1,0 +1,61 @@
+{
+  "description": "The block split by an extruded wall along x at y = 5 that cuts it through.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              -5,
+              5
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "split",
+      "cutter": 3
+    }
+  ]
+}

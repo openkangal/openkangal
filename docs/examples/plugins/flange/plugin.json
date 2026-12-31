@@ -1,0 +1,54 @@
+{
+  "openkangal_plugin": 1,
+  "id": "flange",
+  "name": "Flange",
+  "version": "1.0.0",
+  "needs": "0.1.1",
+  "about": "A round flange with a circle of holes for a screw size, and a block that lays points on a circle.",
+  "may": ["change_document"],
+  "shared": ["circle.txt"],
+  "tables": ["screws.csv"],
+  "commands": [
+    {
+      "id": "flange",
+      "name": "Flange...",
+      "help": "Makes a round flange with holes for screws on the xy plane.",
+      "steps": [
+        "Choose the screw size; the holes get its clearance.",
+        "Give the diameters, the number of holes and the thickness.",
+        "OK makes a sketch and a pad; both can be changed like your own."
+      ],
+      "workbench": "part_design",
+      "icon": [
+        {"circle": [0.5, 0.5, 0.4]},
+        {"circle": [0.5, 0.2, 0.07], "accent": true},
+        {"circle": [0.8, 0.5, 0.07], "accent": true},
+        {"circle": [0.5, 0.8, 0.07], "accent": true},
+        {"circle": [0.2, 0.5, 0.07], "accent": true}
+      ],
+      "script": "flange.txt",
+      "rows": [
+        {"key": "size", "label": "Screw", "kind": "choice", "from": ["screws.csv", "size"], "value": "M6"},
+        {"key": "outside", "label": "Outside diameter", "kind": "length", "value": 80, "least": 1},
+        {"key": "circle", "label": "Bolt circle diameter", "kind": "length", "value": 60, "least": 1},
+        {"key": "count", "label": "Holes", "kind": "whole", "value": 6, "least": 1, "most": 60},
+        {"key": "thickness", "label": "Thickness", "kind": "length", "value": 10, "least": 0.1}
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "on_circle",
+      "version": 1,
+      "title": "Points on a Circle",
+      "summary": "Points at even angles on a circle in the xy plane.",
+      "group": "vectors",
+      "inputs": [
+        {"name": "radius", "kind": "number", "value": 30, "about": "mm"},
+        {"name": "count", "kind": "integer", "value": 6}
+      ],
+      "outputs": [{"name": "points", "kind": "point", "list": true}],
+      "script": "on_circle.txt"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0,
+    "Sketch.4": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Hole.1",
+      "Hole"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Hole.2",
+      "Hole"
+    ],
+    [
+      "Sketch.4",
+      "Sketch"
+    ],
+    [
+      "Hole.3",
+      "Hole"
+    ]
+  ],
+  "name": "drilled",
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 1,
+    "Sketch.3": 1,
+    "Sketch.4": 1
+  },
+  "solids": 1,
+  "volume": 44007.84670065318
+}

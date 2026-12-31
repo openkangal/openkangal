@@ -1,0 +1,53 @@
+{
+  "constraints": {
+    "Sketch.1": 9
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Surface Texture.1",
+      "Implicit"
+    ],
+    [
+      "Image Texture.1",
+      "Implicit"
+    ],
+    [
+      "Voronoi Fill.1",
+      "Implicit"
+    ]
+  ],
+  "name": "Part1",
+  "sketch_elements": {
+    "Sketch.1": 4
+  },
+  "solids": 1,
+  "volume": 9600.0
+}

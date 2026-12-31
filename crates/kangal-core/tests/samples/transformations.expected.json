@@ -1,0 +1,63 @@
+{
+  "name": "moved block",
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Rotate.1",
+      "Rotation"
+    ],
+    [
+      "Symmetry.1",
+      "Symmetry"
+    ],
+    [
+      "Translate.1",
+      "Translation"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Symmetry.2",
+      "Symmetry"
+    ],
+    [
+      "Translate.2",
+      "Translation"
+    ]
+  ],
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 1
+  },
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0
+  },
+  "solids": 1,
+  "volume": 8000.0
+}

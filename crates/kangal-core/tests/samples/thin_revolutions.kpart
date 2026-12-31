@@ -1,0 +1,722 @@
+{
+  "document": {
+    "counters": {
+      "Groove": 1,
+      "Line": 3,
+      "Pad": 1,
+      "Plane": 3,
+      "Point": 3,
+      "Shaft": 1,
+      "Sketch": 3
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      40.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      40.0,
+                      0.0
+                    ],
+                    "b": [
+                      40.0,
+                      20.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      40.0,
+                      20.0
+                    ],
+                    "b": [
+                      0.0,
+                      20.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      20.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 5,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 10.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": true,
+        "id": 7,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      45.0,
+                      2.0
+                    ],
+                    "b": [
+                      45.0,
+                      18.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.2"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Shaft": {
+            "axis": 0,
+            "axis_ref": {
+              "Sub": {
+                "Edge": [
+                  {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "StartCap"
+                  },
+                  {
+                    "element": 2,
+                    "feature": 6,
+                    "role": "Side"
+                  }
+                ]
+              }
+            },
+            "first": 1.5707963267948966,
+            "reversed": false,
+            "second": 0.0,
+            "sketch": 7,
+            "thin": {
+              "merge_ends": false,
+              "neutral": false,
+              "thickness1": 2.0,
+              "thickness2": 0.0
+            }
+          }
+        },
+        "name": "Shaft.1"
+      },
+      {
+        "hidden": true,
+        "id": 9,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      12.0,
+                      15.0
+                    ],
+                    "b": [
+                      4.0,
+                      15.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Plane": 3
+            }
+          }
+        },
+        "name": "Sketch.3"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "Groove": {
+            "axis": 0,
+            "axis_ref": {
+              "Sub": {
+                "Edge": [
+                  {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "Side"
+                  },
+                  {
+                    "element": 4,
+                    "feature": 6,
+                    "role": "Side"
+                  }
+                ]
+              }
+            },
+            "first": 6.283185307179586,
+            "reversed": false,
+            "second": 0.0,
+            "sketch": 9,
+            "thin": {
+              "merge_ends": false,
+              "neutral": true,
+              "thickness1": 2.0,
+              "thickness2": 0.0
+            }
+          }
+        },
+        "name": "Groove.1"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 20.0,
+              "z": 10.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "RefPoint": {
+            "TangentOnCurve": {
+              "curve": {
+                "Sub": {
+                  "Edge": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "piece": 1,
+                      "role": "EndCap"
+                    },
+                    {
+                      "element": 1,
+                      "feature": 10,
+                      "role": "OtherSide"
+                    }
+                  ]
+                }
+              },
+              "direction": {
+                "Plane": 2
+              },
+              "other": false
+            }
+          }
+        },
+        "name": "Point.2"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "RefPoint": {
+            "OnSurface": {
+              "direction": {
+                "Plane": 2
+              },
+              "distance": 30.0,
+              "reference": {
+                "Sub": {
+                  "Vertex": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "role": "EndCap"
+                    },
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "role": "Side"
+                    },
+                    {
+                      "element": 4,
+                      "feature": 6,
+                      "role": "Side"
+                    }
+                  ]
+                }
+              },
+              "surface": {
+                "Sub": {
+                  "Face": {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "EndCap",
+                    "seen": {
+                      "alike": 2,
+                      "at": [
+                        5.822131,
+                        5.822131,
+                        10.0
+                      ],
+                      "dir": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "kind": "Plane",
+                      "made": 2,
+                      "of": 2,
+                      "size": 49.850116
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "name": "Point.3"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "RefLine": {
+            "AngleToCurve": {
+              "angle": 1.5707963267948966,
+              "curve": {
+                "Sub": {
+                  "Edge": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "piece": 1,
+                      "role": "EndCap"
+                    },
+                    {
+                      "element": 1,
+                      "feature": 10,
+                      "role": "OtherSide"
+                    }
+                  ]
+                }
+              },
+              "end": 50.0,
+              "point": {
+                "Plane": 11
+              },
+              "reversed": false,
+              "start": 0.0,
+              "support": null
+            }
+          }
+        },
+        "name": "Line.1"
+      },
+      {
+        "hidden": false,
+        "id": 15,
+        "kind": {
+          "RefLine": {
+            "TangentToCurve": {
+              "curve": {
+                "Sub": {
+                  "Edge": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "piece": 1,
+                      "role": "EndCap"
+                    },
+                    {
+                      "element": 1,
+                      "feature": 10,
+                      "role": "OtherSide"
+                    }
+                  ]
+                }
+              },
+              "end": 20.0,
+              "point": {
+                "Plane": 11
+              },
+              "reversed": false,
+              "start": 0.0
+            }
+          }
+        },
+        "name": "Line.2"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "RefLine": {
+            "Bisecting": {
+              "end": 50.0,
+              "first": {
+                "Sub": {
+                  "Edge": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "piece": 1,
+                      "role": "EndCap"
+                    },
+                    {
+                      "element": 3,
+                      "feature": 6,
+                      "role": "Side"
+                    }
+                  ]
+                }
+              },
+              "other": false,
+              "point": null,
+              "reversed": false,
+              "second": {
+                "Sub": {
+                  "Edge": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "piece": 1,
+                      "role": "EndCap"
+                    },
+                    {
+                      "element": 2,
+                      "feature": 6,
+                      "role": "Side"
+                    }
+                  ]
+                }
+              },
+              "start": 0.0
+            }
+          }
+        },
+        "name": "Line.3"
+      },
+      {
+        "hidden": false,
+        "id": 17,
+        "kind": {
+          "RefPlane": {
+            "NormalToCurve": {
+              "curve": {
+                "Sub": {
+                  "Edge": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "piece": 1,
+                      "role": "EndCap"
+                    },
+                    {
+                      "element": 1,
+                      "feature": 10,
+                      "role": "OtherSide"
+                    }
+                  ]
+                }
+              },
+              "point": {
+                "Plane": 11
+              }
+            }
+          }
+        },
+        "name": "Plane.1"
+      },
+      {
+        "hidden": false,
+        "id": 18,
+        "kind": {
+          "RefPlane": {
+            "Equation": {
+              "a": 1.0,
+              "b": 1.0,
+              "c": 0.0,
+              "d": 30.0,
+              "point": null
+            }
+          }
+        },
+        "name": "Plane.2"
+      },
+      {
+        "hidden": false,
+        "id": 19,
+        "kind": {
+          "RefPlane": {
+            "MeanThroughPoints": {
+              "points": [
+                {
+                  "Sub": {
+                    "Vertex": [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "EndCap"
+                      },
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "Side"
+                      },
+                      {
+                        "element": 4,
+                        "feature": 6,
+                        "role": "Side"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Sub": {
+                    "Vertex": [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "piece": 1,
+                        "role": "EndCap"
+                      },
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "role": "Side"
+                      },
+                      {
+                        "element": 2,
+                        "feature": 6,
+                        "role": "Side"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Sub": {
+                    "Vertex": [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "piece": 1,
+                        "role": "EndCap"
+                      },
+                      {
+                        "element": 2,
+                        "feature": 6,
+                        "role": "Side"
+                      },
+                      {
+                        "element": 3,
+                        "feature": 6,
+                        "role": "Side"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Sub": {
+                    "Vertex": [
+                      {
+                        "element": 1,
+                        "feature": 6,
+                        "piece": 1,
+                        "role": "EndCap"
+                      },
+                      {
+                        "element": 3,
+                        "feature": 6,
+                        "role": "Side"
+                      },
+                      {
+                        "element": 4,
+                        "feature": 6,
+                        "role": "Side"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "name": "Plane.3"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 20
+  },
+  "format": "kpart",
+  "id": "169998bb-6832-4ba8-affb-8af9e47856ea",
+  "modified": "2026-12-05T21:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

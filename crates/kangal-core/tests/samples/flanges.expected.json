@@ -1,0 +1,65 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "Sheet Metal Parameter.1",
+      "SheetMetalParameters"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Wall.1",
+      "SmWall"
+    ],
+    [
+      "Hem.1",
+      "SmFlange"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Cutout.1",
+      "SmCutout"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Bend From Flat.1",
+      "SmBendFromFlat"
+    ]
+  ],
+  "name": "Part1",
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 1,
+    "Sketch.3": 1
+  },
+  "solids": 1,
+  "volume": 9449.910400066188
+}

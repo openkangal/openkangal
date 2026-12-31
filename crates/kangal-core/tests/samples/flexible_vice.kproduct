@@ -1,0 +1,221 @@
+{
+  "created": "2026-12-23T08:00:00Z",
+  "document": {
+    "components": [
+      {
+        "id": 1,
+        "instance": "Table.1",
+        "placement": {
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "source": {
+          "Document": "b1000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "flexible": true,
+        "id": 2,
+        "inner": [
+          {
+            "at": {
+              "rotation": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "translation": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "component": 1
+          },
+          {
+            "at": {
+              "rotation": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "translation": [
+                45.0,
+                0.0,
+                20.0
+              ]
+            },
+            "component": 2
+          }
+        ],
+        "instance": "Vice.1",
+        "placement": {
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            30.0
+          ]
+        },
+        "source": {
+          "Document": "b1000000-0000-4000-8000-000000000002"
+        }
+      },
+      {
+        "hidden": true,
+        "id": 3,
+        "instance": "Cover.1",
+        "placement": {
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            90.0
+          ]
+        },
+        "source": {
+          "Document": "b1000000-0000-4000-8000-000000000003"
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "elements": [
+          {
+            "component": 2,
+            "name": {
+              "Datum": {
+                "feature": 3
+              }
+            },
+            "path": [
+              2
+            ]
+          },
+          {
+            "component": 1,
+            "name": {
+              "Datum": {
+                "part": "Yz"
+              }
+            }
+          }
+        ],
+        "id": 4,
+        "kind": {
+          "Offset": {
+            "distance": 25.0,
+            "orientation": "Same"
+          }
+        },
+        "name": "Offset.1"
+      }
+    ],
+    "documents": [
+      {
+        "id": "b1000000-0000-4000-8000-000000000001",
+        "kind": "part",
+        "name": "Table",
+        "path": "Table.kpart"
+      },
+      {
+        "id": "b1000000-0000-4000-8000-000000000002",
+        "kind": "product",
+        "name": "Vice",
+        "path": "Vice.kproduct"
+      },
+      {
+        "id": "b1000000-0000-4000-8000-000000000003",
+        "kind": "part",
+        "name": "Cover",
+        "path": "Cover.kpart"
+      }
+    ],
+    "name": "Fixture",
+    "next_id": 5
+  },
+  "format": "kproduct",
+  "id": "b1000000-0000-4000-8000-0000000000ff",
+  "modified": "2026-12-23T08:30:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

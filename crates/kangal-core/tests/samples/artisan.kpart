@@ -1,0 +1,307 @@
+{
+  "document": {
+    "counters": {
+      "Artisan": 1,
+      "Geometrical Set": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Artisan": {
+            "graph": {
+              "next_id": 12,
+              "nodes": [
+                {
+                  "id": 1,
+                  "options": {
+                    "parameter": {
+                      "Text": "{u:1}"
+                    }
+                  },
+                  "type": "part.parameter@1"
+                },
+                {
+                  "constants": {
+                    "a": [
+                      {
+                        "Number": 360.0
+                      }
+                    ]
+                  },
+                  "id": 2,
+                  "type": "math.divide@1"
+                },
+                {
+                  "constants": {
+                    "start": [
+                      {
+                        "Number": 0.0
+                      }
+                    ]
+                  },
+                  "id": 3,
+                  "type": "seq.series@1"
+                },
+                {
+                  "id": 4,
+                  "options": {
+                    "parameter": {
+                      "Text": "{u:2}"
+                    }
+                  },
+                  "type": "part.parameter@1"
+                },
+                {
+                  "constants": {
+                    "b": [
+                      {
+                        "Number": 2.0
+                      }
+                    ]
+                  },
+                  "id": 5,
+                  "type": "math.divide@1"
+                },
+                {
+                  "id": 6,
+                  "type": "vector.point@1"
+                },
+                {
+                  "id": 7,
+                  "options": {
+                    "future": {
+                      "Bool": true
+                    }
+                  },
+                  "type": "vector.polar@9"
+                }
+              ],
+              "outputs": [
+                {
+                  "from": {
+                    "node": 2,
+                    "port": "result"
+                  },
+                  "id": 8,
+                  "kind": "number",
+                  "name": "pitch"
+                },
+                {
+                  "from": {
+                    "node": 3,
+                    "port": "series"
+                  },
+                  "id": 9,
+                  "kind": "number",
+                  "name": "angles"
+                },
+                {
+                  "from": {
+                    "node": 5,
+                    "port": "result"
+                  },
+                  "id": 10,
+                  "kind": "number",
+                  "name": "radius"
+                },
+                {
+                  "from": {
+                    "node": 6,
+                    "port": "point"
+                  },
+                  "id": 11,
+                  "kind": "point",
+                  "name": "marks"
+                }
+              ],
+              "wires": [
+                {
+                  "from": {
+                    "node": 1,
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": 2,
+                    "port": "b"
+                  }
+                },
+                {
+                  "from": {
+                    "node": 2,
+                    "port": "result"
+                  },
+                  "to": {
+                    "node": 3,
+                    "port": "step"
+                  }
+                },
+                {
+                  "from": {
+                    "node": 1,
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": 3,
+                    "port": "count"
+                  }
+                },
+                {
+                  "from": {
+                    "node": 4,
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": 5,
+                    "port": "a"
+                  }
+                },
+                {
+                  "from": {
+                    "node": 3,
+                    "port": "series"
+                  },
+                  "to": {
+                    "node": 6,
+                    "port": "x"
+                  }
+                }
+              ]
+            },
+            "layout": {
+              "positions": {
+                "1": [
+                  0.0,
+                  0.0
+                ],
+                "2": [
+                  180.0,
+                  0.0
+                ],
+                "3": [
+                  360.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "name": "Artisan.1"
+      }
+    ],
+    "name": "artisan graph",
+    "next_id": 7,
+    "parameters": {
+      "next_id": 3,
+      "user": [
+        {
+          "id": 1,
+          "kind": "Integer",
+          "name": "n",
+          "value": 4.0
+        },
+        {
+          "id": 2,
+          "kind": "Length",
+          "name": "pcd",
+          "value": 80.0
+        }
+      ]
+    }
+  },
+  "format": "kpart",
+  "id": "6a1d2f40-6b0e-4c55-9a1e-3f7c0e2b9d66",
+  "modified": "2026-12-12T09:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

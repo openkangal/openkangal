@@ -1,0 +1,47 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Hole.1",
+      "Hole"
+    ]
+  ],
+  "name": "hole on a cylinder",
+  "sketch_elements": {
+    "Sketch.1": 1,
+    "Sketch.2": 1
+  },
+  "solids": 1,
+  "volume": 37416.496975216556
+}

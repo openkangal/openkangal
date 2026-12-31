@@ -1,0 +1,85 @@
+{
+  "description": "CF-31. Two pockets in a new body: both negative; Assemble removes both.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10,
+      "mirrored": true
+    },
+    {
+      "op": "body"
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              20,
+              10
+            ],
+            "radius": 5
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 4
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              32,
+              10
+            ],
+            "radius": 3
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 6
+    },
+    {
+      "op": "in_work",
+      "body": "main"
+    },
+    {
+      "op": "assemble",
+      "body": 2
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+{
+  "document": {
+    "counters": {
+      "Constraint": 9,
+      "Geometrical Set": 1,
+      "Hole": 1,
+      "Pad": 1,
+      "Plane": 1,
+      "Sketch": 2,
+      "TPMS Fill": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [
+              {
+                "id": 1,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Start"
+                    },
+                    "b": {
+                      "geom": "Origin",
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 1
+              },
+              {
+                "id": 2,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 2
+              },
+              {
+                "id": 3,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 3
+              },
+              {
+                "id": 4,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 4
+              },
+              {
+                "id": 5,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "End"
+                    },
+                    "b": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 5
+              },
+              {
+                "id": 6,
+                "kind": {
+                  "Horizontal": {
+                    "line": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 6
+              },
+              {
+                "id": 7,
+                "kind": {
+                  "Vertical": {
+                    "line": {
+                      "geom": {
+                        "Element": 2
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 7
+              },
+              {
+                "id": 8,
+                "kind": {
+                  "Horizontal": {
+                    "line": {
+                      "geom": {
+                        "Element": 3
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 8
+              },
+              {
+                "id": 9,
+                "kind": {
+                  "Vertical": {
+                    "line": {
+                      "geom": {
+                        "Element": 4
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 9
+              }
+            ],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      60.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      60.0,
+                      0.0
+                    ],
+                    "b": [
+                      60.0,
+                      30.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      60.0,
+                      30.0
+                    ],
+                    "b": [
+                      0.0,
+                      30.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      30.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Circle": {
+                    "center": [
+                      15.0,
+                      15.0
+                    ],
+                    "radius": 5.0
+                  }
+                },
+                "id": 5,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 10,
+            "next_element": 6,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 10.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Implicit": {
+            "cell": 0.7,
+            "generator": {
+              "TpmsFill": "Gyroid"
+            },
+            "graph": "{\"format\":\"kangal-implicit\",\"nodes\":[{\"name\":\"in0\",\"op\":\"leaf@1\"},{\"cell\":{\"param\":\"Cell\"},\"op\":\"gyroid@1\",\"thickness\":{\"param\":\"Wall\"}},{\"a\":1,\"b\":0,\"op\":\"intersection@1\"},{\"a\":0,\"op\":\"shell@1\",\"thickness\":{\"param\":\"Skin\"}},{\"name\":\"keepf\",\"op\":\"leaf@1\"},{\"a\":4,\"distance\":{\"param\":\"Sleeve\"},\"op\":\"offset@1\"},{\"a\":5,\"b\":0,\"op\":\"intersection@1\"},{\"a\":3,\"b\":6,\"op\":\"union@1\"},{\"a\":2,\"b\":7,\"op\":\"union@1\"}],\"root\":8,\"version\":1}",
+            "inputs": [
+              4
+            ],
+            "keep_out": {
+              "faces": [
+                {
+                  "element": 5,
+                  "feature": 6,
+                  "role": "Side",
+                  "seen": {
+                    "alike": 1,
+                    "at": [
+                      16.306019,
+                      15.0,
+                      5.0
+                    ],
+                    "dir": [
+                      0.0,
+                      0.0,
+                      1.0
+                    ],
+                    "kind": "Cylinder",
+                    "made": 5,
+                    "of": 1,
+                    "radius": -5.0,
+                    "size": 76.568542
+                  }
+                }
+              ]
+            },
+            "params": [
+              {
+                "name": "Cell",
+                "value": 10.0
+              },
+              {
+                "name": "Wall",
+                "value": 2.0
+              },
+              {
+                "name": "Skin",
+                "value": 1.5
+              },
+              {
+                "name": "Sleeve",
+                "value": 2.0
+              }
+            ]
+          }
+        },
+        "name": "TPMS Fill.1"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "RefPlane": {
+            "Offset": {
+              "offset": 10.0,
+              "plane": {
+                "Plane": 1
+              },
+              "reversed": false
+            }
+          }
+        },
+        "name": "Plane.1"
+      },
+      {
+        "hidden": true,
+        "id": 10,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Point": {
+                    "p": [
+                      45.0,
+                      15.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Plane": 9
+            }
+          }
+        },
+        "name": "Sketch.2"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "Hole": {
+            "bottom": "Flat",
+            "bottom_angle": 2.0943951023931953,
+            "diameter": 6.6,
+            "head_angle": 1.5707963267948966,
+            "head_depth": 5.0,
+            "head_diameter": 16.0,
+            "kind": "Simple",
+            "limit": {
+              "kind": "Dimension",
+              "length": 14.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "reversed": false,
+            "sketch": 10,
+            "taper": 0.08726646259971647,
+            "thread": {
+              "depth": 10.0,
+              "diameter": 7.682532,
+              "pitch": 1.0,
+              "standard": "Custom",
+              "threaded": false
+            }
+          }
+        },
+        "name": "Hole.1"
+      }
+    ],
+    "in_work": 7,
+    "name": "Part1",
+    "next_id": 12
+  },
+  "format": "kpart",
+  "id": "0fd9b009-f2ed-4787-85ae-c6e717c72d0a",
+  "modified": "2026-12-16T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

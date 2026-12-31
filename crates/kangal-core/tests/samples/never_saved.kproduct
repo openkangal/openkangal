@@ -1,0 +1,195 @@
+{
+  "created": "2026-12-09T08:00:00Z",
+  "document": {
+    "components": [
+      {
+        "id": 1,
+        "instance": "Bracket.1",
+        "placement": {
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "source": {
+          "Document": "a1000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "id": 2,
+        "instance": "Shaft.1",
+        "placement": {
+          "rotation": [
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            20.0
+          ]
+        },
+        "source": {
+          "Document": "a1000000-0000-4000-8000-000000000002"
+        }
+      },
+      {
+        "id": 3,
+        "instance": "Product2.1",
+        "placement": {
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "source": {
+          "Component": {
+            "components": [
+              {
+                "id": 4,
+                "instance": "Bolt.1",
+                "placement": {
+                  "rotation": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "translation": [
+                    30.0,
+                    0.0,
+                    10.0
+                  ]
+                },
+                "source": {
+                  "Document": "a1000000-0000-4000-8000-000000000003"
+                }
+              },
+              {
+                "id": 5,
+                "instance": "Bolt.2",
+                "placement": {
+                  "rotation": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "translation": [
+                    -30.0,
+                    0.0,
+                    10.0
+                  ]
+                },
+                "source": {
+                  "Document": "a1000000-0000-4000-8000-000000000003"
+                }
+              }
+            ],
+            "name": "Product2"
+          }
+        }
+      }
+    ],
+    "documents": [
+      {
+        "id": "a1000000-0000-4000-8000-000000000001",
+        "kind": "part",
+        "name": "Bracket",
+        "path": "Bracket.kpart"
+      },
+      {
+        "id": "a1000000-0000-4000-8000-000000000002",
+        "kind": "part",
+        "name": "Shaft",
+        "path": "parts/Shaft.kpart"
+      },
+      {
+        "id": "a1000000-0000-4000-8000-000000000003",
+        "kind": "part",
+        "name": "Bolt"
+      }
+    ],
+    "name": "Gearbox",
+    "next_id": 6
+  },
+  "format": "kproduct",
+  "id": "a1000000-0000-4000-8000-0000000000ff",
+  "modified": "2026-12-09T08:30:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

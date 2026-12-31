@@ -1,0 +1,41 @@
+{
+  "area": 2947.45913633603,
+  "case": "k3_hole_direction",
+  "cog": [
+    19.9999999152672,
+    9.9520669791461,
+    4.95953054327573
+  ],
+  "counts": {
+    "edges": 14,
+    "faces": 8,
+    "vertices": 9
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Hole.1",
+      "op": "hole",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 7773.80541447343
+}

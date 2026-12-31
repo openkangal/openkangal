@@ -1,0 +1,56 @@
+{
+  "description": "The same split keeping the other side.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              15,
+              -10
+            ],
+            [
+              15,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "surface_split",
+      "element": 1,
+      "cutter": 3,
+      "other_side": true
+    }
+  ],
+  "measure": "last"
+}

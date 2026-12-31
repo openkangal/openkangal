@@ -1,0 +1,55 @@
+{
+  "description": "A wall of 40 x 20 split by a wall across it at x = 15: the side of the cutter's normal is kept.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              15,
+              -10
+            ],
+            [
+              15,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "surface_split",
+      "element": 1,
+      "cutter": 3
+    }
+  ],
+  "measure": "last"
+}

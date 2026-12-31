@@ -1,0 +1,24 @@
+{
+  "description": "A circle of radius 10 padded 15: a cylinder.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 10
+          }
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 15
+    }
+  ]
+}

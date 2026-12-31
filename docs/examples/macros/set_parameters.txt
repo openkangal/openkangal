@@ -1,0 +1,22 @@
+// openkangal macro 1
+// Give several parameters new values at once
+// Write them as Width = 50; Height = 20
+let wanted = ask("Values", "Width = 50; Height = 20");
+let n = 0;
+for one in split(wanted, ";") {
+    if trim(one) != "" {
+        let sides = split(one, "=");
+        if len(sides) != 2 { fail(`write "${trim(one)}" as Name = value`); }
+        let name = trim(sides[0]);
+        let value = to_number(sides[1]);
+        if value == nil { fail(`"${trim(sides[1])}" is not a number`); }
+        let old = parameter(name);
+        change(name, value);
+        print(`${name}: ${old} -> ${value}`);
+        n += 1;
+    }
+}
+for f in features() {
+    if f.failed { fail(`${f.name}: ${f.message}`); }
+}
+print(`${n} parameters set`);

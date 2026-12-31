@@ -1,0 +1,41 @@
+{
+  "area": 2736.76989309716,
+  "case": "fillet_three_edges_at_corner",
+  "cog": [
+    19.9399034200541,
+    10.0500077386623,
+    4.97125089147811
+  ],
+  "counts": {
+    "edges": 21,
+    "faces": 10,
+    "vertices": 13
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "EdgeFillet.1",
+      "op": "fillet",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 7941.25072005625
+}

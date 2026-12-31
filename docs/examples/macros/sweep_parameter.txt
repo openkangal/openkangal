@@ -1,0 +1,36 @@
+// openkangal macro 1
+// Volume and mass over the values of one parameter, as a file
+let name = ask("Parameter", "Width");
+let from = ask("From", 40);
+let to = ask("To", 80);
+let steps = round(ask("Values", 5, 2, 100));
+
+let first = parameter(name);
+let solid = nil;
+for f in features() {
+    if solid == nil && f.solid != nil { solid = f; }
+}
+if solid == nil { fail("the part has no solid"); }
+let lines = [`${name},Volume mm3,Mass kg`];
+for i in 0..steps {
+    let v = from + (to - from) * i / (steps - 1);
+    change(name, v);
+    let wrong = "";
+    for f in features() {
+        if f.failed && wrong == "" { wrong = `${f.name}: ${f.message}`; }
+    }
+    if wrong == "" && solid.solid == nil { wrong = "no solid is left"; }
+    if wrong == "" {
+        let m = measure(solid);
+        let mass = "";
+        if m.mass != nil { mass = fixed(m.mass, 5); }
+        lines.push(`${v},${fixed(m.volume, 3)},${mass}`);
+    } else {
+        lines.push(`${v},,`);
+        print(`${name} = ${v} does not work: ${wrong}`);
+    }
+}
+// The part as it was.
+change(name, first);
+for line in lines { print(line); }
+save_file(`${name} sweep`, "csv", join(lines, "\n"));

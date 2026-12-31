@@ -1,0 +1,13 @@
+[package]
+name = "kangal-calibrate"
+description = "Material laws from measured curves: metals, rubber, relaxation, creep"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-matdata = { path = "../kangal-matdata" }

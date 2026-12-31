@@ -1,0 +1,13 @@
+{
+  "source": "STEP export of the product Fixture from another CAD program: the measured main body of each part; the position of each instance (rotation by columns, then translation)",
+  "product": "Fixture",
+  "parts": {
+    "Plate": { "volume": 32000.0, "area": 8800.0, "cog": [40.0, 20.0, 5.0] },
+    "Pin": { "volume": 2356.19449019235, "area": 1099.55742875643, "cog": [0.0, 0.0, 15.0] }
+  },
+  "instances": [
+    { "name": "Plate.1", "part": "Plate", "position": [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] },
+    { "name": "Pin.1", "part": "Pin", "position": [1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 20, 10] },
+    { "name": "Pin.2", "part": "Pin", "position": [0, 1, 0, -1, 0, 0, 0, 0, 1, 60, 20, 10] }
+  ]
+}

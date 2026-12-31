@@ -1,0 +1,20 @@
+[package]
+name = "kangal-particles"
+description = "OpenKangal bulk solids and liquids with a free surface: grains that touch each other and moving walls, and liquids of smoothed particles."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+# Runs of minutes against published measurements.
+slow-tests = []
+
+[dependencies]
+glam.workspace = true
+# What is no number stays none in the largest of many.
+kangal-field = { path = "../kangal-field" }
+kangal-limits = { path = "../kangal-limits" }

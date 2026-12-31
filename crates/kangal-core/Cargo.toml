@@ -1,0 +1,37 @@
+[package]
+name = "kangal-core"
+description = "OpenKangal core: document model, feature tree, interactive command framework and geometry. No GUI, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-limits = { path = "../kangal-limits" }
+kangal-model = { path = "../kangal-model" }
+kangal-base = { path = "../kangal-base" }
+kangal-kernel = { path = "../kangal-kernel" }
+kangal-artisan = { path = "../kangal-artisan" }
+kangal-loop = { path = "../kangal-loop" }
+# Block diagrams: their blocks and what may be wired (diagram.rs).
+kangal-blocks = { path = "../kangal-blocks" }
+# Structural analysis: a static case on a solid (analysis_run.rs).
+kangal-analysis = { path = "../kangal-analysis" }
+# Full material data: tables, curves, sources, libraries (material/).
+kangal-matdata = { path = "../kangal-matdata" }
+# The vault core (docs/design/vault.md): revision labels, content hash, items
+# and their lifecycle, with no I/O.
+kangal-vault = { path = "../kangal-vault" }
+# Image Texture: the PNG stored in the part, decoded to gray (MIT OR
+# Apache-2.0; already in the tree through the app).
+image = { version = "0.25", default-features = false, features = ["png"] }
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# The `log` facade (MIT OR Apache-2.0), already in the tree; `kv` adds the
+# key-value pairs of structured records and pulls in nothing else
+# (docs/design/diagnostics.md).
+log = { version = "0.4", features = ["kv"] }

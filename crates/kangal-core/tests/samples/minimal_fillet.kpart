@@ -1,0 +1,269 @@
+{
+  "document": {
+    "counters": {
+      "EdgeFillet": 1,
+      "Pad": 1,
+      "Sketch": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      40.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Arc": {
+                    "center": [
+                      40.0,
+                      10.0
+                    ],
+                    "end": [
+                      50.0,
+                      10.0
+                    ],
+                    "start": [
+                      40.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      50.0,
+                      10.0
+                    ],
+                    "b": [
+                      50.0,
+                      30.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      50.0,
+                      30.0
+                    ],
+                    "b": [
+                      0.0,
+                      30.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      30.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 5,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 6,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 10.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "EdgeFillet": {
+            "objects": [
+              {
+                "Edge": {
+                  "ends": [
+                    [
+                      {
+                        "element": 2,
+                        "feature": 6,
+                        "role": "Side"
+                      }
+                    ],
+                    [
+                      {
+                        "element": 5,
+                        "feature": 6,
+                        "role": "Side"
+                      }
+                    ]
+                  ],
+                  "faces": [
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "role": "EndCap"
+                    },
+                    {
+                      "element": 1,
+                      "feature": 6,
+                      "role": "Side"
+                    }
+                  ]
+                }
+              }
+            ],
+            "propagation": "Minimal",
+            "radius": 2.0
+          }
+        },
+        "name": "EdgeFillet.1"
+      }
+    ],
+    "name": "minimal fillet",
+    "next_id": 8
+  },
+  "format": "kpart",
+  "id": "baa2d61a-a659-4257-8906-2dbde9434144",
+  "modified": "2026-12-10T23:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

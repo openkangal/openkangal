@@ -1,0 +1,184 @@
+[workspace]
+resolver = "2"
+members = ["crates/kangal-name", "crates/kangal-limits", "crates/kangal-solve", "crates/kangal-geom", "crates/kangal-kernel", "crates/kangal-implicit", "crates/kangal-mesh", "crates/kangal-base", "crates/kangal-exchange", "crates/kangal-model", "crates/kangal-sketch", "crates/kangal-drafting", "crates/kangal-make", "crates/kangal-cmd-make", "crates/kangal-script", "crates/kangal-macro", "crates/kangal-core", "crates/kangal-cmd-base", "crates/kangal-cmd-sketch", "crates/kangal-cmd-part", "crates/kangal-cmd-surface", "crates/kangal-cmd-assembly", "crates/kangal-cmd-drafting", "crates/kangal-cmd-analysis", "crates/kangal-cmd-texture", "crates/kangal-cmd-graph", "crates/kangal-cmd-composite", "crates/kangal-cmd-general", "crates/kangal-commands", "crates/kangal-app", "crates/kangal-mcp", "crates/kangal-artisan", "crates/kangal-loop", "crates/kangal-field", "crates/kangal-linsolve", "crates/kangal-card", "crates/kangal-fe", "crates/kangal-volmesh", "crates/kangal-analysis", "crates/kangal-vault", "crates/kangal-simulation", "crates/kangal-simjob", "crates/kangal-matdata", "crates/kangal-post", "crates/kangal-connect", "crates/kangal-report", "crates/kangal-response", "crates/kangal-rotor", "crates/kangal-motion", "crates/kangal-verify", "xtask", "crates/kangal-heat", "crates/kangal-fatigue", "crates/kangal-fasten", "crates/kangal-turbo", "crates/kangal-standard", "crates/kangal-voxel", "crates/kangal-topology", "crates/kangal-generate", "crates/kangal-optimize", "crates/kangal-form", "crates/kangal-handcalc", "crates/kangal-flow", "crates/kangal-impact", "crates/kangal-shell", "crates/kangal-midsurface", "crates/kangal-composite", "crates/kangal-layup", "crates/kangal-electro", "crates/kangal-sound", "crates/kangal-crack", "crates/kangal-boards", "crates/kangal-plugin", "crates/kangal-net", "crates/kangal-waves", "crates/kangal-calibrate", "crates/kangal-additive", "crates/kangal-particles", "crates/kangal-forming", "crates/kangal-optics", "crates/kangal-bearing", "crates/kangal-burn", "crates/kangal-network", "crates/kangal-machine", "crates/kangal-battery", "crates/kangal-run", "crates/kangal-mould", "crates/kangal-fast", "crates/kangal-remote", "crates/kangal-packed", "crates/kangal-blocks", "crates/kangal-equations", "crates/kangal-twin", "crates/kangal-vehicle", "crates/kangal-float", "crates/kangal-laws", "crates/kangal-coupled", "crates/kangal-wound", "crates/kangal-paths", "crates/kangal-walls", "crates/kangal-cooling", "crates/kangal-dies", "crates/kangal-mixture", "crates/kangal-cable", "crates/kangal-pipe", "crates/kangal-given-out", "crates/kangal-ice", "crates/kangal-pulse", "crates/kangal-sheet", "crates/kangal-notes", "crates/kangal-surface-waves", "crates/kangal-cage", "crates/kangal-condensed", "crates/kangal-update"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2021"
+rust-version = "1.88"
+license = "AGPL-3.0-or-later"
+authors = ["OpenKangal contributors"]
+repository = "https://github.com/openkangal/openkangal"
+publish = false
+
+[workspace.dependencies]
+glam = { version = "0.34", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+# Backtraces keep file and line; the full debug data of 500 000 lines costs
+# more time to write and link than anything it is used for here. For a
+# debugger: `cargo build --config profile.dev.debug=true`.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# The derives of serde run for some 500 types of the document model: without
+# optimisation (the default here, in a release too) that is most of a minute.
+[profile.dev.build-override]
+opt-level = 2
+
+# The arithmetic of the analysis: many times slower without full optimisation.
+[profile.dev.package.kangal-linsolve]
+opt-level = 3
+
+[profile.dev.package.kangal-card]
+opt-level = 3
+
+[profile.dev.package.kangal-condensed]
+opt-level = 3
+
+[profile.dev.package.kangal-fe]
+opt-level = 3
+
+[profile.dev.package.kangal-laws]
+opt-level = 3
+
+[profile.dev.package.kangal-forming]
+opt-level = 3
+
+[profile.dev.package.kangal-sheet]
+opt-level = 3
+
+[profile.dev.package.kangal-field]
+opt-level = 3
+
+[profile.dev.package.kangal-boards]
+opt-level = 3
+
+[profile.dev.package.kangal-electro]
+opt-level = 3
+
+[profile.dev.package.kangal-coupled]
+opt-level = 3
+
+[profile.dev.package.kangal-heat]
+opt-level = 3
+
+[profile.dev.package.kangal-fatigue]
+opt-level = 3
+
+# Lays out the blades of a wheel while its dialog is open.
+[profile.dev.package.kangal-turbo]
+opt-level = 3
+
+[profile.dev.package.kangal-voxel]
+opt-level = 3
+
+[profile.dev.package.kangal-sound]
+opt-level = 3
+
+[profile.dev.package.kangal-surface-waves]
+opt-level = 3
+
+# Thousands of rays through a part while its dialog is open.
+[profile.dev.package.kangal-make]
+opt-level = 3
+
+# Works out the way of a cutter while its dialog is open.
+[profile.dev.package.kangal-paths]
+opt-level = 3
+
+# Builds a part layer by layer.
+[profile.dev.package.kangal-additive]
+opt-level = 3
+
+# Rays by the hundred thousand.
+[profile.dev.package.kangal-optics]
+opt-level = 3
+
+[profile.dev.package.kangal-topology]
+opt-level = 3
+
+[profile.dev.package.kangal-flow]
+opt-level = 3
+
+# A front that moves step by step, with its pressure found at each.
+[profile.dev.package.kangal-mould]
+opt-level = 3
+
+[profile.dev.package.kangal-burn]
+opt-level = 3
+
+[profile.dev.package.kangal-cable]
+opt-level = 3
+
+[profile.dev.package.kangal-ice]
+opt-level = 3
+
+[profile.dev.package.kangal-machine]
+opt-level = 3
+
+[profile.dev.package.kangal-impact]
+opt-level = 3
+
+[profile.dev.package.kangal-pulse]
+opt-level = 3
+
+[profile.dev.package.kangal-waves]
+opt-level = 3
+
+[profile.dev.package.kangal-wound]
+opt-level = 3
+
+[profile.dev.package.kangal-particles]
+opt-level = 3
+
+[profile.dev.package.kangal-crack]
+opt-level = 3
+
+[profile.dev.package.faer]
+opt-level = 3
+
+[profile.dev.package.private-gemm-x86]
+opt-level = 3
+
+[profile.dev.package.gemm-f64]
+opt-level = 3
+
+[profile.dev.package.gemm-c64]
+opt-level = 3
+
+[profile.dev.package.gemm-common]
+opt-level = 3
+
+[profile.dev.package.nano-gemm]
+opt-level = 3
+
+[profile.dev.package.nano-gemm-c64]
+opt-level = 3
+
+[profile.dev.package.nano-gemm-f64]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[profile.release.build-override]
+opt-level = 2
+
+# A program to try out: nearly as fast as a release, without the link-time
+# optimisation over every crate, and only what changed is compiled again.
+#   cargo build --profile trial -p kangal-app
+[profile.trial]
+inherits = "release"
+# Not "off": that also keeps the units of one crate from inlining into each
+# other, and the kernel ran several times slower than in a release.
+lto = false
+codegen-units = 64
+incremental = true
+debug = "line-tables-only"

@@ -1,0 +1,3419 @@
+{
+  "$defs": {
+    "AngleMode": {
+      "description": "The sub-modes of an Angle constraint.",
+      "enum": [
+        "Angle",
+        "Parallel",
+        "Perpendicular",
+        "Planar"
+      ]
+    },
+    "Arrangement": {
+      "description": "The places and the visibility of the components of a product, kept with a named view.",
+      "properties": {
+        "hidden": {
+          "description": "The components that were hidden; the others of `places` are shown. Default: none.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "looks": {
+          "description": "The instances with a colour or a clearness of their own; the others of `places` have none. Absent: the looks stay as they are.",
+          "items": {
+            "$ref": "#/$defs/InstanceLook"
+          },
+          "type": "array"
+        },
+        "places": {
+          "description": "The components, each with its placement (`at`) in the frame of the product that holds each. One that no longer exists is passed over.",
+          "items": {
+            "$ref": "#/$defs/Member"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "places"
+      ],
+      "type": "object"
+    },
+    "BeltWheel": {
+      "description": "A wheel of a belt after its first two.",
+      "properties": {
+        "joint": {
+          "description": "The id of a revolute joint of the mechanism that has a component in common with the first one of the belt.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "outside": {
+          "description": "It presses on the belt from outside and turns the other way. Default: false.",
+          "type": "boolean"
+        },
+        "phase": {
+          "description": "The sum of the first angle of the belt and the ratio times that of this wheel, radians. Default: 0.",
+          "type": "number"
+        },
+        "radius": {
+          "description": "Its radius, mm, or its teeth, in the measure of the first two.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "joint",
+        "radius"
+      ],
+      "type": "object"
+    },
+    "Card": {
+      "description": "What a product knows of a document it does not open.",
+      "properties": {
+        "bounds": {
+          "description": "The box of what it shows, in its own frame: the lowest and the highest corner, mm. Absent: it shows nothing.",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "custom": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The other key / value properties of the document. Default: none.",
+          "type": "object"
+        },
+        "description": {
+          "description": "Its description, as lists show it. Default: none.",
+          "type": "string"
+        },
+        "mass": {
+          "description": "kg. Absent: not known, a body has no material.",
+          "type": "number"
+        },
+        "material": {
+          "description": "What it is made of. Default: none.",
+          "type": "string"
+        },
+        "nomenclature": {
+          "description": "Its nomenclature. Default: none.",
+          "type": "string"
+        },
+        "revision": {
+          "description": "Its revision label. Default: none.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "Cell": {
+      "description": "One thing a version sets.",
+      "oneOf": [
+        {
+          "description": "A component that is there or not.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "On": {
+              "description": "A component that is there or not.",
+              "properties": {
+                "component": {
+                  "description": "The component.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "on": {
+                  "description": "Whether it is there (the contrary of `off` of the component).",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "component",
+                "on"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "On"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A constraint that holds or rests.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Holds": {
+              "description": "A constraint that holds or rests.",
+              "properties": {
+                "constraint": {
+                  "description": "The constraint.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "on": {
+                  "description": "Whether it is active.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "constraint",
+                "on"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Holds"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The size or version a component shows.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Shows": {
+              "description": "The size or version a component shows.",
+              "properties": {
+                "component": {
+                  "description": "The component.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "which": {
+                  "$ref": "#/$defs/Which",
+                  "description": "What it shows of its document. Absent: the document as it stands."
+                }
+              },
+              "required": [
+                "component"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Shows"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The value of a parameter of the product.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Value": {
+              "description": "The value of a parameter of the product.",
+              "properties": {
+                "parameter": {
+                  "$ref": "#/$defs/ParamRef",
+                  "description": "The parameter; of a constraint its id."
+                },
+                "text": {
+                  "description": "The words of a text or a choice. Written only when not empty.",
+                  "type": "string"
+                },
+                "value": {
+                  "description": "The value in mm, radians, 1 or 0, or the number. Default: 0.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "parameter"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Value"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ClashAction": {
+      "description": "What is done with the pairs a rule fits.",
+      "oneOf": [
+        {
+          "const": "LeaveOut",
+          "description": "They are not checked."
+        },
+        {
+          "description": "Nearer than this, mm, is told too.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Clearance": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "Clearance"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "They may touch and cross by up to this, mm.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Fit": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "Fit"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ClashChange": {
+      "description": "How a conflict stands to the check before.",
+      "enum": [
+        "New",
+        "Kind",
+        "Worse",
+        "Less",
+        "Place",
+        "Unknown",
+        "Gone",
+        "Same"
+      ]
+    },
+    "ClashKind": {
+      "description": "What two parts do.",
+      "enum": [
+        "Clash",
+        "Contact",
+        "Clearance",
+        "Unknown"
+      ]
+    },
+    "ClashRule": {
+      "description": "What a clash check does with the pairs of two kinds of parts.",
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/ClashSide",
+          "description": "The one part of the pair."
+        },
+        "action": {
+          "$ref": "#/$defs/ClashAction",
+          "description": "What is done."
+        },
+        "b": {
+          "$ref": "#/$defs/ClashSide",
+          "description": "The other one."
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "action"
+      ],
+      "type": "object"
+    },
+    "ClashScope": {
+      "description": "Which pairs of parts a clash check takes.",
+      "enum": [
+        "BetweenAll",
+        "InsideOne",
+        "AgainstAll",
+        "BetweenTwo"
+      ]
+    },
+    "ClashSide": {
+      "description": "Which parts one side of a rule means.",
+      "oneOf": [
+        {
+          "const": "Any",
+          "description": "Every part."
+        },
+        {
+          "description": "A component, by its id, and all that is below it.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Component": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "Component"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Parts whose instance name, or that of a sub-product they are in, or part number is this; `*` stands for any letters, large and small ones are the same.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Named": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Named"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "Standard",
+          "description": "Parts of the library of standard parts."
+        },
+        {
+          "description": "Parts with a property.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Property": {
+              "description": "Parts with a property.",
+              "properties": {
+                "name": {
+                  "description": "The name of a property; `Material` is the material.",
+                  "type": "string"
+                },
+                "value": {
+                  "description": "What it is; `*` as above.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Property"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "SameProduct",
+          "description": "Parts that are in the same sub-product as the other side."
+        }
+      ]
+    },
+    "ClashStatus": {
+      "description": "What the user said of a conflict.",
+      "enum": [
+        "NotInspected",
+        "Relevant",
+        "Irrelevant"
+      ]
+    },
+    "Component": {
+      "description": "One instance in the product.",
+      "properties": {
+        "color": {
+          "description": "The colour this instance shows in the product, over its document's own: `[r, g, b]`, each 0 to 255. Absent: the document's colours.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "flexible": {
+          "description": "For an instance of a product document: true, the components at the top of that document move apart from it in this product, held by the document's own constraints; the document does not change. Default: false, the instance is one rigid body.",
+          "type": "boolean"
+        },
+        "hidden": {
+          "description": "Hide/Show in this product: true, the instance and what it holds are not drawn; its constraints hold. Default: false.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "The component's id, unique among all components of the file (nested ones included), never reused.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "inner": {
+          "description": "For a flexible instance: where it has each component at the top of its document, by the component's id there, in the frame of the instance (not of the product at the top, as in a Fix Together). A component not listed is where the document has it. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Member"
+          },
+          "type": "array"
+        },
+        "instance": {
+          "description": "The instance name (`Bolt.1`), unique among the components of the same parent.",
+          "type": "string"
+        },
+        "lifted": {
+          "description": "It is never put together as such: lists count its parts one level up, in its place. Default: false.",
+          "type": "boolean"
+        },
+        "mass": {
+          "description": "The mass typed for the instance, in place of what its solids weigh. Absent: none typed.",
+          "type": "number"
+        },
+        "not_listed": {
+          "description": "Lists, balloons and costs leave it out, though it is drawn: a jig, or a part of the customer. Default: false.",
+          "type": "boolean"
+        },
+        "number": {
+          "description": "The number Generate Numbering gave it: `1`, `2`, ... or `A`, `B`, ...; every instance of one reference below one product has the same. Absent: none.",
+          "type": "string"
+        },
+        "off": {
+          "description": "Switched off: the component and what it holds are not drawn, not checked, not solved, not written to files of other formats, not listed and not weighed; its constraints rest. Default: false.",
+          "type": "boolean"
+        },
+        "opacity": {
+          "description": "How much of its faces is there in the product, 0 to 100 percent, times what its document says. Absent: 100.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "placement": {
+          "$ref": "#/$defs/Placement",
+          "description": "Where the instance is, in the frame of the product or component that holds it. Default: where the document is (no rotation, no translation)."
+        },
+        "source": {
+          "$ref": "#/$defs/Source",
+          "description": "What it is an instance of."
+        },
+        "unloaded": {
+          "description": "Its document is not opened: the view shows the box of its card, lists and masses go by the card, and constraints on its faces rest. Default: false.",
+          "type": "boolean"
+        },
+        "weightless": {
+          "description": "Masses leave it out. Default: false.",
+          "type": "boolean"
+        },
+        "which": {
+          "$ref": "#/$defs/Which",
+          "description": "What the instance shows of its document in place of the document as it stands: a row of the part's design table, or a version of the product. Absent: the document as it stands."
+        }
+      },
+      "required": [
+        "id",
+        "instance",
+        "source"
+      ],
+      "type": "object"
+    },
+    "Constraint": {
+      "description": "An assembly constraint (`owner`). Nothing in the file says whether it holds: a reader works that out from the placements and the parts.",
+      "properties": {
+        "active": {
+          "description": "A deactivated constraint is kept but not applied. Default: true (written only when false).",
+          "type": "boolean"
+        },
+        "elements": {
+          "description": "The elements it relates, in the order they were picked (two; three for a Planar angle, the axis last; three or four for a Middle); absent for `Fix` and `FixTogether`.",
+          "items": {
+            "$ref": "#/$defs/ElementRef"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Its id, from the same counter as the components (`next_id`), never reused.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "$ref": "#/$defs/ConstraintKind",
+          "description": "What it asks."
+        },
+        "limits": {
+          "description": "For an Offset, or an Angle with a value: the least and the greatest value it may have, in the unit of its kind and, for an angle, as shown in `sector`; the first below the second. Between them the value is free and the `distance` or `angle` of the kind is not used; Update brings a value past one back to it. Absent: the value is the one the kind gives.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "members": {
+          "description": "For `FixTogether`: the components it holds together, two or more, each with its placement when the constraint was made. Absent for the other kinds.",
+          "items": {
+            "$ref": "#/$defs/Member"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Its name in the tree (`Coincidence.1`), unique in the product.",
+          "type": "string"
+        },
+        "owner": {
+          "description": "The product it belongs to: the `id` of a component of the product's own (one with `components`), the product that was active when the constraint was made. Its elements lie below that component, and it moves the components just below it. Absent: the product at the top.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tangent": {
+          "$ref": "#/$defs/Tangent",
+          "description": "For a `Contact` of round faces: they touch along a line or at a point. Absent: a cylinder in a bore of its size, on one axis; other pairs touch as their kind says."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "ConstraintKind": {
+      "description": "The kind of a constraint and its values.",
+      "oneOf": [
+        {
+          "description": "The elements coincide: axis / axis, plane / plane, point / point, point / line, point / plane, line / plane. A cylindrical or conical face stands for its axis, a circular edge for the axis of its circle, a sphere for its centre.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Coincidence": {
+              "description": "The elements coincide: axis / axis, plane / plane, point / point, point / line, point / plane, line / plane. A cylindrical or conical face stands for its axis, a circular edge for the axis of its circle, a sphere for its centre.",
+              "properties": {
+                "orientation": {
+                  "$ref": "#/$defs/Orientation",
+                  "description": "For two planes: how their normals point. Default: `Undefined`."
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Coincidence"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "Contact",
+          "description": "Two planar faces touch, facing each other; a cylinder or a sphere touches a planar face; two cylinders of equal radius share their axis; two cones of one angle share their tip, a ball rests in a cone."
+        },
+        {
+          "description": "Two planes, or a point and a plane, at a distance.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Offset": {
+              "description": "Two planes, or a point and a plane, at a distance.",
+              "properties": {
+                "distance": {
+                  "description": "The signed distance of the first element from the second plane, along that plane's normal.",
+                  "type": "number"
+                },
+                "orientation": {
+                  "$ref": "#/$defs/Orientation",
+                  "description": "For two planes: how their normals point. Default: `Undefined`."
+                }
+              },
+              "required": [
+                "distance"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Offset"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The angle between two planes or lines. `Planar` takes a third element, the axis (a line or a cylinder of the first or the second element's component), and turns the first element's direction from the second's about it, signed.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Angle": {
+              "description": "The angle between two planes or lines. `Planar` takes a third element, the axis (a line or a cylinder of the first or the second element's component), and turns the first element's direction from the second's about it, signed.",
+              "properties": {
+                "angle": {
+                  "description": "The angle between the normals of planes or the directions of lines (axes), for `mode` `Angle` and `Planar`, as shown in `sector`. Default 0.",
+                  "type": "number"
+                },
+                "mode": {
+                  "$ref": "#/$defs/AngleMode",
+                  "description": "Default: `Angle`."
+                },
+                "sector": {
+                  "description": "The angular sector, 0 to 3, `angle` is given in: the same placement reads as a, a + pi, pi - a and 2 pi - a. Default 0.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Angle"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The first element lies on the plane halfway between two planar faces of one other component: `elements` are the first one, the two faces, and if the first component gives a middle plane too, the other face of that one. The plane halfway has the same signed distance from both faces along their outward normals.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Middle": {
+              "description": "The first element lies on the plane halfway between two planar faces of one other component: `elements` are the first one, the two faces, and if the first component gives a middle plane too, the other face of that one. The plane halfway has the same signed distance from both faces along their outward normals.",
+              "properties": {
+                "orientation": {
+                  "$ref": "#/$defs/Orientation",
+                  "description": "Between two middle planes: how their normals point. Default: `Undefined`."
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Middle"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "Frame",
+          "description": "Two axis systems lie on one another: origin on origin, axes along axes."
+        },
+        {
+          "description": "A component keeps its place: Update does not move it (and the components holding it); the others move to it.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Fix": {
+              "description": "A component keeps its place: Update does not move it (and the components holding it); the others move to it.",
+              "properties": {
+                "at": {
+                  "$ref": "#/$defs/Placement",
+                  "description": "Fix in space: where the component was when fixed, in the frame of the product at the top. A move may take it away; the next Update puts it back there. Absent: a relative fix, the component stays wherever it is."
+                },
+                "component": {
+                  "description": "The id of the component that keeps its place.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "component"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Fix"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "FixTogether",
+          "description": "Fix Together: the components of `members` keep the places they had relative to each other, as written in their `at`, and move as one body. Its `elements` are absent."
+        }
+      ]
+    },
+    "CutAcross": {
+      "description": "What the plane of a cut is square to.",
+      "oneOf": [
+        {
+          "description": "An axis of the product: 0 X, 1 Y, 2 Z.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Axis": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "Axis"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An element of a part: a face, an edge or an axis. The cut follows it.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Element": {
+              "$ref": "#/$defs/ElementRef"
+            }
+          },
+          "required": [
+            "Element"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "CutRenewal": {
+      "description": "When the picture of a cut is made anew.",
+      "enum": [
+        "Follows",
+        "OnClick",
+        "Held"
+      ]
+    },
+    "CutTarget": {
+      "description": "What a cut does to one part.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Placement",
+          "description": "Where the part was in the product when it was drilled. Default: at its origin."
+        },
+        "depth": {
+          "description": "How deep, mm, from where the drill touches the part, with a point of 118 degrees beyond. Absent: through the part.",
+          "type": "number"
+        },
+        "diameter": {
+          "description": "mm.",
+          "type": "number"
+        },
+        "head": {
+          "description": "The seat of a screw head: its diameter and depth, mm. Absent: none.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "path": {
+          "description": "The part: the instances of documents from the product down to it, each by its id in the document that holds it.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "path",
+        "diameter"
+      ],
+      "type": "object"
+    },
+    "Drive": {
+      "description": "The command of a joint.",
+      "properties": {
+        "lower": {
+          "description": "The least value, radians or mm.",
+          "type": "number"
+        },
+        "motion": {
+          "$ref": "#/$defs/Motion",
+          "description": "What it drives."
+        },
+        "upper": {
+          "description": "The greatest value, greater than `lower`.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "motion",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "ElementRef": {
+      "description": "An element of a component: the component and the element's stable topological name in the part it shows, never an index. A name that no longer resolves makes the constraint broken (it is kept, not applied).",
+      "properties": {
+        "component": {
+          "description": "The id of the component the element is shown under (for an element inside a sub-product, the sub-product's instance in this product).",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "The element's `SubName`, as in the part format (docs/format/kpart.md): `{\"Face\": FaceName}`, `{\"Edge\": ...}` or `{\"Vertex\": ...}`. Or a plane, line, axis or point of the part: `{\"Datum\": {\"feature\": id}}` for reference element `id`, `{\"Datum\": {\"feature\": id, \"part\": p}}` for part `p` (`Origin`, `X`, `Y`, `Z`, `Xy`, `Yz`, `Zx`) of axis system `id`, `{\"Datum\": {\"part\": p}}` for the part's origin."
+        },
+        "path": {
+          "description": "For a component that is a product document: the component ids that lead from that document down to the part the element is in. It tells two instances of one part apart, whatever the order of the parts. Default: none (the component is a part).",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "component",
+        "name"
+      ],
+      "type": "object"
+    },
+    "Explosion": {
+      "description": "A way of taking the product apart.",
+      "properties": {
+        "id": {
+          "description": "Its id, from the same counter as the components.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "steps": {
+          "description": "The steps in the order the parts come off; put together, the last one is first. Default: none.",
+          "items": {
+            "$ref": "#/$defs/ExplosionStep"
+          },
+          "type": "array"
+        },
+        "with": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "For the id of a component the id of the one it goes along with in every later step. Default: each part moves in its own steps only.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "ExplosionStep": {
+      "description": "Parts that leave together.",
+      "properties": {
+        "along": {
+          "description": "The way they go: x, y, z in the axes of the product, one unit long.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "by": {
+          "description": "How far, mm.",
+          "type": "number"
+        },
+        "parts": {
+          "description": "The ids of the components. One that is gone is passed over.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "seconds": {
+          "description": "How long it takes when it is played. Default: 1.",
+          "type": "number"
+        },
+        "turn": {
+          "$ref": "#/$defs/ExplosionTurn",
+          "description": "How the parts turn meanwhile. Default: they do not."
+        }
+      },
+      "required": [
+        "parts",
+        "along",
+        "by"
+      ],
+      "type": "object"
+    },
+    "ExplosionTurn": {
+      "description": "A turn made evenly with the way of its step.",
+      "properties": {
+        "about": {
+          "description": "A point of the axis where the step begins, mm, in the axes of the product. It goes along with the step.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "angle": {
+          "description": "How far, radians.",
+          "type": "number"
+        },
+        "axis": {
+          "description": "What it is about: x, y, z in the axes of the product, one unit long; right-handed.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "axis",
+        "about",
+        "angle"
+      ],
+      "type": "object"
+    },
+    "HeldBody": {
+      "description": "The faces cut out of one body.",
+      "properties": {
+        "body": {
+          "description": "The number of the body in the view of the product: its component and its place in it.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "faces": {
+          "description": "For each face its outline and then its holes, each the corners of a closed line in the coordinates of the plane, mm.",
+          "items": {
+            "items": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "body",
+        "faces"
+      ],
+      "type": "object"
+    },
+    "HeldCut": {
+      "description": "The picture of a cut that does not follow its plane and the parts.",
+      "properties": {
+        "planes": {
+          "description": "What each plane cut when it was made.",
+          "items": {
+            "$ref": "#/$defs/HeldPlane"
+          },
+          "type": "array"
+        },
+        "renewal": {
+          "$ref": "#/$defs/CutRenewal",
+          "description": "When it is made anew."
+        }
+      },
+      "required": [
+        "renewal",
+        "planes"
+      ],
+      "type": "object"
+    },
+    "HeldPlane": {
+      "description": "What one plane cut.",
+      "properties": {
+        "at": {
+          "description": "Where it stood along its direction, mm.",
+          "type": "number"
+        },
+        "bodies": {
+          "description": "The bodies it met. Default: none.",
+          "items": {
+            "$ref": "#/$defs/HeldBody"
+          },
+          "type": "array"
+        },
+        "origin": {
+          "description": "The origin of its coordinates, mm, in the frame of the product.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "x": {
+          "description": "Its first direction, unit.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "y": {
+          "description": "Its second direction, unit.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "at",
+        "origin",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "InstanceLook": {
+      "description": "The look an instance had in a kept view.",
+      "properties": {
+        "color": {
+          "description": "`[r, g, b]`, each 0 to 255. Absent: none of its own.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "component": {
+          "description": "Its id.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "opacity": {
+          "description": "Percent. Absent: none of its own.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "component"
+      ],
+      "type": "object"
+    },
+    "Joint": {
+      "description": "A joint of a mechanism.",
+      "properties": {
+        "command": {
+          "$ref": "#/$defs/Drive",
+          "description": "The motion a simulation drives. Absent: none."
+        },
+        "constraints": {
+          "description": "The ids of the constraints that hold it. Absent for a gear, a rack, a cable, a belt and a joint on curves.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Unique among the ids of the product.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "$ref": "#/$defs/JointKind",
+          "description": "What it lets its parts do."
+        },
+        "law": {
+          "$ref": "#/$defs/LawExpr",
+          "description": "The value of the command over time, a formula of `t` in seconds. Absent: none."
+        },
+        "name": {
+          "description": "`Revolute.1`, ..., unique in the mechanism.",
+          "type": "string"
+        },
+        "on": {
+          "description": "For `PointCurve` and `Rolling`: an element of the first part (a vertex, the middle of a ball or a round edge; an edge) and an edge of the second. An edge stands for all that go on from it smoothly. Absent for the other kinds.",
+          "items": {
+            "$ref": "#/$defs/ElementRef"
+          },
+          "type": "array"
+        },
+        "parts": {
+          "description": "The ids of the two components it joins: its values are of the second one relative to the first. Absent for a gear, a rack, a cable and a belt.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "reversed": {
+          "description": "The values count against the axis. Default: false.",
+          "type": "boolean"
+        },
+        "stops": {
+          "description": "How far the joint goes in motions no command drives: a simulation stops there. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Drive"
+          },
+          "type": "array"
+        },
+        "table": {
+          "$ref": "#/$defs/TimeTable",
+          "description": "The value of the command over time by rows, in place of `law`. Absent: none."
+        },
+        "turned": {
+          "description": "Its angle at the last position kept, radians, whole turns counted (the placements give it only up to a turn). Default: 0.",
+          "type": "number"
+        },
+        "wheels": {
+          "description": "The wheels of a belt after the first two, in the order it runs over them. Default: none.",
+          "items": {
+            "$ref": "#/$defs/BeltWheel"
+          },
+          "type": "array"
+        },
+        "zero": {
+          "$ref": "#/$defs/Placement",
+          "description": "The placement of the second component in the frame of the first where the joint's angle and length are 0. Default: the identity."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "JointKind": {
+      "description": "What a joint lets its two components do.",
+      "oneOf": [
+        {
+          "const": "Revolute",
+          "description": "They turn about an axis."
+        },
+        {
+          "const": "Prismatic",
+          "description": "They slide along a direction."
+        },
+        {
+          "const": "Cylindrical",
+          "description": "They turn about an axis and slide along it."
+        },
+        {
+          "const": "Rigid",
+          "description": "They move as one."
+        },
+        {
+          "const": "Spherical",
+          "description": "They turn about a common point ."
+        },
+        {
+          "const": "Planar",
+          "description": "They slide and turn on a common plane."
+        },
+        {
+          "const": "Universal",
+          "description": "They turn about two axes that cross at a right angle."
+        },
+        {
+          "description": "Two shafts that meet in a point and turn alike however they are bent (a constant-velocity joint), as they stood in `zero`. Its constraint brings the points together.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Even": {
+              "description": "Two shafts that meet in a point and turn alike however they are bent (a constant-velocity joint), as they stood in `zero`. Its constraint brings the points together.",
+              "properties": {
+                "shafts": {
+                  "description": "The directions of the two shafts, each in the frame of its own component: two times x, y, z.",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "shafts"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Even"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "They turn about an axis and move along it by the pitch.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Screw": {
+              "description": "They turn about an axis and move along it by the pitch.",
+              "properties": {
+                "pitch": {
+                  "description": "mm along the axis per turn, not 0; negative: a left-hand thread.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "pitch"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Screw"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A turn of one joint moves the other along.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Rack": {
+              "description": "A turn of one joint moves the other along.",
+              "properties": {
+                "phase": {
+                  "description": "The length less what the angle has moved it, mm.",
+                  "type": "number"
+                },
+                "slide": {
+                  "description": "The id of a prismatic joint: the rack.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "travel": {
+                  "description": "mm the rack moves per turn, not 0; negative: the other way.",
+                  "type": "number"
+                },
+                "turn": {
+                  "description": "The id of a revolute joint of the mechanism: the pinion.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "turn",
+                "slide",
+                "travel",
+                "phase"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Rack"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The lengths of two prismatic joints keep a ratio.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Cable": {
+              "description": "The lengths of two prismatic joints keep a ratio.",
+              "properties": {
+                "first": {
+                  "description": "The id of a prismatic joint of the mechanism.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "phase": {
+                  "description": "The second length less `ratio` times the first, mm.",
+                  "type": "number"
+                },
+                "ratio": {
+                  "description": "How many times as far the second moves, not 0; negative: the other way.",
+                  "type": "number"
+                },
+                "second": {
+                  "description": "The id of another one.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "first",
+                "second",
+                "ratio",
+                "phase"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Cable"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The angles of two revolute joints keep a ratio.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Gear": {
+              "description": "The angles of two revolute joints keep a ratio.",
+              "properties": {
+                "first": {
+                  "description": "The id of a revolute joint of the mechanism.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "internal": {
+                  "description": "One wheel is inside the other: seen from the common component they turn the same way; else opposite ways.",
+                  "type": "boolean"
+                },
+                "phase": {
+                  "description": "The sum of the first angle and the ratio times the second (signed as above) that the gear keeps, radians.",
+                  "type": "number"
+                },
+                "second": {
+                  "description": "The id of another one that has a component in common with it.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "sizes": {
+                  "description": "The teeth or pitch radii of the wheel of each joint, two positive numbers: only their ratio counts.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "first",
+                "second",
+                "sizes",
+                "internal",
+                "phase"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Gear"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A belt or a chain runs over the wheels of two revolute joints, and of more of them in `wheels`.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Belt": {
+              "description": "A belt or a chain runs over the wheels of two revolute joints, and of more of them in `wheels`.",
+              "properties": {
+                "crossed": {
+                  "description": "The belt is crossed: seen from the common component the wheels turn opposite ways; else the same way.",
+                  "type": "boolean"
+                },
+                "first": {
+                  "description": "The id of a revolute joint of the mechanism.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "phase": {
+                  "description": "The sum of the first angle and the ratio times the second (signed as above) that the belt keeps, radians.",
+                  "type": "number"
+                },
+                "radii": {
+                  "description": "The radius of the wheel of each joint, mm, or the teeth of two chain wheels: two positive numbers.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "second": {
+                  "description": "The id of another one that has a component in common with it.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "first",
+                "second",
+                "radii",
+                "crossed",
+                "phase"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Belt"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "PointCurve",
+          "description": "A point of the first part stays on a curve of the second: `on` has both."
+        },
+        {
+          "description": "Curves of the two parts in parallel planes touch: `on` has both.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Rolling": {
+              "description": "Curves of the two parts in parallel planes touch: `on` has both.",
+              "properties": {
+                "slips": {
+                  "description": "They may slip on each other; else they roll from where they stand.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "slips"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Rolling"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "KeptCheck": {
+      "description": "A clash check and what it found. It says how the components lay when it was made; a reader need not make it again.",
+      "properties": {
+        "as_drawn": {
+          "description": "A screw in its thread is told as a clash: both are drawn as plain cylinders. Default: false, it is none.",
+          "type": "boolean"
+        },
+        "clearance": {
+          "description": "Pairs nearer than this, mm, are listed too. Absent: only contacts and clashes.",
+          "type": "number"
+        },
+        "conflicts": {
+          "description": "The pairs with something to report. Default: none.",
+          "items": {
+            "$ref": "#/$defs/KeptConflict"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Its id, from the same counter as the components; 0 for the first check of a product. Default: 0.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "made_of": {
+          "description": "A text that changes with the parts and their places, as they were when it was made. Absent: not known.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name. Default: empty.",
+          "type": "string"
+        },
+        "not_checked": {
+          "description": "The components the check could not look at: nothing is said of their pairs. Default: none, the check took in all of them.",
+          "items": {
+            "$ref": "#/$defs/NotChecked"
+          },
+          "type": "array"
+        },
+        "one": {
+          "description": "The component of the first selection. Absent: none was needed, or it is the product itself.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rules": {
+          "description": "What is done with some of the pairs: the first rule that fits a pair, either way round, counts. Default: none, all pairs are checked alike.",
+          "items": {
+            "$ref": "#/$defs/ClashRule"
+          },
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/ClashScope",
+          "description": "Which pairs were checked."
+        },
+        "two": {
+          "description": "The component of the second selection, the same way.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "without_hidden": {
+          "description": "Hidden components were left out. Default: false.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "type": "object"
+    },
+    "KeptConflict": {
+      "description": "Two parts that clash, touch or come near each other.",
+      "properties": {
+        "a": {
+          "description": "The first part: the id of its component, plus 2^46 times the number of the part among those of a sub-product's document.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "accuracy": {
+          "description": "How far off the lengths may be, mm: the check took them from the triangles of the parts, not from their faces. Of an `Unknown` one: how far apart the two are at most. Absent: exact, or not known.",
+          "type": "number"
+        },
+        "b": {
+          "description": "The second part, the same way.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "change": {
+          "$ref": "#/$defs/ClashChange",
+          "description": "How it stood to the check before. Absent: there was none."
+        },
+        "comment": {
+          "description": "What the user wrote about it. Default: empty.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClashKind",
+          "description": "What they do."
+        },
+        "late": {
+          "description": "Of an `Unknown` one: its time was over before it was decided. Absent, the check was cancelled. Default: false.",
+          "type": "boolean"
+        },
+        "paths": {
+          "description": "Two lists: the ids of the components from the top of the product down to `a` and to `b`. They count before the numbers in `a` and `b`, which change with the order of the parts of a sub-product. Absent: only the numbers are known.",
+          "items": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "place": {
+          "description": "The middle of what they share or of the closest points, x, y, z in mm in the axes of `a`.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ClashStatus",
+          "description": "What the user said of it. Default: `NotInspected`."
+        },
+        "value": {
+          "description": "mm: minus the penetration depth of a clash, the distance of a clearance, else 0.",
+          "type": "number"
+        },
+        "volume": {
+          "description": "The volume they share, mm3. Default: 0.",
+          "type": "number"
+        },
+        "was": {
+          "$ref": "#/$defs/ClashStatus",
+          "description": "The status it had before it changed. Default: `NotInspected`."
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "kind",
+        "value"
+      ],
+      "type": "object"
+    },
+    "KeptCut": {
+      "description": "A cut through the product, kept by name.",
+      "properties": {
+        "across": {
+          "$ref": "#/$defs/CutAcross",
+          "description": "What the plane is square to."
+        },
+        "at": {
+          "description": "How far along that direction the plane is, mm: from the origin of the product, or from the element.",
+          "type": "number"
+        },
+        "flip": {
+          "description": "The side the direction points away from is taken away, not the other. Default: false.",
+          "type": "boolean"
+        },
+        "held": {
+          "$ref": "#/$defs/HeldCut",
+          "description": "Its picture, when it does not follow the plane and the parts. Absent: it follows."
+        },
+        "id": {
+          "description": "Its id, from the same counter as the components.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "open": {
+          "description": "The view is cut open at the first plane. Default: false.",
+          "type": "boolean"
+        },
+        "planes": {
+          "description": "How many planes. Default: 1.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "slice": {
+          "description": "Only a slice this thick, mm, is left of the view. Default: 0, all behind the plane.",
+          "type": "number"
+        },
+        "step": {
+          "description": "The distance from one plane to the next, mm. Default: 0.",
+          "type": "number"
+        },
+        "tilt": {
+          "description": "The plane turned about its first and then its second direction, radians. Default: 0, 0.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "across",
+        "at"
+      ],
+      "type": "object"
+    },
+    "LawExpr": {
+      "description": "A formula of the time `t`, as in a part file (docs/format/kpart.md).",
+      "properties": {
+        "formula": {
+          "description": "The formula in its stored form, references by id, `{u:0}` for `t`.",
+          "type": "string"
+        },
+        "values": {
+          "description": "The parameters it reads. Written only when not empty.",
+          "items": {
+            "$ref": "#/$defs/LawValue"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "formula"
+      ],
+      "type": "object"
+    },
+    "LawValue": {
+      "description": "The value of a parameter a formula of `t` reads, as last seen.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ParamKind",
+          "description": "What it holds."
+        },
+        "param": {
+          "$ref": "#/$defs/ParamRef",
+          "description": "The parameter."
+        },
+        "value": {
+          "description": "Its value (mm, radians, or the number).",
+          "type": "number"
+        }
+      },
+      "required": [
+        "param",
+        "value",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "Link": {
+      "description": "A document the product points to. Its identity is `id`; `path` only says where it was last found.",
+      "properties": {
+        "id": {
+          "description": "The permanent `id` of the part or product file.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/LinkKind",
+          "description": "What the document is."
+        },
+        "name": {
+          "description": "The document's name when the product was last saved (its file name without the extension).",
+          "type": "string"
+        },
+        "part_number": {
+          "description": "The document's part number when the product was last saved, when it is not `name`. The tree shows it while the document is not open; instances are named after it. Absent: `name`.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Where the file was when the product was last saved: relative to the folder of the product file, with `/` between folders (`Bolt.kpart`, `../parts/Bolt.kpart`); absolute only when no relative path exists. Absent while the document was never saved. A reader looks there first, then for a file with this `id` among the part and product files next to the product.",
+          "type": "string"
+        },
+        "revision": {
+          "$ref": "#/$defs/LinkRevision",
+          "description": "The revision of the document the product was saved against, written by a vault at check-in; a program without a vault keeps it as it is and writes none. The identity of the link stays `id`: a document whose content hash differs is the same document, changed since."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
+      "type": "object"
+    },
+    "LinkKind": {
+      "description": "The kind of a pointed document.",
+      "enum": [
+        "part",
+        "product"
+      ]
+    },
+    "LinkRevision": {
+      "description": "The revision a link was saved against.",
+      "properties": {
+        "content_hash": {
+          "description": "The content hash of that document then, with its algorithm prefix (`sha256:` and hex; docs/format/kpart.md, Content hash).",
+          "type": "string"
+        },
+        "label": {
+          "description": "The revision and iteration label of the document pointed to: `B.2`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "LoadNear": {
+      "description": "Near some components, by the boxes.",
+      "properties": {
+        "distance": {
+          "description": "How far the boxes may be apart, mm.",
+          "type": "number"
+        },
+        "of": {
+          "description": "The ids of the components it is near to.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "of",
+        "distance"
+      ],
+      "type": "object"
+    },
+    "LoadRule": {
+      "description": "Which components are loaded: those that meet every condition given, and those nothing is known of.",
+      "properties": {
+        "most": {
+          "description": "So many at the most, the largest first. Absent: all.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "The name of the instance or of its document has this in it, upper and lower case alike. Default: any.",
+          "type": "string"
+        },
+        "near": {
+          "$ref": "#/$defs/LoadNear",
+          "description": "It stands near others. Absent: anywhere."
+        },
+        "size": {
+          "description": "The longest side of the box in the document's own frame is as long, mm. Absent: any.",
+          "type": "number"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "Mechanism": {
+      "description": "A mechanism: parts joined so that they can move against each other. A joint is held by assembly constraints of the product.",
+      "properties": {
+        "fixed": {
+          "description": "The component that stays where it is. Absent: none chosen yet.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "description": "Unique among the ids of the product.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joints": {
+          "description": "Its joints, in the order they were made. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Joint"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "`Mechanism.1`, ...",
+          "type": "string"
+        },
+        "owner": {
+          "description": "The product whose components it moves, as a constraint's `owner`. Absent: the product at the top.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "Member": {
+      "description": "A component of a Fix Together.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Placement",
+          "description": "Its placement in the frame of the product at the top when the constraint was made: the members keep these places relative to each other."
+        },
+        "component": {
+          "description": "The id of the component.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "component",
+        "at"
+      ],
+      "type": "object"
+    },
+    "Motion": {
+      "description": "What the command of a joint drives.",
+      "enum": [
+        "Angle",
+        "Length"
+      ]
+    },
+    "MotionBetween": {
+      "description": "How a motion goes from one row of its table to the next.",
+      "enum": [
+        "Rest",
+        "Steady",
+        "Smooth"
+      ]
+    },
+    "MotionLead": {
+      "description": "The command of another joint that a table goes over.",
+      "properties": {
+        "joint": {
+          "description": "The id of a joint of the same mechanism with a command that is no such table itself.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "motion": {
+          "$ref": "#/$defs/Motion",
+          "description": "What that command drives."
+        }
+      },
+      "required": [
+        "joint",
+        "motion"
+      ],
+      "type": "object"
+    },
+    "NamedView": {
+      "description": "A view of the product under a name, as in a part file (docs/format/kpart.md); with `arrangement` a scene.",
+      "properties": {
+        "arrangement": {
+          "$ref": "#/$defs/Arrangement",
+          "description": "Where the components were. Absent: the view leaves them where they are."
+        },
+        "corner": {
+          "description": "`true`: the planes take away only what all of them would take away. Default `false`.",
+          "type": "boolean"
+        },
+        "cuts": {
+          "description": "The planes of the section that was on, at most three. Absent: no section.",
+          "items": {
+            "$ref": "#/$defs/ViewCut"
+          },
+          "type": "array"
+        },
+        "height": {
+          "description": "How much of the product the view takes in from top to bottom at the target, mm; greater than 0.",
+          "type": "number"
+        },
+        "name": {
+          "description": "The view's name, one of its own in the product.",
+          "type": "string"
+        },
+        "perspective": {
+          "description": "A perspective view. Default `false`: parallel.",
+          "type": "boolean"
+        },
+        "rotation": {
+          "description": "The rotation from the product's axes to the view's axes (x right, y up, z towards the viewer): a unit quaternion `[x, y, z, w]`.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "target": {
+          "description": "The point in the middle of the view, mm.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "target",
+        "rotation",
+        "height"
+      ],
+      "type": "object"
+    },
+    "NotChecked": {
+      "description": "A component a clash check could not look at.",
+      "properties": {
+        "component": {
+          "description": "Its instance name when the check was made, below those of the sub-products it is in: `Pump.1\\Shaft.1`.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why, in words, in the language the program had: its file was not found, it has no body.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "OnPattern": {
+      "description": "The pattern a row follows.",
+      "properties": {
+        "base": {
+          "description": "The number of the copy the originals sit on; 1 is what the pattern copies.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "component": {
+          "description": "The id of the component that shows the part.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "For a component that is a product document: the ids of the components that lead to the part, as in `ElementRef`. Default: the component is the part.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "pattern": {
+          "description": "The id of the pattern feature in the part.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "component",
+        "pattern",
+        "base"
+      ],
+      "type": "object"
+    },
+    "OrderedPiece": {
+      "description": "A sheet metal piece as it was when its cut file was last written.",
+      "properties": {
+        "body": {
+          "description": "The id of its body in that part.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "part": {
+          "description": "The permanent id of its part.",
+          "type": "string"
+        },
+        "print": {
+          "description": "A fingerprint of what is cut and bent: another one, and the piece changed since.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "body",
+        "print"
+      ],
+      "type": "object"
+    },
+    "Orientation": {
+      "description": "How the normals of two planes of a constraint point.",
+      "enum": [
+        "Undefined",
+        "Same",
+        "Opposite"
+      ]
+    },
+    "ParamKind": {
+      "description": "The kind of a parameter.",
+      "enum": [
+        "Length",
+        "Angle",
+        "Real",
+        "Integer",
+        "Truth",
+        "Text",
+        "Choice",
+        "Area",
+        "Volume",
+        "Mass",
+        "Force"
+      ]
+    },
+    "ParamLimits": {
+      "description": "The values a user parameter may have, in its unit (mm, radians). A relation, table or rule that gives another value fails.",
+      "properties": {
+        "locked": {
+          "description": "It keeps the value it has until it is unlocked. Written only when set.",
+          "type": "boolean"
+        },
+        "max": {
+          "description": "The greatest value. Absent: none.",
+          "type": "number"
+        },
+        "min": {
+          "description": "The smallest value. Absent: none.",
+          "type": "number"
+        },
+        "values": {
+          "description": "The only values it may have. Written only when not empty.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "ParamRef": {
+      "description": "A parameter of the product: a user parameter or the value of a constraint.",
+      "oneOf": [
+        {
+          "description": "A user parameter, by id.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "User": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "User"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The value of a constraint.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Feature": {
+              "description": "The value of a constraint.",
+              "properties": {
+                "feature": {
+                  "description": "The `id` of the constraint (a deleted one is a broken reference the evaluation reports).",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "path": {
+                  "description": "`Offset` for an Offset constraint's distance, `Angle` for an Angle constraint's angle.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "feature",
+                "path"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Feature"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Parameters": {
+      "description": "The parameter table of the product, as in a part file (docs/format/kpart.md, Parameters): user parameters and relations (formulas).",
+      "properties": {
+        "counters": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Per base name, how many were made. Written only when not empty.",
+          "type": "object"
+        },
+        "next_id": {
+          "description": "The id the next user parameter or relation gets. Default 1.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "relations": {
+          "description": "The relations; at most one drives a parameter. Written only when not empty.",
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "type": "array"
+        },
+        "user": {
+          "description": "The user parameters, in the order they were made. Written only when not empty.",
+          "items": {
+            "$ref": "#/$defs/UserParam"
+          },
+          "type": "array"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "Placement": {
+      "description": "A rigid placement: a point `p` of the instance is at `rotation * p + translation` in the frame that holds it.",
+      "properties": {
+        "rotation": {
+          "description": "The rows of a 3 x 3 rotation matrix: orthonormal, determinant +1 (within 1e-9); a mirror is not a placement.",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "translation": {
+          "description": "The translation.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "rotation",
+        "translation"
+      ],
+      "type": "object"
+    },
+    "Product": {
+      "description": "The product: the documents it points to, its components and its assembly constraints.",
+      "properties": {
+        "cards": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Card"
+          },
+          "description": "What is known of each document without opening it, as it was when the product was last saved with the document open, by the id of what a component shows. A reader that opens every document needs none of them. Default: none.",
+          "type": "object"
+        },
+        "clash": {
+          "$ref": "#/$defs/KeptCheck",
+          "description": "A clash check kept with the product, the first one when there are several. Default: none."
+        },
+        "components": {
+          "description": "The components at the top of the product, in tree order. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "type": "array"
+        },
+        "constraints": {
+          "description": "The assembly constraints, in tree order. Update moves the components just below each constraint's product (`owner`) so that the active ones hold, the deepest sub-products first; a sub-product moves as one rigid body at the level above. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Constraint"
+          },
+          "type": "array"
+        },
+        "custom": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Any other key / value properties. Default: none.",
+          "type": "object"
+        },
+        "cuts": {
+          "description": "Holes drilled through the parts of the product. The files of the parts do not have them. Default: none.",
+          "items": {
+            "$ref": "#/$defs/ProductCut"
+          },
+          "type": "array"
+        },
+        "definition": {
+          "description": "What the document is, in a sentence.",
+          "type": "string"
+        },
+        "description": {
+          "description": "A description.",
+          "type": "string"
+        },
+        "documents": {
+          "description": "The documents the components are instances of, each once. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Link"
+          },
+          "type": "array"
+        },
+        "explosions": {
+          "description": "Ways of taking the product apart, step by step. They move nothing: the components stand where `components` says. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Explosion"
+          },
+          "type": "array"
+        },
+        "features": {
+          "description": "Rows of copies and mirrored components that follow what they are made after, in tree order. Default: none.",
+          "items": {
+            "$ref": "#/$defs/ProductFeature"
+          },
+          "type": "array"
+        },
+        "load_rule": {
+          "$ref": "#/$defs/LoadRule",
+          "description": "The rule that last said which components are loaded. It is offered again; it does nothing by itself. Absent: none was given."
+        },
+        "mechanisms": {
+          "description": "The mechanisms: joints between components and the commands that move them. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Mechanism"
+          },
+          "type": "array"
+        },
+        "more_checks": {
+          "description": "More clash checks. Default: none.",
+          "items": {
+            "$ref": "#/$defs/KeptCheck"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The product's name. A reader that opens the file names the product after the file instead.",
+          "type": "string"
+        },
+        "next_id": {
+          "description": "The id the next component, constraint, mechanism, joint, cut, weld or feature gets; greater than every such id in use.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "next_weld": {
+          "description": "The number the next weld gets, at least. Default: 0, none was ever made.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "nomenclature": {
+          "description": "The nomenclature: the generic name of the product.",
+          "type": "string"
+        },
+        "numbers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Every number Generate Numbering has given, by what it is of: the document's id, or `#` and the name of a component of the product's own; below a sub-product with that component's id and `/` in front. The entry of a part that is gone stays, so that its number goes to no other part and comes back with it. Default: none.",
+          "type": "object"
+        },
+        "parameters": {
+          "$ref": "#/$defs/Parameters",
+          "description": "User parameters and formulas of the product. A formula may drive the value of an Offset or Angle constraint. Absent when none was ever made."
+        },
+        "part_number": {
+          "description": "The product's part number when it is not its name: what the trees of the products holding it show, and what their instances of it are named after. Absent: the name (for a file opened, the file name).",
+          "type": "string"
+        },
+        "revision": {
+          "description": "The revision label.",
+          "type": "string"
+        },
+        "sections": {
+          "description": "Cuts through the product kept by name. They change nothing. Default: none.",
+          "items": {
+            "$ref": "#/$defs/KeptCut"
+          },
+          "type": "array"
+        },
+        "shop": {
+          "$ref": "#/$defs/ShopNotes",
+          "description": "What the shop was told. Absent when nothing was."
+        },
+        "source": {
+          "$ref": "#/$defs/SourceKind",
+          "description": "Where it comes from. Default: `Unknown`."
+        },
+        "units": {
+          "description": "The units the document is shown and typed in: `mm`, `m`, `cm`, `in` or `ft-in` (feet with inches). The numbers of the file do not follow it: lengths are always mm. Absent: a program shows it in the units its user has chosen.",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions",
+          "description": "The versions of the product. The rest of the file is the product as the active one: a reader that knows no versions reads that one. Absent: it has none."
+        },
+        "views": {
+          "description": "The views kept with the product under a name, in the order they were made. Default: none.",
+          "items": {
+            "$ref": "#/$defs/NamedView"
+          },
+          "type": "array"
+        },
+        "welds": {
+          "description": "The welds between the parts of the product. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Weld"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "next_id"
+      ],
+      "type": "object"
+    },
+    "ProductCut": {
+      "description": "Holes alike, drilled through some parts of a product after they were put together. A reader takes them out of the parts at `path` where these are now; other instances of the same documents stay whole.",
+      "properties": {
+        "direction": {
+          "description": "The way they go, unit.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "id": {
+          "description": "Unique among the ids of the product.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "`Drilling.1`, ...",
+          "type": "string"
+        },
+        "points": {
+          "description": "Where the holes begin, mm, in the frame of the product. Nothing before them is cut.",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "screw": {
+          "description": "The screw whose sizes were taken: `M8`. Only said.",
+          "type": "string"
+        },
+        "tapped": {
+          "description": "The last part has the hole for the thread. Default `false`. Only said.",
+          "type": "boolean"
+        },
+        "targets": {
+          "description": "The parts that are drilled. Default: none.",
+          "items": {
+            "$ref": "#/$defs/CutTarget"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "points",
+        "direction"
+      ],
+      "type": "object"
+    },
+    "ProductFeature": {
+      "description": "Components that an Update brings to places worked out from others. The components themselves are written like any other, with the placement they had last: a reader that does not know features shows the product as it is.",
+      "oneOf": [
+        {
+          "description": "Copies of components at a number of places.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Row": {
+              "$ref": "#/$defs/Row"
+            }
+          },
+          "required": [
+            "Row"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A component that is the mirror image of another.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Twin": {
+              "$ref": "#/$defs/Twin"
+            }
+          },
+          "required": [
+            "Twin"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Relation": {
+      "description": "A relation: drives one parameter with a formula over others.",
+      "properties": {
+        "deactivated": {
+          "description": "A deactivated relation does not drive its target. Written only when set.",
+          "type": "boolean"
+        },
+        "formula": {
+          "description": "The formula in its stored form, as in a part file: references by id, `{u:3}` for user parameter 3, `{f:12:Offset}` for the value of constraint 12.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Its id in the table.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name (`Formula.1`, ...).",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/ParamRef",
+          "description": "The parameter it drives."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "target",
+        "formula"
+      ],
+      "type": "object"
+    },
+    "Revision": {
+      "description": "Revision metadata, reserved for a data management system; every member is optional text, kept verbatim.",
+      "properties": {
+        "author": {
+          "description": "Who made the revision.",
+          "type": "string"
+        },
+        "comment": {
+          "description": "Change comment.",
+          "type": "string"
+        },
+        "content_hash": {
+          "description": "Hash of the document content. Reserved.",
+          "type": "string"
+        },
+        "date": {
+          "description": "When, RFC 3339.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Revision label.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "Row": {
+      "description": "Copies of components that follow a number and a pitch or the pattern of a part.",
+      "properties": {
+        "copies": {
+          "description": "The copies there are. Default: none.",
+          "items": {
+            "$ref": "#/$defs/RowCopy"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Unique among the ids of the product.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "left_out": {
+          "description": "The places without a copy, each two whole numbers as `place` of a copy. Default: none.",
+          "items": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "motion": {
+          "$ref": "#/$defs/RowMotion",
+          "description": "Where the places come from."
+        },
+        "name": {
+          "description": "`Pattern.1`, ..., unique among the features.",
+          "type": "string"
+        },
+        "of": {
+          "description": "The ids of the originals; they go together to each place.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "of",
+        "motion"
+      ],
+      "type": "object"
+    },
+    "RowCopy": {
+      "description": "The copies at one place of a row.",
+      "properties": {
+        "components": {
+          "description": "The ids of the copies, in the order of `of`.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "place": {
+          "description": "Two whole numbers: how many steps along the row and how many across it from the originals, which are at 0, 0; on a pattern the number of the pattern's copy, and 0. It never depends on the other copies.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "place",
+        "components"
+      ],
+      "type": "object"
+    },
+    "RowLayout": {
+      "description": "How the places of a row lie.",
+      "enum": [
+        "Line",
+        "Grid",
+        "Around"
+      ]
+    },
+    "RowMotion": {
+      "description": "Where the places of a row come from.",
+      "oneOf": [
+        {
+          "description": "A number and a pitch of its own.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Spaced": {
+              "$ref": "#/$defs/Spaced"
+            }
+          },
+          "required": [
+            "Spaced"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The pattern of a feature in a part of the product: a copy for each of its copies that is not mirrored.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Pattern": {
+              "$ref": "#/$defs/OnPattern"
+            }
+          },
+          "required": [
+            "Pattern"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RowSettings": {
+      "description": "The numbers of a row. A formula may drive `count`, `spacing`, `angle`, `rows` and `row_spacing`, under the paths `Count`, `Spacing`, `Angle`, `Rows` and `RowSpacing` of the row's id.",
+      "properties": {
+        "angle": {
+          "description": "Around an axis: from one to the next, or as `total` the whole. Default: a full turn.",
+          "type": "number"
+        },
+        "axis": {
+          "description": "0, 1 or 2: along or about X, Y or Z. Default: 0.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "count": {
+          "description": "The copies beside the original; in a grid those of the first row. Default: 2.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "layout": {
+          "$ref": "#/$defs/RowLayout",
+          "description": "Default: `Line`."
+        },
+        "reverse": {
+          "description": "The other way. Default: false.",
+          "type": "boolean"
+        },
+        "row_axis": {
+          "description": "In a grid: 0, 1 or 2, along X, Y or Z. Default: 1.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "row_reverse": {
+          "description": "The other way. Default: false.",
+          "type": "boolean"
+        },
+        "row_spacing": {
+          "description": "In a grid: from one row to the next. Default: 100.",
+          "type": "number"
+        },
+        "rows": {
+          "description": "In a grid: the rows beside the first. Default: 1.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spacing": {
+          "description": "From one to the next. Default: 100.",
+          "type": "number"
+        },
+        "total": {
+          "description": "`spacing`, `row_spacing` and `angle` are for the whole row, shared out. Default: false.",
+          "type": "boolean"
+        },
+        "turned": {
+          "description": "Around an axis: the copies turn with it. Default: true.",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "ShopNotes": {
+      "description": "What the shop was told of the product. It changes nothing of it.",
+      "properties": {
+        "ordered": {
+          "description": "The sheet metal pieces cut files were written of. Default: none.",
+          "items": {
+            "$ref": "#/$defs/OrderedPiece"
+          },
+          "type": "array"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "Source": {
+      "description": "What a component is an instance of.",
+      "oneOf": [
+        {
+          "description": "A part or product document: the `id` of one of the product's `documents`.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Document": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Document"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A component of this product that has no file of its own, stored here with its components.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Component": {
+              "description": "A component of this product that has no file of its own, stored here with its components.",
+              "properties": {
+                "components": {
+                  "description": "The components below it.",
+                  "items": {
+                    "$ref": "#/$defs/Component"
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "description": "Its name (part number): `Product2`.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "components"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Component"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SourceKind": {
+      "description": "Where a product comes from.",
+      "enum": [
+        "Unknown",
+        "Made",
+        "Bought"
+      ]
+    },
+    "Spaced": {
+      "description": "A number and a pitch, in the frame of the product that holds the originals.",
+      "properties": {
+        "line": {
+          "$ref": "#/$defs/ElementRef",
+          "description": "The element that gives the direction or the axis in place of `axis`: an edge, the axis of a round face, the normal of a planar one."
+        },
+        "settings": {
+          "$ref": "#/$defs/RowSettings",
+          "description": "The numbers."
+        }
+      },
+      "required": [
+        "settings"
+      ],
+      "type": "object"
+    },
+    "Tangent": {
+      "description": "Which side of each other two round faces in contact are on.",
+      "enum": [
+        "Outside",
+        "Inside"
+      ]
+    },
+    "TimeTable": {
+      "description": "The value of a command over time, or over the command of another joint, by rows. Before the first row and after the last it stands still there.",
+      "properties": {
+        "again": {
+          "description": "It begins anew after the last row, which has the value of the first. Default: false.",
+          "type": "boolean"
+        },
+        "between": {
+          "$ref": "#/$defs/MotionBetween",
+          "description": "How it goes from one row to the next. Default: `Rest`."
+        },
+        "over": {
+          "$ref": "#/$defs/MotionLead",
+          "description": "What it goes over in place of the time. Absent: the time."
+        },
+        "points": {
+          "description": "The rows, two at least: the time in seconds or the value of the other command in radians or mm, rising, and the value in radians or mm.",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "points"
+      ],
+      "type": "object"
+    },
+    "Twin": {
+      "description": "A component whose place follows that of its original over a plane.",
+      "properties": {
+        "id": {
+          "description": "Unique among the ids of the product.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "image": {
+          "description": "The id of the component that is its image.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "`Symmetry.1`, ..., unique among the features.",
+          "type": "string"
+        },
+        "normal": {
+          "description": "The plane's normal.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "of": {
+          "description": "The id of the original.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "on": {
+          "$ref": "#/$defs/ElementRef",
+          "description": "The planar face the plane is read from again; `origin` and `normal` then say where it was when the twin was made."
+        },
+        "origin": {
+          "description": "A point of the plane, mm, in the frame of the product at the top.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "way": {
+          "$ref": "#/$defs/TwinWay",
+          "description": "How the image is made."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "of",
+        "image",
+        "way",
+        "origin",
+        "normal"
+      ],
+      "type": "object"
+    },
+    "TwinWay": {
+      "description": "How the image of a component is made.",
+      "enum": [
+        "Mirrored",
+        "Turned",
+        "Moved"
+      ]
+    },
+    "UserParam": {
+      "description": "A user parameter: a named value of the product.",
+      "properties": {
+        "comment": {
+          "description": "Free text. Written only when not empty.",
+          "type": "string"
+        },
+        "folder": {
+          "description": "The folder it is listed in, by name. Written only when not empty.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Its id in the table.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "$ref": "#/$defs/ParamKind",
+          "description": "What it holds."
+        },
+        "limits": {
+          "$ref": "#/$defs/ParamLimits",
+          "description": "The values it may have. Written only when there are limits."
+        },
+        "name": {
+          "description": "Its name, unique among the parameters and relations.",
+          "type": "string"
+        },
+        "options": {
+          "description": "The words a `Choice` is out of, in their order. Written only when not empty.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "shown": {
+          "description": "Important: a program lists it first. Written only when set.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The words of a `Text` or a `Choice`. Written only when not empty.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Its value: mm for a length, radians for an angle, a whole number for an integer, 1 or 0 for yes or no, else the unit of its kind; 0 for a text or a choice.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "value"
+      ],
+      "type": "object"
+    },
+    "Version": {
+      "description": "A version of the product: cells laid over those of the version it comes from.",
+      "properties": {
+        "cells": {
+          "description": "What it sets, each thing once. What it does not set is as in the version it comes from. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Cell"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "Its description. Absent: the product's.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Its id, unique among the versions.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name, unique among the versions.",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The version it comes from. Absent for the first one alone.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "part_number": {
+          "description": "Its part number. Absent: the product's, a dash and its name.",
+          "type": "string"
+        },
+        "places": {
+          "description": "Where the components were when it was left, each in the frame of what holds it. Absent for the active one, and for one never in use. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Member"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "Versions": {
+      "description": "Versions of the product: which components are there, in which size, with which values and where.",
+      "properties": {
+        "active": {
+          "description": "The version the file stands as.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "alone": {
+          "description": "Whether a change of the product itself goes to the active version alone, and not to every version that says nothing else. Default: false.",
+          "type": "boolean"
+        },
+        "list": {
+          "description": "The versions. The first has a cell for everything any other one sets.",
+          "items": {
+            "$ref": "#/$defs/Version"
+          },
+          "type": "array"
+        },
+        "next": {
+          "description": "The id the next version gets; none is used twice.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "next",
+        "active",
+        "list"
+      ],
+      "type": "object"
+    },
+    "ViewCut": {
+      "description": "A cutting plane of a named view: the picture leaves out what lies on the side `normal` points to.",
+      "properties": {
+        "normal": {
+          "description": "Unit direction square to the plane.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "origin": {
+          "description": "A point of the plane, mm.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "origin",
+        "normal"
+      ],
+      "type": "object"
+    },
+    "Weld": {
+      "description": "A weld between two parts of a product. It stands for metal, not for a body: a reader that shows none loses its mass only.",
+      "properties": {
+        "bead": {
+          "$ref": "#/$defs/WeldBead",
+          "description": "Its kind and its size."
+        },
+        "density": {
+          "description": "Of the filler, kg/m³. Default: 7850.",
+          "type": "number"
+        },
+        "edges": {
+          "description": "The edges a fillet runs along, of either part. Default: none, they are found from `sides`.",
+          "items": {
+            "$ref": "#/$defs/ElementRef"
+          },
+          "type": "array"
+        },
+        "end": {
+          "description": "Left free at its end, mm. Default: 0.",
+          "type": "number"
+        },
+        "id": {
+          "description": "Unique among the ids of the product.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "`Weld.1`, ...",
+          "type": "string"
+        },
+        "number": {
+          "description": "What a drawing, a list and a study call it by, from 1. Never used again for another weld of the product.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "on_site": {
+          "description": "Made where the thing is put up. Default: false.",
+          "type": "boolean"
+        },
+        "pieces": {
+          "$ref": "#/$defs/WeldPieces",
+          "description": "It is made in pieces. Absent: all along."
+        },
+        "process": {
+          "description": "The process (`135`). Only said. Default: none.",
+          "type": "string"
+        },
+        "quality": {
+          "description": "The quality asked for. Only said. Default: none.",
+          "type": "string"
+        },
+        "sides": {
+          "description": "Two lists: the faces of the first part and those of the second. It runs along the edges of one side that lie on the other; a butt weld between the end faces of two plates.",
+          "items": {
+            "items": {
+              "$ref": "#/$defs/ElementRef"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "start": {
+          "description": "Left free at its start, mm; not of a closed line. Default: 0.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "name",
+        "sides",
+        "bead"
+      ],
+      "type": "object"
+    },
+    "WeldBead": {
+      "description": "The metal of a weld across its line.",
+      "oneOf": [
+        {
+          "description": "In the corner between two faces.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Fillet": {
+              "description": "In the corner between two faces.",
+              "properties": {
+                "raised": {
+                  "description": "How far its face bulges out, mm. Default: 0, flat.",
+                  "type": "number"
+                },
+                "size": {
+                  "$ref": "#/$defs/WeldSize",
+                  "description": "How large."
+                }
+              },
+              "required": [
+                "size"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Fillet"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Between the ends of two plates, flush with their faces.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Butt": {
+              "description": "Between the ends of two plates, flush with their faces.",
+              "properties": {
+                "angle": {
+                  "description": "Of a V the whole angle, else that of one plate, rad. Default: 0.",
+                  "type": "number"
+                },
+                "depth": {
+                  "description": "How deep it holds, mm. Absent: through the plate.",
+                  "type": "number"
+                },
+                "gap": {
+                  "description": "Between the plates, mm.",
+                  "type": "number"
+                },
+                "groove": {
+                  "$ref": "#/$defs/WeldGroove",
+                  "description": "How the edges are prepared. Default: `Square`."
+                },
+                "land": {
+                  "description": "The blunt part of the edge, mm. Default: 0.",
+                  "type": "number"
+                },
+                "radius": {
+                  "description": "Of the root of a J or U, mm. Default: 0.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "gap"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Butt"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "WeldGroove": {
+      "description": "How the ends of two plates are prepared.",
+      "enum": [
+        "Square",
+        "V",
+        "DoubleV",
+        "HalfV",
+        "J",
+        "U"
+      ]
+    },
+    "WeldPieces": {
+      "description": "A weld in pieces. What is left over is shared by both ends; along a closed line the gaps grow instead.",
+      "properties": {
+        "gap": {
+          "description": "From the end of one to the start of the next, mm.",
+          "type": "number"
+        },
+        "length": {
+          "description": "Of one piece, mm.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "length",
+        "gap"
+      ],
+      "type": "object"
+    },
+    "WeldSize": {
+      "description": "The size of a fillet, mm. Throat and leg are not the same: in a right corner a throat of 5 has legs of 7.07.",
+      "oneOf": [
+        {
+          "description": "The height of its triangle, `a`.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Throat": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "Throat"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Along both faces, `z`.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Leg": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "Leg"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Along the face of the first part and along that of the second.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Legs": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "Legs"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Which": {
+      "description": "One row of the design table of a part, or one version of a product.",
+      "oneOf": [
+        {
+          "description": "The part with the values of that row.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Row": {
+              "description": "The part with the values of that row.",
+              "properties": {
+                "name": {
+                  "description": "What the row was called when it was chosen, to say what is meant once it is gone.",
+                  "type": "string"
+                },
+                "row": {
+                  "description": "The lasting number of the row (`row_ids` of the table), not its place.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "table": {
+                  "description": "The id of the design table in the part.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "table",
+                "row",
+                "name"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Row"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The product as that version, its components where they were when it was last in use.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Version": {
+              "description": "The product as that version, its components where they were when it was last in use.",
+              "properties": {
+                "id": {
+                  "description": "The id of the version in the product.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "name": {
+                  "description": "What the version was called when it was chosen.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Version"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "WrittenBy": {
+      "description": "The program that wrote the file.",
+      "properties": {
+        "application": {
+          "description": "Program name, `OpenKangal` for this program.",
+          "type": "string"
+        },
+        "version": {
+          "description": "Program version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "application",
+        "version"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:openkangal:schema:kproduct",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The whole file: a JSON object. `format` and `version` tell a reader what it holds; the rest is about the file; `document` is the product. The envelope members are those of a part file.",
+  "properties": {
+    "created": {
+      "description": "When the document was created: RFC 3339 UTC. Absent when the creating platform had no clock.",
+      "type": "string"
+    },
+    "document": {
+      "$ref": "#/$defs/Product",
+      "description": "The product."
+    },
+    "format": {
+      "const": "kproduct",
+      "description": "Always kproduct."
+    },
+    "id": {
+      "description": "The permanent id of the document: a UUID in text form, given when the product is created and never changed by Save or Save As. Products that point to this one name it by this id.",
+      "type": "string"
+    },
+    "modified": {
+      "description": "When the file was last written, in the same form.",
+      "type": "string"
+    },
+    "origin": {
+      "description": "The `id` of the document this one was copied from. Absent for a document that is not a copy.",
+      "type": "string"
+    },
+    "revision": {
+      "$ref": "#/$defs/Revision",
+      "description": "Reserved for a data management system. Readers keep it verbatim and never interpret it."
+    },
+    "version": {
+      "const": 1,
+      "description": "The format version; the schema describes this one."
+    },
+    "written_by": {
+      "$ref": "#/$defs/WrittenBy",
+      "description": "The program that wrote the file. Informational."
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "document"
+  ],
+  "title": "OpenKangal product file (.kproduct), format version 1",
+  "type": "object"
+}

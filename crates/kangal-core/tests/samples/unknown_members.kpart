@@ -1,0 +1,293 @@
+{
+  "created": "2026-11-17T08:00:00Z",
+  "document": {
+    "counters": {
+      "Constraint": 3,
+      "Pad": 1,
+      "Sketch": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [
+              {
+                "id": 1,
+                "kind": {
+                  "Horizontal": {
+                    "line": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    }
+                  }
+                },
+                "label": null,
+                "note": "keep me",
+                "number": 1
+              },
+              {
+                "id": 2,
+                "kind": {
+                  "Length": {
+                    "line": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 10.0
+                  }
+                },
+                "label": {
+                  "Linear": {
+                    "across": -1.5,
+                    "along": 0.0
+                  }
+                },
+                "number": 2
+              },
+              {
+                "id": 3,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Start"
+                    },
+                    "b": {
+                      "geom": "Origin",
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 3
+              }
+            ],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      10.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      10.0,
+                      0.0
+                    ],
+                    "b": [
+                      10.0,
+                      5.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      10.0,
+                      5.0
+                    ],
+                    "b": [
+                      0.0,
+                      5.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      5.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 4,
+            "next_element": 5,
+            "solver_hint": 3,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 4.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1",
+        "tag": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "name": "slab",
+    "next_id": 7,
+    "properties": {
+      "custom": {
+        "Supplier": "ACME"
+      },
+      "description": "A slab",
+      "material": "Steel",
+      "part_number": "SLAB-100"
+    },
+    "review": {
+      "by": "someone"
+    }
+  },
+  "format": "kpart",
+  "id": "6f1c2a3e-8d4b-4c7a-9e21-0a5b7c9d1e33",
+  "modified": "2026-11-17T09:30:00Z",
+  "origin": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f60",
+  "revision": {
+    "author": "A. Person",
+    "comment": "first release",
+    "content_hash": "sha256:00",
+    "date": "2026-11-17T09:30:00Z",
+    "label": "B",
+    "vault_ref": {
+      "state": "released"
+    }
+  },
+  "vault": {
+    "lifecycle": "released",
+    "rev": 7
+  },
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

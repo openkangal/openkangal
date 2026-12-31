@@ -1,0 +1,19 @@
+[package]
+name = "kangal-sketch"
+description = "OpenKangal: sketches: elements, constraints and their solution, curves of the plane, and the names geometry is referred to by. No document."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-kernel = { path = "../kangal-kernel" }
+kangal-name = { path = "../kangal-name" }
+kangal-solve = { path = "../kangal-solve" }
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+skrifa = "0.44"

@@ -1,0 +1,99 @@
+{
+  "description": "Minimal propagation: a fillet of radius 2 on the top edge of a plate whose front line goes on tangentially into a quarter circle; the fillet runs on straight past the tangent vertex.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        },
+        {
+          "arc": {
+            "center": [
+              40,
+              10
+            ],
+            "start": [
+              40,
+              0
+            ],
+            "end": [
+              50,
+              10
+            ]
+          }
+        },
+        {
+          "line": [
+            [
+              50,
+              10
+            ],
+            [
+              50,
+              30
+            ]
+          ]
+        },
+        {
+          "line": [
+            [
+              50,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        {
+          "line": [
+            [
+              0,
+              30
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "fillet",
+      "edges": [
+        [
+          20,
+          0,
+          10
+        ]
+      ],
+      "radius": 2,
+      "propagation": "minimal"
+    }
+  ],
+  "expected_mismatch": {
+    "CO-11": [
+      "volume",
+      "area",
+      "cog",
+      "counts"
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "description": "Q10a. A shaft about y of a profile with a cone and a spherical end, its bottom edge filleted, exported to STEP: planes, cylinder, cone, sphere and torus.",
+  "export_step": "revolved.stp",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polyline": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              12,
+              40
+            ],
+            [
+              12,
+              60
+            ]
+          ]
+        },
+        {
+          "arc": {
+            "center": [
+              0,
+              60
+            ],
+            "start": [
+              12,
+              60
+            ],
+            "end": [
+              0,
+              72
+            ]
+          }
+        },
+        {
+          "line": [
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              -10
+            ],
+            [
+              0,
+              80
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "shaft",
+      "angle": 360
+    },
+    {
+      "op": "fillet",
+      "edges": [
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "radius": 3
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "description": "A profile of three lines and a half circle padded 5.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              0
+            ]
+          ]
+        },
+        {
+          "line": [
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              20
+            ]
+          ]
+        },
+        {
+          "arc": {
+            "center": [
+              15,
+              20
+            ],
+            "start": [
+              30,
+              20
+            ],
+            "end": [
+              0,
+              20
+            ]
+          }
+        },
+        {
+          "line": [
+            [
+              0,
+              20
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 5
+    }
+  ]
+}

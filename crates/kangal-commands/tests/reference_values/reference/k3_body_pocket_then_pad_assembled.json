@@ -1,0 +1,83 @@
+{
+  "area": 4000.0,
+  "case": "k3_body_pocket_then_pad_assembled",
+  "cog": [
+    20.0,
+    10.0,
+    0.0400564140199616
+  ],
+  "counts": {
+    "edges": 14,
+    "faces": 9,
+    "vertices": 8
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Body.2",
+      "op": "body",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Sketch.2",
+      "op": "sketch",
+      "status": "ok",
+      "step": 3
+    },
+    {
+      "message": "",
+      "name": "Pocket.1",
+      "op": "pocket",
+      "status": "ok",
+      "step": 4
+    },
+    {
+      "message": "",
+      "name": "Sketch.3",
+      "op": "sketch",
+      "status": "ok",
+      "step": 5
+    },
+    {
+      "message": "",
+      "name": "Pad.2",
+      "op": "pad",
+      "status": "ok",
+      "step": 6
+    },
+    {
+      "message": "",
+      "name": "PartBody",
+      "op": "in_work",
+      "status": "ok",
+      "step": 7
+    },
+    {
+      "message": "",
+      "name": "Assemble.1",
+      "op": "assemble",
+      "status": "ok",
+      "step": 8
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 15685.840734641
+}

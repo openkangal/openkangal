@@ -1,0 +1,45 @@
+{
+  "name": "filleted block",
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "EdgeFillet.1",
+      "EdgeFillet"
+    ],
+    [
+      "EdgeFillet.2",
+      "EdgeFillet"
+    ]
+  ],
+  "sketch_elements": {
+    "Sketch.1": 4
+  },
+  "constraints": {
+    "Sketch.1": 0
+  },
+  "solids": 1,
+  "volume": 7932.275956084611
+}

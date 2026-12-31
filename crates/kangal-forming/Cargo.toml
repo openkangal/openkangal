@@ -1,0 +1,17 @@
+[package]
+name = "kangal-forming"
+description = "Sheet forming: a blank between rigid tools, its thinning and springback, and a quick estimate of the blank"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+# What is no number stays none in the largest of many.
+kangal-field = { path = "../kangal-field" }
+kangal-limits = { path = "../kangal-limits" }
+kangal-sheet = { path = "../kangal-sheet" }

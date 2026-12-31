@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! The modules of this crate: each registers its commands, ribbon places and
+//! texts (docs/design/registry.md).
+
+pub mod analysis;
+mod analysis_checks;
+mod analysis_detail;
+mod analysis_joining_text;
+mod analysis_matters_text;
+mod analysis_place_text;
+mod analysis_point_text;
+mod analysis_results_text;
+mod analysis_rule_text;
+mod analysis_standing_text;
+mod analysis_structure;
+mod analysis_text;
+mod analysis_trust_text;
+mod cell_material;
+mod computers;
+mod cooling_item_text;
+mod give_out;
+mod join_conductors;
+mod lines;
+mod lines_more;
+mod looking_inside_text;
+mod mesher_text;
+mod run_list;
+mod shape_to_part;
+mod sizes_to_part;
+mod study_containment_text;
+mod study_fatigue;
+mod study_flow;
+mod study_flow_air_text;
+mod study_flow_ice_text;
+mod study_flow_sprays_text;
+mod study_flow_text;
+mod study_heat;
+mod study_heat_load_text;
+mod study_heat_more_text;
+mod study_heat_text;
+mod study_heat_wall_text;
+mod study_impact;
+mod study_links_text;
+mod study_map;
+mod study_map_text;
+mod study_nonlinear;
+mod study_projects;
+mod study_response;
+mod study_response_text;
+mod study_rotor;
+mod study_rotor_text;
+mod test_strip;
+mod wall_limits;

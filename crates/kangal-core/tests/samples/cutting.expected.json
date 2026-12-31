@@ -1,0 +1,112 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0,
+    "Sketch.4": 0,
+    "Sketch.5": 0,
+    "Sketch.6": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Plane.1",
+      "RefPlane"
+    ],
+    [
+      "Split.1",
+      "Split"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Sketch.4",
+      "Sketch"
+    ],
+    [
+      "Sketch.5",
+      "Sketch"
+    ],
+    [
+      "Sketch.6",
+      "Sketch"
+    ],
+    [
+      "ThickSurface.1",
+      "ThickSurface"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Extrude.1",
+      "SurfaceExtrude"
+    ],
+    [
+      "Extrude.2",
+      "SurfaceExtrude"
+    ],
+    [
+      "Split.2",
+      "SurfaceSplit"
+    ],
+    [
+      "Extrude.3",
+      "SurfaceExtrude"
+    ],
+    [
+      "Extrude.4",
+      "SurfaceExtrude"
+    ],
+    [
+      "Trim.1",
+      "Trim"
+    ],
+    [
+      "Extrude.5",
+      "SurfaceExtrude"
+    ]
+  ],
+  "name": "Part1",
+  "sheets": 7,
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 1,
+    "Sketch.3": 1,
+    "Sketch.4": 1,
+    "Sketch.5": 1,
+    "Sketch.6": 1
+  },
+  "solids": 1,
+  "volume": 5400.0
+}

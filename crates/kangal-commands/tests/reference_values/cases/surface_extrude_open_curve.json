@@ -1,0 +1,44 @@
+{
+  "description": "An open line and arc extruded 15 into a surface.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              0
+            ]
+          ]
+        },
+        {
+          "arc": {
+            "center": [
+              20,
+              10
+            ],
+            "start": [
+              20,
+              0
+            ],
+            "end": [
+              30,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 15
+    }
+  ],
+  "measure": "last"
+}

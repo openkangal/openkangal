@@ -1,0 +1,80 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0,
+    "Sketch.4": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Sketch.4",
+      "Sketch"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Extrude.1",
+      "SurfaceExtrude"
+    ],
+    [
+      "Extrude.2",
+      "SurfaceExtrude"
+    ],
+    [
+      "Healing.1",
+      "Healing"
+    ],
+    [
+      "Extrude.3",
+      "SurfaceExtrude"
+    ],
+    [
+      "Extrude.4",
+      "SurfaceExtrude"
+    ],
+    [
+      "Split.1",
+      "SurfaceSplit"
+    ]
+  ],
+  "name": "healing and split list",
+  "sheets": 6,
+  "sketch_elements": {
+    "Sketch.1": 1,
+    "Sketch.2": 1,
+    "Sketch.3": 1,
+    "Sketch.4": 1
+  },
+  "solids": 0,
+  "volume": -0.0
+}

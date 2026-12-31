@@ -1,0 +1,17 @@
+// openkangal macro 1
+// Bolt circle
+let count = ask("Holes", 6, 2, 60);
+let circle = ask("Bolt circle diameter", 80, 1);
+let hole = ask("Hole diameter", 8.5, 0.1);
+
+run("sketch");
+click(feature("xy plane"));
+for i in 0..count {
+    let a = 360 / count * i;
+    let x = circle / 2 * cos(a);
+    let y = circle / 2 * sin(a);
+    run("circle");
+    point(x, y);
+    point(x + hole / 2, y);
+}
+run("exit_sketch");

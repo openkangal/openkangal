@@ -1,0 +1,50 @@
+{
+  "description": "A hole of depth 20 in a block 10 high.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "hole",
+      "at": [
+        20,
+        10,
+        10
+      ],
+      "diameter": 6,
+      "depth": 20
+    }
+  ],
+  "expected_mismatch": {
+    "CO-2": [
+      "counts"
+    ]
+  }
+}

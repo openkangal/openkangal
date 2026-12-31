@@ -1,0 +1,29 @@
+// openkangal macro 1
+// Look over a part before it is released
+let found = [];
+let solids = 0;
+for f in features() {
+    if f.failed {
+        found.push(`${f.name} fails: ${f.message}`);
+    } else if f.message != nil {
+        found.push(`${f.name} warns: ${f.message}`);
+    }
+    if !f.active { found.push(`${f.name} is deactivated`); }
+}
+// One feature is enough to measure a body; each body is looked at once.
+let seen = [];
+for f in features() {
+    if f.solid != nil && !contains(seen, f.solid) {
+        seen.push(f.solid);
+        let m = measure(f);
+        solids += 1;
+        if m.mass == nil { found.push(`${f.solid.name} has no material`); }
+    }
+}
+if solids == 0 { found.push("the part has no solid"); }
+for line in found { print(line); }
+if len(found) == 0 {
+    print(`${solids} bodies, nothing found`);
+} else {
+    print(`${len(found)} things to look at`);
+}

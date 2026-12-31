@@ -1,0 +1,135 @@
+{
+  "constraints": {},
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Point.2",
+      "RefPoint"
+    ],
+    [
+      "Point.3",
+      "RefPoint"
+    ],
+    [
+      "Point.4",
+      "RefPoint"
+    ],
+    [
+      "Point.5",
+      "RefPoint"
+    ],
+    [
+      "Point.6",
+      "RefPoint"
+    ],
+    [
+      "Point.7",
+      "RefPoint"
+    ],
+    [
+      "Point.8",
+      "RefPoint"
+    ],
+    [
+      "Point.9",
+      "RefPoint"
+    ],
+    [
+      "Point.10",
+      "RefPoint"
+    ],
+    [
+      "Point.11",
+      "RefPoint"
+    ],
+    [
+      "Point.12",
+      "RefPoint"
+    ],
+    [
+      "Point.13",
+      "RefPoint"
+    ],
+    [
+      "Point.14",
+      "RefPoint"
+    ],
+    [
+      "Point.15",
+      "RefPoint"
+    ],
+    [
+      "Point.16",
+      "RefPoint"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Spline.1",
+      "Spline"
+    ],
+    [
+      "Spline.2",
+      "Spline"
+    ],
+    [
+      "Spline.3",
+      "Spline"
+    ],
+    [
+      "Multi-sections Surface.1",
+      "MultiSectionsSurface"
+    ],
+    [
+      "Rebuild.1",
+      "Rebuild"
+    ],
+    [
+      "Control Points.1",
+      "ControlPoints"
+    ],
+    [
+      "Spline.4",
+      "Spline"
+    ],
+    [
+      "Multi-sections Surface.2",
+      "MultiSectionsSurface"
+    ],
+    [
+      "Rebuild.2",
+      "Rebuild"
+    ],
+    [
+      "Match Surface.1",
+      "MatchSurface"
+    ]
+  ],
+  "name": "Part1",
+  "sheets": 6,
+  "sketch_elements": {},
+  "solids": 0,
+  "volume": -0.0,
+  "wires": 4
+}

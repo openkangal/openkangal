@@ -1,0 +1,16 @@
+[package]
+name = "kangal-macro"
+description = "OpenKangal macros: recorded steps as readable text, the functions scripts reach the program with, and their runs. Above kangal-core; no GUI, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-base = { path = "../kangal-base" }
+kangal-core = { path = "../kangal-core" }
+kangal-script = { path = "../kangal-script" }
+serde_json.workspace = true

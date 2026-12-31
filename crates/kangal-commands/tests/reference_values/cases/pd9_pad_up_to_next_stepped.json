@@ -1,0 +1,17 @@
+{
+  "description": "PD9. A pad up to next from a plane above a stepped base, its profile across the step: each part stops on its own step.",
+  "expected_mismatch": {
+    "CO-14": [
+      "names"
+    ]
+  },
+  "steps": [
+    {"op": "sketch", "plane": "xy", "elements": [{"polygon": [[0, 0], [60, 0], [60, 40], [0, 40]]}]},
+    {"op": "pad", "length": 10},
+    {"op": "sketch", "plane": "xy", "elements": [{"polygon": [[0, 0], [30, 0], [30, 40], [0, 40]]}]},
+    {"op": "pad", "length": 20},
+    {"op": "plane", "plane": "xy", "offset": 40},
+    {"op": "sketch", "on": 4, "elements": [{"polygon": [[20, 15], [40, 15], [40, 25], [20, 25]]}]},
+    {"op": "pad", "length": 10, "up_to_next": true, "reverse": true}
+  ]
+}

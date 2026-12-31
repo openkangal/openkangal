@@ -1,0 +1,59 @@
+{
+  "constraints": {
+    "Sketch.1": 9,
+    "Sketch.2": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "TPMS Fill.1",
+      "Implicit"
+    ],
+    [
+      "Plane.1",
+      "RefPlane"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Hole.1",
+      "Hole"
+    ]
+  ],
+  "name": "Part1",
+  "sketch_elements": {
+    "Sketch.1": 5,
+    "Sketch.2": 1
+  },
+  "solids": 1,
+  "volume": 17215.862877363536
+}

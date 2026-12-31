@@ -1,0 +1,450 @@
+{
+  "document": {
+    "counters": {
+      "Constraint": 2,
+      "Hole": 1,
+      "Pad": 1,
+      "Sketch": 2
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [
+              {
+                "id": 1,
+                "kind": {
+                  "Coincident": {
+                    "a": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Center"
+                    },
+                    "b": {
+                      "geom": "Origin",
+                      "part": "Start"
+                    }
+                  }
+                },
+                "label": null,
+                "number": 1
+              },
+              {
+                "id": 2,
+                "kind": {
+                  "Diameter": {
+                    "circle": {
+                      "geom": {
+                        "Element": 1
+                      },
+                      "part": "Curve"
+                    },
+                    "value": 50.0
+                  }
+                },
+                "label": {
+                  "Radial": {
+                    "angle": 0.7853981633974483,
+                    "beyond": 17.426406871192853
+                  }
+                },
+                "number": 2
+              }
+            ],
+            "elements": [
+              {
+                "curve": {
+                  "Circle": {
+                    "center": [
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 25.0
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 3,
+            "next_element": 2,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 9.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": true,
+        "id": 7,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Point": {
+                    "p": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Face": {
+                "element": 1,
+                "feature": 6,
+                "role": "EndCap",
+                "seen": {
+                  "alike": 1,
+                  "at": [
+                    0.0,
+                    0.0,
+                    9.0
+                  ],
+                  "dir": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "kind": "Plane",
+                  "made": 1,
+                  "of": 1,
+                  "size": 141.421356
+                }
+              }
+            }
+          }
+        },
+        "name": "Sketch.2"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Hole": {
+            "bottom": "Flat",
+            "bottom_angle": 2.0943951023931953,
+            "diameter": 30.0,
+            "head_angle": 1.5707963267948966,
+            "head_depth": 5.0,
+            "head_diameter": 16.0,
+            "kind": "Simple",
+            "limit": {
+              "kind": "Dimension",
+              "length": 9.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "reversed": false,
+            "sketch": 7,
+            "taper": 0.08726646259971647,
+            "thread": {
+              "depth": 10.0,
+              "diameter": 33.0,
+              "pitch": 3.5,
+              "standard": "Custom",
+              "threaded": false
+            }
+          }
+        },
+        "name": "Hole.1"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 9,
+    "parameters": {
+      "checks": [
+        {
+          "condition": "{u:4} >= 3mm",
+          "id": 12,
+          "kind": "Warning",
+          "name": "Check.1"
+        }
+      ],
+      "counters": {
+        "Check": 1,
+        "DesignTable": 1,
+        "Formula": 5
+      },
+      "next_id": 13,
+      "relations": [
+        {
+          "formula": "({u:1} - {u:2}) / 2",
+          "id": 5,
+          "name": "Formula.1",
+          "target": {
+            "User": 4
+          }
+        },
+        {
+          "formula": "{u:1}",
+          "id": 6,
+          "name": "Formula.2",
+          "target": {
+            "Feature": {
+              "feature": 5,
+              "path": "Dimension.2"
+            }
+          }
+        },
+        {
+          "formula": "{u:3}",
+          "id": 7,
+          "name": "Formula.3",
+          "target": {
+            "Feature": {
+              "feature": 6,
+              "path": "FirstLimit\\Length"
+            }
+          }
+        },
+        {
+          "formula": "{u:2}",
+          "id": 8,
+          "name": "Formula.4",
+          "target": {
+            "Feature": {
+              "feature": 8,
+              "path": "Diameter"
+            }
+          }
+        },
+        {
+          "formula": "{u:3}",
+          "id": 9,
+          "name": "Formula.5",
+          "target": {
+            "Feature": {
+              "feature": 8,
+              "path": "Depth"
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Size",
+            "Bore (mm)",
+            "Outer (mm)",
+            "Width (mm)"
+          ],
+          "id": 11,
+          "links": [
+            {
+              "column": 1,
+              "target": {
+                "User": 2
+              }
+            },
+            {
+              "column": 2,
+              "target": {
+                "User": 1
+              }
+            },
+            {
+              "column": 3,
+              "target": {
+                "User": 3
+              }
+            }
+          ],
+          "name": "DesignTable.1",
+          "row": 10,
+          "rows": [
+            [
+              "6200",
+              "30",
+              "50",
+              "9"
+            ],
+            [
+              "6201",
+              "32",
+              "52",
+              "10"
+            ],
+            [
+              "6202",
+              "35",
+              "55",
+              "11"
+            ],
+            [
+              "6203",
+              "40",
+              "62",
+              "12"
+            ],
+            [
+              "6204",
+              "47",
+              "70",
+              "14"
+            ],
+            [
+              "6205",
+              "52",
+              "78",
+              "15"
+            ]
+          ]
+        }
+      ],
+      "user": [
+        {
+          "id": 1,
+          "kind": "Length",
+          "name": "Outer",
+          "value": 50.0
+        },
+        {
+          "id": 2,
+          "kind": "Length",
+          "name": "Bore",
+          "value": 30.0
+        },
+        {
+          "id": 3,
+          "kind": "Length",
+          "name": "Width",
+          "value": 9.0
+        },
+        {
+          "id": 4,
+          "kind": "Length",
+          "name": "Wall",
+          "value": 10.0
+        },
+        {
+          "id": 10,
+          "kind": "Integer",
+          "name": "DesignTable.1.Row",
+          "value": 1.0
+        }
+      ]
+    }
+  },
+  "format": "kpart",
+  "id": "592c17b6-6668-44e6-8f38-4ce09c06fa62",
+  "modified": "2026-12-23T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

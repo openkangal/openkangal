@@ -1,0 +1,242 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! Tool library: Part Design's Mirror and patterns (TRANSFORM group).
+
+use super::{en, Dev, ToolHelp};
+
+/// The rows about copies that are not all equal, the same in the three patterns.
+const COPIES: &str = "More > Sizes that change: click a size of the object or of its sketch, then say how it goes from copy to copy: larger by a step, times a factor, a list of values, or a formula of k (the copy, 0 is the original), n (how many), i and j (along the two directions) and v0 (the original's size). A copy whose size cannot be made is left out and named. More > A copy that misses the part: say how many there are, name each with its share, leave it out, or refuse the pattern.";
+
+const FILES: &[&str] = &[
+    "crates/kangal-cmd-part/src/commands/pattern.rs",
+    "crates/kangal-cmd-part/src/commands/pattern_copies.rs",
+    "crates/kangal-cmd-part/src/commands/pattern_places.rs",
+    "crates/kangal-model/src/pattern.rs",
+    "crates/kangal-model/src/pattern/grow.rs",
+    "crates/kangal-model/src/pattern/places.rs",
+    "crates/kangal-model/src/build/apply.rs",
+    "crates/kangal-model/src/doc/pattern.rs",
+    "crates/kangal-model/src/dress_up.rs",
+    "crates/kangal-sketch/src/naming.rs",
+    "crates/kangal-geom/src/transform.rs",
+];
+
+const NOTES: &[&str] = &[
+    "docs/design/features.md",
+    "docs/design/pattern-copies.md",
+    "docs/design/transform.md",
+];
+
+/// The object rows, the same in the three dialogs.
+const OBJECT: &str = "Object: the features to copy, each re-applied at every instance (pads, pockets, shafts, grooves, holes, ribs, slots, multi-sections, thick and closed surfaces, edge fillets, chamfers, mirrors and patterns of the same body); a pocket or hole removes material like the original. A pattern or mirror as an object is copied with all its instances. A copy of a hole, pocket or pad carries the threads (Thread/Tap) on its faces: every copy is threaded like the original. A Thread/Tap can be picked as an object too: it brings the feature whose face it is on, so a pattern of Thread.1 alone copies the tapped hole with its tap. A thread on a face of an earlier pattern's copy cannot be an object; pattern that pattern instead. A fillet or chamfer is applied again at each instance to the edge lying where its edge would be; if the copy has no such edge, that copy is left out, the rest is made and the feature says which copy was left out and why. The objects are applied in the tree's order, whatever the order they were picked in; a list cannot start with a fillet or chamfer (put the feature it rounds first). A shell, a thickness, a draft or a body joined to this one is copied by what it changed: each copy takes away what it took and adds what it added, so put the feature it works on in the list too (a pad and its shell make a cell). Cutouts of a sheet are copied by themselves, as openings of the sheet, so the flat pattern has them; a copy that reaches a bend is left out and told, or goes over it when the cutout does. The box starts with the feature selected before the command, else the last solid feature of the body in work, so a pattern started right after a Hole patterns that Hole. Click features in the tree or the view to add them, a second click takes one out. Emptying the box (click the box while it is active, or clear it) copies the current solid of the body instead: the whole body as it is at the pattern, united with its copies.";
+
+const REMOVE: &str = "Instance, Remove / Restore, Removed: type an instance number (2 or more; 1 is the original) and press the button to leave that instance out, again to bring it back. Or click an instance's ring in the view: it is left out, and a second click brings it back. Instances are numbered along the first direction first.";
+
+pub const ENTRIES: &[ToolHelp] = &[
+    ToolHelp {
+        id: "part_mirror",
+        summary: en("Adds the mirror image of the body, or of chosen features, in a plane or planar face; the original stays."),
+        when: en("For symmetric parts: model one half and mirror it. Symmetry, in contrast, moves the body to its image without keeping the original."),
+        steps: &[
+            en("Click Mirror (TRANSFORM group); the dialog opens at once. With a planar face or plane selected first, it is the mirroring element; with features selected first, they are the object."),
+            en("Click the mirroring element: a plane or a planar face."),
+            en("The Object to mirror box holds the selected features; with nothing selected it stays empty and the current solid (the whole body) is mirrored. Pick features to mirror only them."),
+            en("The preview shows the whole result. Press OK or Cancel."),
+        ],
+        inputs: &[
+            en("Mirroring element: a selection box; a plane feature or a planar face of the body."),
+            en(OBJECT),
+            en("As one sheet (a sheet metal body, nothing in the object box): the image is made of the sheet's walls and bends, so both halves have one flat pattern and sheet features can follow. The first wall has to reach the plane, and bends may meet it only square. Off: the image of the solid."),
+        ],
+        creates: en("A Mirror feature at the end of the body. The copy's faces are named after the faces they copy (instance 2), so later features on them survive rebuilds. One undo step."),
+        shortcuts: en("Double-click the feature in the tree to change it."),
+        tips: en("For a symmetric valve, pick the port's pads, its bolt hole and the circular pattern of it, the bore and the fillets and chamfers on them: the whole port is mirrored. A transformation (Translation, Rotation, Symmetry) or a boolean cannot be an object: the dialog says so. Mirroring the whole body across one of its own faces doubles it. On a Generative Texture result (its geometrical set in work): list the Holes, Pockets, Pads, Shafts or Grooves made on it; their tools are repeated on the result (the whole result is not copied, specifications are not kept)."),
+        dev: Dev {
+            code: "commands::pattern::PatternCommand (Kind::Mirror); pattern::{mirror_copies, result}; build::build",
+            files: FILES,
+            events: "run; click / click_sub (SelFilter::Plane, then SelFilter::PatternObject); set_field f_mirror_element, f_mirror_objects (Slot: active switches the box, empty filled clears it), f_mirror_sheet (Bool); ok / cancel; activate to redefine",
+            data: "FeatureKind::Mirror(Mirror { element: Reference, objects: Vec<FeatureId>, sheet: bool })",
+            kernel: "kangal_kernel::transform::Transform::mirror; Solid::transformed; boolean unite / subtract",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::mirror_of_an_l_shape_across_its_face_doubles_it",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::a_mirrored_pocket_removes_and_needs_a_plane",
+                "crates/kangal-commands/tests/part/session_pattern_objects_tests.rs::a_mirror_of_a_port_with_its_pattern_and_dress_ups",
+                "crates/kangal-commands/tests/part/session_pattern_objects_tests.rs::a_mirrored_dress_up_without_its_edge_is_left_out_with_a_reason",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "rect_pattern",
+        summary: en("Copies the body, or chosen features, in rows along one or two directions."),
+        when: en("For rows and grids of holes, ribs, bosses or whole blocks."),
+        steps: &[
+            en("Click Rectangular Pattern (Patterns in the TRANSFORM group); the dialog opens at once. Features selected first are the object."),
+            en("First Direction: choose the Parameters, type the values, click the reference element (a plane, a planar face, a straight edge or a line)."),
+            en("Second Direction: one instance leaves it off; more instances need its own reference element."),
+            en("The Object to pattern box already holds the selected feature, else the last solid feature (a bolt Hole just made, for example); pick other features to change it, or empty the box to copy the current solid. Remove instances by number if needed."),
+            en("The preview shows the whole patterned body. Press OK or Cancel."),
+        ],
+        inputs: &[
+            en("Parameters: Instance(s) & Spacing, Instance(s) & Length (the length from the first to the last), or Spacing & Length (as many as fit). Only the rows of the choice show; the parameter the choice does not take lists the value the pattern makes."),
+            en("Reference element: a plane or planar face gives its normal, an edge or a sketch line runs from its start to its end, a cylindrical face gives its axis (as Translation). Reverse sends the instances the other way."),
+            en("Position of Object in Pattern: Row in direction 1 and Row in direction 2 say which instance of each direction the original is (1, the first, by default); the other instances are laid on both sides of it, so a row of 5 with the object in row 3 has two instances on each side. The original stays instance 1; the others are numbered 2, 3, .. along the first direction, then the second."),
+            en(OBJECT),
+            en("A curve as the reference element (a sketch, a curve, a curved edge with those tangent to it): the instances are counted by length along it, from the place next to the object. Turn with the curve turns each copy as the curve turns. Instance(s) over the whole curve spreads them evenly from its start to its end, or round a closed curve."),
+            en(REMOVE),
+            en(COPIES),
+            en("More > Spacing 1 changes, Spacing 2 changes: along that direction every spacing longer than the one before by a length, or times a factor; Spacing is the first one."),
+            en("Instance(s) & Unequal Spacing: every spacing has its own length. Spacing after instance says which one the row under it shows; Spacing is the length of those not typed."),
+            en("More > Rotation angle: turns both directions in their plane. More > Staggered rows: every other row of the second direction moved along the first, by half the spacing or by a distance (a triangular grid)."),
+        ],
+        creates: en("A RectPattern feature at the end of the body; faces of instance n are named after the originals with the instance number, so a chamfer on an instance follows it when the spacing changes. One undo step."),
+        shortcuts: en("Double-click the feature in the tree to change it."),
+        tips: en("At most 1000 instances in all. Copies may touch or overlap: they are united. Copies that change nothing, beside the part for example, are told in the dialog and in the tree with their number: turn a direction round with Reverse. Keep specifications builds every instance of a pad or pocket again at its place, so an Up to Next / Last / Plane / Surface limit gives each its own length; without it a copied pocket keeps the depth its original found. It needs features as the object; a hole is drilled again at each place, so an up-to hole gets its own depth. On a Generative Texture result (its geometrical set in work): list the Holes, Pockets, Pads, Shafts or Grooves made on it; their tools are repeated on the result (the whole result is not copied, specifications are not kept)."),
+        dev: Dev {
+            code: "commands::pattern::PatternCommand (Kind::Rect); pattern::{rect_copies, result}; doc::PatternDirection::layout",
+            files: FILES,
+            events: "run; click / click_sub / click_sketch_element / click_frame (SelFilter::Direction, SelFilter::PatternObject); set_field f_pat_mode1/2 (Choice), f_pat_instances1/2 (Integer), f_pat_spacing1/2, f_pat_length1/2 (Length), f_pat_stretch1/2 (Choice), f_pat_stretch_by1/2 (Length or Number), f_pat_sizes (List), f_pat_size_way, f_pat_on_miss (Choice), f_pat_size_by, f_pat_size_columns (Bool); set_field_text f_pat_size_list, f_pat_size_formula, f_pat_reference1/2, f_pat_objects (Slot), f_pat_reversed1/2, f_pat_keep_specs (Bool), f_pat_instance, f_pat_row1/2 (Integer); click_handle (an instance's ring, overlay handles in number order from 2); press f_pat_skip; ok / cancel; activate to redefine",
+            data: "FeatureKind::RectPattern(RectPattern { first, second: PatternDirection, objects, skipped, keep_specs, rules: CopyRules })",
+            kernel: "kangal_kernel::transform::Transform::translation; Solid::transformed; boolean unite / subtract",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_pattern_copies_tests.rs::pegs_grow_by_a_step",
+                "crates/kangal-commands/tests/part/session_pattern_copies_tests.rs::holes_that_miss_are_named_or_left_out",
+                "crates/kangal-commands/tests/part/session_pattern_curve_tests.rs::pegs_turn_round_an_arc",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::a_pocket_patterned_3_by_2_removes_six_holes",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::the_instances_follow_the_parameter_modes",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::removed_instances_are_not_made_and_the_list_is_kept",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::whole_body_copies_that_share_a_face_or_overlap_unite",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::a_chamfer_on_an_edge_of_instance_3_survives_a_change_of_spacing",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::redefine_delete_undo_redo_save_and_open",
+                "crates/kangal-commands/tests/part/session_pattern_objects_tests.rs::a_pattern_of_a_mirror_copies_both_sides",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::keep_specifications_rebuilds_each_instance_up_to_its_own_next_face",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::keep_specifications_needs_features_and_refuses_the_current_solid",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::the_object_can_sit_in_any_row_of_a_rectangular_pattern",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "circ_pattern",
+        summary: en("Copies the body, or chosen features, around an axis."),
+        when: en("For bolt circles, spokes, teeth: anything spread around a centre."),
+        steps: &[
+            en("Click Circular Pattern (Patterns in the TRANSFORM group); the dialog opens at once. Features selected first are the object."),
+            en("Choose the Parameters and type the values."),
+            en("Click the reference element: a straight edge, a line of a sketch, or a cylindrical or conical face (its axis)."),
+            en("The object already holds the selected feature, else the last solid feature; pick other features, or empty the box for the current solid. The preview shows the result. Press OK or Cancel."),
+        ],
+        inputs: &[
+            en("Parameters: Instance(s) & angular spacing, Instance(s) & total angle (first to last), Complete crown (the count spread over 360 degrees), Angular spacing & total angle (as many as fit). The parameters (tree, Formula, MCP) the choice does not take show what the pattern makes: a complete crown of 8 lists AngularSpacing 45 deg and TotalAngle 360 deg, also when a formula drives the count."),
+            en("Reference element: the axis, as for Rotation; the instances turn right-handed about its direction, the other way with Reverse."),
+            en("Crown Definition: Circle(s) & circle spacing, Circle(s) & crown thickness (first to last circle), or Circle spacing & crown thickness (as many circles as fit: thickness / spacing, rounded down, plus one); the angular instances repeat on each circle, outward along the direction from the axis to the object. Radial alignment of instance(s): on, each instance turns with its place; off, it keeps the original's orientation."),
+            en("Position of Object in Pattern: Row in angular direction (which angular instance the original is, the others turning both ways from it) and Row in radial direction (which circle it lies on, the others inside and outside it); both 1 by default."),
+            en("Keep specifications, as for Rectangular Pattern."),
+            en(OBJECT),
+            en(REMOVE),
+            en(COPIES),
+            en("Instance(s) & unequal angular spacing: every spacing has its own angle, chosen by Spacing after instance."),
+            en("Rows along the axis: the whole pattern again along the axis, for holes round a pipe, a drum or a silencer. Every other row can be turned by half a spacing; Outward from row to row follows a cone."),
+            en("Open area of the holes: shown when the object is one Hole. Type the area wanted: the holes are spread evenly round the axis, as many a row as it takes to reach it."),
+        ],
+        creates: en("A CircPattern feature at the end of the body; with both rows 1, instance 1 + k + c n (n angular instances) is turned by k angular spacings on circle c. The original is always instance 1; the others are numbered 2, 3, .. in that order. One undo step."),
+        shortcuts: en("Double-click the feature in the tree to change it."),
+        tips: en("An instance that lands on the original (a total angle of 360 degrees) is not made twice; for an even spread over a full turn use Complete crown. Crowns need an object off the axis. On a Generative Texture result (its geometrical set in work): list the Holes, Pockets, Pads, Shafts or Grooves made on it; their tools are repeated on the result (the whole result is not copied, specifications are not kept)."),
+        dev: Dev {
+            code: "commands::pattern::PatternCommand (Kind::Circ); pattern::{circ_copies, result}; doc::CircPattern::layout",
+            files: FILES,
+            events: "run; click_sub / click_sketch_element / click_frame (SelFilter::Axis, SelFilter::PatternObject); set_field f_cp_mode, f_cp_crown_mode (Choice), f_cp_instances, f_cp_circles, f_cp_row_angular, f_cp_row_radial (Integer), f_cp_angle, f_cp_total (Angle), f_cp_circle_spacing, f_cp_crown_thickness (Length), f_cp_axis, f_pat_objects (Slot), f_cp_reversed, f_cp_radial_alignment, f_cp_axial_staggered, f_pat_keep_specs (Bool), f_cp_axial_rows (Integer), f_cp_axial_spacing, f_cp_axial_outward (Length), f_cp_open_area (Number), f_pat_instance (Integer); click_handle (an instance's ring, overlay handles in number order from 2); press f_pat_skip; ok / cancel",
+            data: "FeatureKind::CircPattern(CircPattern { mode, instances, angle, total, axis, reversed, objects, skipped, crown: Crown, keep_specs, row }); Crown::row",
+            kernel: "kangal_kernel::transform::Transform::rotation; Solid::transformed; boolean unite / subtract",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::six_holes_on_a_disc_in_a_complete_crown",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::the_circular_modes_give_the_expected_angles",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::a_complete_crown_reports_the_angles_it_makes",
+                "crates/kangal-commands/tests/part/session_patterns_tests.rs::a_circular_pattern_without_axis_says_so_and_removes_instances",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::crowns_repeat_the_instances_on_circles_outward_from_the_axis",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::crown_spacing_and_thickness_makes_as_many_circles_as_fit",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::without_radial_alignment_the_instances_keep_their_orientation",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::keep_specifications_on_a_circular_pattern_with_crowns",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::the_object_can_sit_in_any_row_of_a_circular_pattern",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "user_pattern",
+        summary: en("Copies the body, or chosen features, to the points of a sketch."),
+        when: en("For holes or bosses at irregular places: draw a point where each copy goes."),
+        steps: &[
+            en("Sketch the positions as points (construction points too), for example the bolt circle of a flange as one point per bolt."),
+            en("Click User Pattern (Patterns in the TRANSFORM group); the dialog opens at once. A sketch and features selected first are the positions and the object; with no feature selected, the Object box already holds the last solid feature of the body, usually the Hole or Pocket you just made."),
+            en("Click the Positions box and the sketch, optionally an Anchor point; change the object if it is not the one you want. Remove instances by number if needed."),
+            en("To move a position, press Edit positions sketch: the dialog steps aside and the sketch opens; change or constrain its points, then Finish Sketch. The dialog comes back with the same values and the pattern follows the new points."),
+            en("Press OK."),
+        ],
+        inputs: &[
+            en("Positions: what gives the points that place the instances: a sketch (its point elements, in the order they were drawn: instance 2 at the first point), a reference Point (one copy), or an Artisan graph with a point output (its published points, in order; click the graph in the tree or one of its points in the view). A pick the box does not take says why in the status bar."),
+            en("Edit positions sketch: opens the Positions sketch in the Sketcher with this dialog parked; Finish Sketch brings it back. Enabled once a sketch is in the Positions box. OK makes the sketch edits and the pattern one undo step; Cancel takes both back."),
+            en("Anchor: the point of the object put on each position (a point, a vertex, a sketch point, an axis system's origin); empty: the object's centre of gravity, projected onto the plane of the positions (the dialog says so)."),
+            en(OBJECT),
+            en(REMOVE),
+            en("Places from > A filled face: click a flat face; copies stand in squares, hexagons or rings a Step apart, with a Free border along every edge, measured to the edge of the copies or to their middle. The grid starts at the object, or is laid evenly on the face."),
+            en("Places from > A table: open a text file or type rows. The first row names the columns: x and y, and if wanted angle, name, on, and sizes by the names of their parameters (Hole.1\\Diameter (mm)). A unit in brackets holds for the column. Rows that cannot be read are named; the table stays in the part, Read again takes the file as it is now."),
+            en(COPIES),
+            en("Keep specifications, as for Rectangular Pattern, with one feature as the object only."),
+        ],
+        creates: en("A UserPattern feature at the end of the body; instance 1 + k is the object moved to the k-th point (not turned). Moving a point of the sketch moves its instance. One undo step."),
+        shortcuts: en("Double-click the feature in the tree to change it."),
+        tips: en("A point at the anchor itself gives no copy (it would land on the original). The instances are shown as points in the view while the dialog is open. For bolts on a flange, constrain the positions sketch points (distances to the axes, or a construction circle) so the bolt circle follows the part when a parameter changes. The positions sketch is edited in the dialog: double-clicking it in the tree instead ends the dialog. On a Generative Texture result (its geometrical set in work): list the Holes, Pockets, Pads, Shafts or Grooves made on it; their tools are repeated on the result (the whole result is not copied, specifications are not kept)."),
+        dev: Dev {
+            code: "commands::pattern::PatternCommand (Kind::User); pattern::{gives_positions, feature_points, user_copies, user_points, instance_points, result}",
+            files: FILES,
+            events: "run; click / click_sub / click_frame (SelFilter::Positions, SelFilter::RefPoint, SelFilter::PatternObject; a refused Positions pick sets error err_up_positions_refused / err_up_positions_no_points); set_field f_up_from, f_up_kind (Choice), f_up_on, f_up_positions, f_up_anchor, f_pat_objects (Slot), f_up_step, f_up_border (Length), f_up_angle, f_up_to_middle, f_up_centred (Bool); set_field_text f_up_table; press f_up_open, f_up_again; f_pat_sizes and f_pat_on_miss as for rect_pattern, f_pat_keep_specs (Bool), f_pat_instance (Integer); click_handle (an instance's ring, overlay handles in number order from 2); press f_pat_skip, f_up_positions_sketch (parks the dialog and opens the sketch; exit_sketch brings it back); ok / cancel; activate to redefine",
+            data: "FeatureKind::UserPattern(UserPattern { positions, places: Places, anchor, objects, skipped, keep_specs, rules: CopyRules })",
+            kernel: "kangal_kernel::transform::Transform::translation; Solid::transformed; boolean unite / subtract",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_pattern_copies_tests.rs::a_face_is_filled_with_holes",
+                "crates/kangal-commands/tests/part/session_pattern_copies_tests.rs::a_table_places_the_copies",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::a_user_pattern_puts_a_hole_on_each_point_of_a_sketch_and_removes_one",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::a_user_pattern_with_an_anchor_and_an_empty_dialog",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::user_pattern_positions_take_a_point_and_a_refused_pick_says_why",
+                "crates/kangal-commands/tests/part/session_user_pattern_and_crown_tests.rs::a_user_pattern_places_the_object_by_its_centre_of_gravity",
+                "crates/kangal-commands/tests/part/session_hole_pattern_tests.rs::every_pattern_takes_the_last_solid_feature_as_its_object",
+                "crates/kangal-commands/tests/part/session_hole_pattern_tests.rs::editing_the_positions_sketch_returns_to_the_user_pattern_dialog",
+                "crates/kangal-app/src/app_axis_system_and_user_pattern_tests.rs::a_user_pattern_from_the_ribbon_on_a_sketch_of_points",
+            ],
+            notes: NOTES,
+        },
+    },
+    ToolHelp {
+        id: "explode_pattern",
+        summary: en("Turns the instances of a pattern into features of their own, each with its own sketch."),
+        when: en("When one of the copies has to become different from the others: a wider hole in a row, a boss that is moved."),
+        steps: &[
+            en("Select the pattern in the tree, or click Explode Pattern (Patterns in the TRANSFORM group) and click it."),
+            en("Press OK (Enter). The pattern is gone; behind the features it copied stand their copies, one set for each instance that was not removed."),
+        ],
+        inputs: &[
+            en("Pattern: a rectangular, circular or user pattern of features. Their fillets, chamfers and threads are copied with them when the pattern has them."),
+            en("Note: why the pattern cannot be exploded, with the feature it is about."),
+        ],
+        creates: en("Features with their sketches, each sketch on a hidden axis system by numbers at the place of the instance. The part looks the same; later features on faces of an instance follow the new feature. One undo step."),
+        shortcuts: en("Also in the context menu of the tree."),
+        tips: en("The new features have lost their tie to the pattern: a change of the first one does not change the others, and their places are numbers (redefine the axis system to move one). What a sketch took from edges of the part stays as it was drawn. A mirror, a pattern of the whole body and features along a path or about an axis outside their sketch cannot be exploded; the note names the feature."),
+        dev: Dev {
+            code: "commands::explode_pattern::ExplodePatternCommand; Document::{explode_pattern, explode_check}",
+            files: &[
+                "crates/kangal-cmd-part/src/commands/explode_pattern.rs",
+                "crates/kangal-model/src/explode.rs",
+                "crates/kangal-model/src/reference/axis_euler.rs",
+            ],
+            events: "run; click / click_sub; set_field f_explode_pattern (Slot); ok / cancel",
+            data: "FeatureKind::AxisSystem(AxisSystemDef::Euler); Support::Frame; copies of the listed features",
+            kernel: "",
+            tests: &[
+                "crates/kangal-commands/tests/part/session_explode_tests.rs::a_row_of_holes_becomes_holes_of_their_own",
+                "crates/kangal-commands/tests/part/session_explode_tests.rs::rounded_bosses_on_a_circle_keep_their_place",
+                "crates/kangal-commands/tests/part/session_explode_tests.rs::what_cannot_be_exploded_is_named",
+            ],
+            notes: NOTES,
+        },
+    },
+];

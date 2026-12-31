@@ -1,0 +1,62 @@
+{
+  "description": "CF-45. A hole on a cylindrical face, normal to its tangent plane at the point.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "shaft",
+      "angle": 360
+    },
+    {
+      "op": "hole",
+      "at": [
+        20,
+        15,
+        0
+      ],
+      "diameter": 6,
+      "depth": 8
+    }
+  ],
+  "expected_mismatch": {
+    "CO-2": [
+      "counts"
+    ]
+  }
+}

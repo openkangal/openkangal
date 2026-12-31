@@ -1,0 +1,46 @@
+{
+  "constraints": {
+    "Sketch.1": 11
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ]
+  ],
+  "name": "Part1",
+  "parameters": {
+    "relations": 3,
+    "user": [
+      "H",
+      "Width",
+      "k",
+      "N"
+    ]
+  },
+  "sketch_elements": {
+    "Sketch.1": 4
+  },
+  "solids": 1,
+  "volume": 18000.0
+}

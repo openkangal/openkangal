@@ -1,0 +1,22 @@
+[package]
+name = "kangal-connect"
+description = "Finds the faces of an assembly that touch and proposes connections"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+kangal-geom = { path = "../kangal-geom" }
+
+[dev-dependencies]
+# Parts for the tests are built with its operations.
+kangal-kernel = { path = "../kangal-kernel" }
+# Screws and nuts with cut threads.
+kangal-standard = { path = "../kangal-standard" }

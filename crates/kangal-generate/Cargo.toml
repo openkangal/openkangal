@@ -1,0 +1,23 @@
+[package]
+name = "kangal-generate"
+description = "OpenKangal geometry made from results: bodies from densities, cells and walls sized by a field, surfaces grown where the stress is high."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-implicit = { path = "../kangal-implicit" }
+# Waves in a cell that repeats (bands.rs).
+kangal-linsolve = { path = "../kangal-linsolve" }
+# Balls and rods laid by chance.
+kangal-mixture = { path = "../kangal-mixture" }
+kangal-topology = { path = "../kangal-topology" }
+kangal-voxel = { path = "../kangal-voxel" }
+
+[dev-dependencies]
+kangal-mesh = { path = "../kangal-mesh" }

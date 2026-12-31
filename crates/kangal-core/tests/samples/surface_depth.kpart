@@ -1,0 +1,1708 @@
+{
+  "document": {
+    "counters": {
+      "Circle": 3,
+      "Connect": 1,
+      "Cylinder": 2,
+      "Fill": 1,
+      "Geometrical Set": 1,
+      "Healing": 1,
+      "Law": 2,
+      "Multi-sections Surface": 3,
+      "Plane": 3,
+      "Point": 53,
+      "Points Repetition": 1,
+      "Polyline": 11,
+      "Spline": 5,
+      "Sweep": 4
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.2"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 0.0,
+              "z": 40.0
+            }
+          }
+        },
+        "name": "Point.3"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 12.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.4"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 12.0,
+              "z": 40.0
+            }
+          }
+        },
+        "name": "Point.5"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "Law": {
+            "body": {
+              "formula": "5mm + 4mm * {u:0}"
+            },
+            "formal": "Real",
+            "output": "Length"
+          }
+        },
+        "name": "Law.1"
+      },
+      {
+        "hidden": false,
+        "id": 15,
+        "kind": {
+          "Law": {
+            "body": {
+              "formula": "8mm + 3mm * {u:0}"
+            },
+            "formal": "Real",
+            "output": "Length"
+          }
+        },
+        "name": "Law.2"
+      },
+      {
+        "hidden": false,
+        "id": 18,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 18.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.6"
+      },
+      {
+        "hidden": false,
+        "id": 19,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 18.0,
+              "z": 40.0
+            }
+          }
+        },
+        "name": "Point.7"
+      },
+      {
+        "hidden": false,
+        "id": 22,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 40.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.8"
+      },
+      {
+        "hidden": false,
+        "id": 23,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 40.0,
+              "y": 0.0,
+              "z": 40.0
+            }
+          }
+        },
+        "name": "Point.9"
+      },
+      {
+        "hidden": false,
+        "id": 25,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 38.0,
+              "y": 8.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.10"
+      },
+      {
+        "hidden": false,
+        "id": 26,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 38.0,
+              "y": 8.0,
+              "z": 40.0
+            }
+          }
+        },
+        "name": "Point.11"
+      },
+      {
+        "hidden": false,
+        "id": 28,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 32.0,
+              "y": 14.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.12"
+      },
+      {
+        "hidden": false,
+        "id": 29,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 32.0,
+              "y": 14.0,
+              "z": 40.0
+            }
+          }
+        },
+        "name": "Point.13"
+      },
+      {
+        "hidden": false,
+        "id": 31,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 22.0,
+              "y": 18.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.14"
+      },
+      {
+        "hidden": false,
+        "id": 32,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 22.0,
+              "y": 18.0,
+              "z": 40.0
+            }
+          }
+        },
+        "name": "Point.15"
+      },
+      {
+        "hidden": false,
+        "id": 34,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 10.0,
+              "y": 20.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.16"
+      },
+      {
+        "hidden": false,
+        "id": 35,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 10.0,
+              "y": 20.0,
+              "z": 40.0
+            }
+          }
+        },
+        "name": "Point.17"
+      },
+      {
+        "hidden": false,
+        "id": 38,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 10.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.18"
+      },
+      {
+        "hidden": false,
+        "id": 39,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 10.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.19"
+      },
+      {
+        "hidden": false,
+        "id": 40,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": -10.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.20"
+      },
+      {
+        "hidden": false,
+        "id": 42,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 6.0,
+              "y": 0.0,
+              "z": 20.0
+            }
+          }
+        },
+        "name": "Point.21"
+      },
+      {
+        "hidden": false,
+        "id": 43,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 6.0,
+              "z": 20.0
+            }
+          }
+        },
+        "name": "Point.22"
+      },
+      {
+        "hidden": false,
+        "id": 44,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": -6.0,
+              "y": 0.0,
+              "z": 20.0
+            }
+          }
+        },
+        "name": "Point.23"
+      },
+      {
+        "hidden": false,
+        "id": 46,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.24"
+      },
+      {
+        "hidden": false,
+        "id": 47,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 30.0
+            }
+          }
+        },
+        "name": "Point.25"
+      },
+      {
+        "hidden": false,
+        "id": 49,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 10.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.26"
+      },
+      {
+        "hidden": false,
+        "id": 50,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 2.876553231625218,
+              "y": 5.2654953713422366,
+              "z": 20.0
+            }
+          }
+        },
+        "name": "Point.27"
+      },
+      {
+        "hidden": false,
+        "id": 52,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.28"
+      },
+      {
+        "hidden": false,
+        "id": 54,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 0.0,
+              "z": 10.0
+            }
+          }
+        },
+        "name": "Point.29"
+      },
+      {
+        "hidden": false,
+        "id": 55,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 20.0,
+              "z": 10.0
+            }
+          }
+        },
+        "name": "Point.30"
+      },
+      {
+        "hidden": false,
+        "id": 56,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": -20.0,
+              "y": 0.0,
+              "z": 10.0
+            }
+          }
+        },
+        "name": "Point.31"
+      },
+      {
+        "hidden": false,
+        "id": 59,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.32"
+      },
+      {
+        "hidden": false,
+        "id": 60,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 20.0,
+              "z": 2.0
+            }
+          }
+        },
+        "name": "Point.33"
+      },
+      {
+        "hidden": false,
+        "id": 61,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 40.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.34"
+      },
+      {
+        "hidden": false,
+        "id": 63,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.35"
+      },
+      {
+        "hidden": false,
+        "id": 64,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 20.0,
+              "z": 2.0
+            }
+          }
+        },
+        "name": "Point.36"
+      },
+      {
+        "hidden": false,
+        "id": 65,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 40.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.37"
+      },
+      {
+        "hidden": false,
+        "id": 68,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 0.0,
+              "z": 0.02
+            }
+          }
+        },
+        "name": "Point.38"
+      },
+      {
+        "hidden": false,
+        "id": 69,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 20.0,
+              "z": 2.02
+            }
+          }
+        },
+        "name": "Point.39"
+      },
+      {
+        "hidden": false,
+        "id": 70,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 40.0,
+              "z": 0.02
+            }
+          }
+        },
+        "name": "Point.40"
+      },
+      {
+        "hidden": false,
+        "id": 72,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 60.0,
+              "y": 0.0,
+              "z": 0.28
+            }
+          }
+        },
+        "name": "Point.41"
+      },
+      {
+        "hidden": false,
+        "id": 73,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 60.0,
+              "y": 20.0,
+              "z": 2.2800000000000002
+            }
+          }
+        },
+        "name": "Point.42"
+      },
+      {
+        "hidden": false,
+        "id": 74,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 60.0,
+              "y": 40.0,
+              "z": 0.28
+            }
+          }
+        },
+        "name": "Point.43"
+      },
+      {
+        "hidden": false,
+        "id": 78,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 60.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.44"
+      },
+      {
+        "hidden": false,
+        "id": 79,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 66.0,
+              "z": 5.0
+            }
+          }
+        },
+        "name": "Point.45"
+      },
+      {
+        "hidden": false,
+        "id": 80,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 40.0,
+              "y": 60.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.46"
+      },
+      {
+        "hidden": true,
+        "id": 83,
+        "kind": {
+          "RefPoint": {
+            "OnCurve": {
+              "curve": {
+                "Plane": 81
+              },
+              "distance": 0.0,
+              "measure": "Ratio",
+              "ratio": 0.25,
+              "reversed": false
+            }
+          }
+        },
+        "name": "Point.47"
+      },
+      {
+        "hidden": false,
+        "id": 84,
+        "kind": {
+          "RefPlane": {
+            "NormalToCurve": {
+              "curve": {
+                "Plane": 81
+              },
+              "point": {
+                "Plane": 83
+              }
+            }
+          }
+        },
+        "name": "Plane.1"
+      },
+      {
+        "hidden": true,
+        "id": 85,
+        "kind": {
+          "RefPoint": {
+            "OnCurve": {
+              "curve": {
+                "Plane": 81
+              },
+              "distance": 0.0,
+              "measure": "Ratio",
+              "ratio": 0.5,
+              "reversed": false
+            }
+          }
+        },
+        "name": "Point.48"
+      },
+      {
+        "hidden": false,
+        "id": 86,
+        "kind": {
+          "RefPlane": {
+            "NormalToCurve": {
+              "curve": {
+                "Plane": 81
+              },
+              "point": {
+                "Plane": 85
+              }
+            }
+          }
+        },
+        "name": "Plane.2"
+      },
+      {
+        "hidden": true,
+        "id": 87,
+        "kind": {
+          "RefPoint": {
+            "OnCurve": {
+              "curve": {
+                "Plane": 81
+              },
+              "distance": 0.0,
+              "measure": "Ratio",
+              "ratio": 0.75,
+              "reversed": false
+            }
+          }
+        },
+        "name": "Point.49"
+      },
+      {
+        "hidden": false,
+        "id": 88,
+        "kind": {
+          "RefPlane": {
+            "NormalToCurve": {
+              "curve": {
+                "Plane": 81
+              },
+              "point": {
+                "Plane": 87
+              }
+            }
+          }
+        },
+        "name": "Plane.3"
+      },
+      {
+        "hidden": false,
+        "id": 89,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 80.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.50"
+      },
+      {
+        "hidden": false,
+        "id": 90,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 20.0,
+              "y": 80.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.51"
+      },
+      {
+        "hidden": false,
+        "id": 92,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 90.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.52"
+      },
+      {
+        "hidden": false,
+        "id": 93,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 50.0,
+              "y": 90.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.53"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "Cylinder": {
+            "direction": {
+              "Plane": 1
+            },
+            "first": 40.0,
+            "mirrored": false,
+            "point": {
+              "Plane": 5
+            },
+            "radius": 20.0,
+            "second": 0.0
+          }
+        },
+        "name": "Cylinder.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 8
+              },
+              {
+                "Plane": 9
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.1"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 11
+              },
+              {
+                "Plane": 12
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.2"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "Sweep": {
+            "angle": 1.0,
+            "guide": {
+              "Plane": 10
+            },
+            "kind": "LineSurface",
+            "law": "Constant",
+            "length1": 20.0,
+            "length1_by": {
+              "Plane": 14
+            },
+            "radius": 10.0,
+            "support": {
+              "Plane": 7
+            }
+          }
+        },
+        "name": "Sweep.1"
+      },
+      {
+        "hidden": false,
+        "id": 17,
+        "kind": {
+          "Sweep": {
+            "guide": {
+              "Plane": 10
+            },
+            "guide2": {
+              "Plane": 13
+            },
+            "kind": "CircleGuidesRadius",
+            "law": "Constant",
+            "radius": 10.0,
+            "radius_by": {
+              "Plane": 15
+            }
+          }
+        },
+        "name": "Sweep.2"
+      },
+      {
+        "hidden": false,
+        "id": 20,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 18
+              },
+              {
+                "Plane": 19
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.3"
+      },
+      {
+        "hidden": false,
+        "id": 21,
+        "kind": {
+          "Sweep": {
+            "guide": {
+              "Plane": 10
+            },
+            "guide2": {
+              "Plane": 20
+            },
+            "kind": "CircleTangent",
+            "law": "Constant",
+            "radius": 10.0,
+            "support": {
+              "Plane": 7
+            }
+          }
+        },
+        "name": "Sweep.3"
+      },
+      {
+        "hidden": false,
+        "id": 24,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 22
+              },
+              {
+                "Plane": 23
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.4"
+      },
+      {
+        "hidden": false,
+        "id": 27,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 25
+              },
+              {
+                "Plane": 26
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.5"
+      },
+      {
+        "hidden": false,
+        "id": 30,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 28
+              },
+              {
+                "Plane": 29
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.6"
+      },
+      {
+        "hidden": false,
+        "id": 33,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 31
+              },
+              {
+                "Plane": 32
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.7"
+      },
+      {
+        "hidden": false,
+        "id": 36,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 34
+              },
+              {
+                "Plane": 35
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.8"
+      },
+      {
+        "hidden": false,
+        "id": 37,
+        "kind": {
+          "Sweep": {
+            "guide": {
+              "Plane": 24
+            },
+            "guide2": {
+              "Plane": 27
+            },
+            "guide3": {
+              "Plane": 30
+            },
+            "guide4": {
+              "Plane": 33
+            },
+            "guide5": {
+              "Plane": 36
+            },
+            "kind": "ConicFiveGuides",
+            "law": "Constant",
+            "radius": 10.0
+          }
+        },
+        "name": "Sweep.4"
+      },
+      {
+        "hidden": false,
+        "id": 41,
+        "kind": {
+          "Circle": {
+            "end": 3.141592653589793,
+            "mode": "ThreePoints",
+            "points": [
+              {
+                "Plane": 38
+              },
+              {
+                "Plane": 39
+              },
+              {
+                "Plane": 40
+              }
+            ],
+            "radius": 10.0,
+            "start": 0.0,
+            "whole": true
+          }
+        },
+        "name": "Circle.1"
+      },
+      {
+        "hidden": false,
+        "id": 45,
+        "kind": {
+          "Circle": {
+            "end": 3.141592653589793,
+            "mode": "ThreePoints",
+            "points": [
+              {
+                "Plane": 42
+              },
+              {
+                "Plane": 43
+              },
+              {
+                "Plane": 44
+              }
+            ],
+            "radius": 10.0,
+            "start": 0.0,
+            "whole": true
+          }
+        },
+        "name": "Circle.2"
+      },
+      {
+        "hidden": false,
+        "id": 48,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 46
+              },
+              {
+                "Plane": 47
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.9"
+      },
+      {
+        "hidden": false,
+        "id": 51,
+        "kind": {
+          "MultiSectionsSurface": {
+            "coupling": "Ratio",
+            "couplings": [
+              [
+                {
+                  "Plane": 49
+                },
+                {
+                  "Plane": 50
+                }
+              ]
+            ],
+            "past_end": true,
+            "sections": [
+              {
+                "curve": {
+                  "Plane": 41
+                },
+                "reversed": false
+              },
+              {
+                "curve": {
+                  "Plane": 45
+                },
+                "reversed": false
+              }
+            ],
+            "spine": {
+              "Plane": 48
+            }
+          }
+        },
+        "name": "Multi-sections Surface.1"
+      },
+      {
+        "hidden": false,
+        "id": 53,
+        "kind": {
+          "Cylinder": {
+            "direction": {
+              "Plane": 1
+            },
+            "first": 10.0,
+            "mirrored": false,
+            "point": {
+              "Plane": 52
+            },
+            "radius": 20.0,
+            "second": 30.0
+          }
+        },
+        "name": "Cylinder.2"
+      },
+      {
+        "hidden": false,
+        "id": 57,
+        "kind": {
+          "Circle": {
+            "end": 3.141592653589793,
+            "mode": "ThreePoints",
+            "points": [
+              {
+                "Plane": 54
+              },
+              {
+                "Plane": 55
+              },
+              {
+                "Plane": 56
+              }
+            ],
+            "radius": 10.0,
+            "start": 0.0,
+            "whole": true
+          }
+        },
+        "name": "Circle.3"
+      },
+      {
+        "hidden": false,
+        "id": 58,
+        "kind": {
+          "Fill": {
+            "boundary": [
+              {
+                "Plane": 57
+              }
+            ],
+            "continuity": "Tangent",
+            "sides": [
+              {
+                "continuity": "Curvature",
+                "curve": {
+                  "Plane": 57
+                },
+                "support": {
+                  "Plane": 53
+                }
+              }
+            ]
+          }
+        },
+        "name": "Fill.1"
+      },
+      {
+        "hidden": false,
+        "id": 62,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 59
+              },
+              {
+                "Plane": 60
+              },
+              {
+                "Plane": 61
+              }
+            ]
+          }
+        },
+        "name": "Spline.1"
+      },
+      {
+        "hidden": false,
+        "id": 66,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 63
+              },
+              {
+                "Plane": 64
+              },
+              {
+                "Plane": 65
+              }
+            ]
+          }
+        },
+        "name": "Spline.2"
+      },
+      {
+        "hidden": true,
+        "id": 67,
+        "kind": {
+          "MultiSectionsSurface": {
+            "coupling": "Ratio",
+            "sections": [
+              {
+                "curve": {
+                  "Plane": 62
+                },
+                "reversed": false
+              },
+              {
+                "curve": {
+                  "Plane": 66
+                },
+                "reversed": false
+              }
+            ]
+          }
+        },
+        "name": "Multi-sections Surface.2"
+      },
+      {
+        "hidden": false,
+        "id": 71,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 68
+              },
+              {
+                "Plane": 69
+              },
+              {
+                "Plane": 70
+              }
+            ]
+          }
+        },
+        "name": "Spline.3"
+      },
+      {
+        "hidden": false,
+        "id": 75,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 72
+              },
+              {
+                "Plane": 73
+              },
+              {
+                "Plane": 74
+              }
+            ]
+          }
+        },
+        "name": "Spline.4"
+      },
+      {
+        "hidden": true,
+        "id": 76,
+        "kind": {
+          "MultiSectionsSurface": {
+            "coupling": "Ratio",
+            "sections": [
+              {
+                "curve": {
+                  "Plane": 71
+                },
+                "reversed": false
+              },
+              {
+                "curve": {
+                  "Plane": 75
+                },
+                "reversed": false
+              }
+            ]
+          }
+        },
+        "name": "Multi-sections Surface.3"
+      },
+      {
+        "hidden": false,
+        "id": 77,
+        "kind": {
+          "Healing": {
+            "continuity": "Tangent",
+            "distance": 0.05,
+            "partial": false,
+            "elements": [
+              {
+                "Plane": 67
+              },
+              {
+                "Plane": 76
+              }
+            ],
+            "tangency_angle": 0.017453292519943295
+          }
+        },
+        "name": "Healing.1"
+      },
+      {
+        "hidden": false,
+        "id": 81,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 78
+              },
+              {
+                "Plane": 79
+              },
+              {
+                "Plane": 80
+              }
+            ]
+          }
+        },
+        "name": "Spline.5"
+      },
+      {
+        "hidden": false,
+        "id": 82,
+        "kind": {
+          "PointRepetition": {
+            "count": 3,
+            "curve": {
+              "Plane": 81
+            },
+            "first": 0.0,
+            "formal": "Angle",
+            "include_last": false,
+            "last": 6.283185307179586,
+            "mode": "OnCurve",
+            "reversed": false,
+            "with_ends": false,
+            "x": {
+              "formula": "0"
+            },
+            "y": {
+              "formula": "0"
+            },
+            "z": {
+              "formula": "0"
+            }
+          }
+        },
+        "name": "Points Repetition.1"
+      },
+      {
+        "hidden": false,
+        "id": 91,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 89
+              },
+              {
+                "Plane": 90
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.10"
+      },
+      {
+        "hidden": false,
+        "id": 94,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 92
+              },
+              {
+                "Plane": 93
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.11"
+      },
+      {
+        "hidden": false,
+        "id": 95,
+        "kind": {
+          "ConnectCurve": {
+            "first": {
+              "continuity": "Tangency",
+              "curve": {
+                "Plane": 91
+              },
+              "reversed": false,
+              "tension": 1.0
+            },
+            "second": {
+              "continuity": "Tangency",
+              "curve": {
+                "Plane": 94
+              },
+              "reversed": false,
+              "tension": 1.0
+            },
+            "trim": true
+          }
+        },
+        "name": "Connect.1"
+      }
+    ],
+    "name": "surface depth",
+    "next_id": 96
+  },
+  "format": "kpart",
+  "id": "aa72c51c-e673-47f4-aaa7-5484803bc945",
+  "modified": "2026-12-23T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

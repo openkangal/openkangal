@@ -1,0 +1,73 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0,
+    "Sketch.4": 0,
+    "Sketch.5": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Slot.1",
+      "Slot"
+    ],
+    [
+      "Sketch.4",
+      "Sketch"
+    ],
+    [
+      "Pad.2",
+      "Pad"
+    ],
+    [
+      "Sketch.5",
+      "Sketch"
+    ],
+    [
+      "Rib.1",
+      "Rib"
+    ]
+  ],
+  "name": "Part1",
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 3,
+    "Sketch.3": 1,
+    "Sketch.4": 1,
+    "Sketch.5": 1
+  },
+  "solids": 1,
+  "volume": 46497.70843441391
+}

@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! The commands of manufacturability.
+
+pub mod bend_table;
+pub mod check;
+mod check_hold;
+mod clamped;
+pub mod cost_over;
+pub(crate) mod costing;
+pub mod drill_program;
+mod face_box;
+mod fine;
+pub mod follow_program;
+mod follow_told;
+mod form_path;
+pub mod form_program;
+mod hole_stages;
+mod hole_steps;
+pub mod joined_program;
+mod judge;
+mod kept_bends;
+mod kept_path;
+mod kept_up;
+mod kept_work;
+mod lying;
+pub mod mill_program;
+pub mod mould_numbers;
+pub mod nesting;
+pub mod overview;
+pub mod part_cost;
+pub mod path_list;
+pub mod plate;
+mod plate_file;
+mod plate_piece;
+mod plate_rows;
+mod prices;
+mod program;
+mod proposal;
+pub mod saw_list;
+pub mod sheet_files;
+pub mod shop;
+mod shop_tables;
+mod subject;
+mod support_marks;
+pub mod supports;
+mod thickness_view;
+pub mod touch_program;
+mod tube_table;
+mod turned_table;
+mod turning_path;
+pub mod turning_program;
+mod values;
+pub(crate) mod way;
+pub mod way_up;
+mod words;
+
+pub(crate) use kangal_cmd_base::commands::{feature, kept_rows, own_body};

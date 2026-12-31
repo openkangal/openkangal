@@ -1,0 +1,71 @@
+{
+  "description": "CF-33. The open U padded with Reverse Side.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polyline": [
+            [
+              10,
+              20
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10,
+      "reverse_side": true
+    }
+  ],
+  "expected_mismatch": {
+    "CO-6": [
+      "counts"
+    ]
+  }
+}

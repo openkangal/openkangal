@@ -1,0 +1,26 @@
+[package]
+name = "kangal-update"
+description = "How OpenKangal takes a newer version of itself: the signed list, the package, the exchange of the programs and the way back."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# A browser takes the newest version by itself: there the crate is empty.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+kangal-name = { path = "../kangal-name" }
+# Reads a zip that comes from elsewhere without trusting it.
+kangal-packed = { path = "../kangal-packed" }
+log = "0.4"
+serde_json.workspace = true
+# Ed25519 and SHA-256 (Apache-2.0 AND ISC). The arithmetic of TLS in
+# `kangal-net` already, so nothing new comes in.
+ring = "0.17"
+
+# The lock of a file (src/hold.rs), as the system declares it. MIT OR Apache-2.0,
+# in `kangal-simjob` already.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

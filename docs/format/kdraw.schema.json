@@ -1,0 +1,4436 @@
+{
+  "$defs": {
+    "Anchor": {
+      "description": "Which point of a text its anchor is.",
+      "enum": [
+        "BottomLeft",
+        "BottomCenter",
+        "Center",
+        "TopLeft"
+      ]
+    },
+    "AnnotKind": {
+      "description": "What an annotation is. Angles are counter-clockwise from the plane's x.",
+      "oneOf": [
+        {
+          "description": "A text.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Text": {
+              "description": "A text.",
+              "properties": {
+                "frame": {
+                  "$ref": "#/$defs/TextFrame",
+                  "description": "The frame round it. Default: `None`."
+                },
+                "height": {
+                  "description": "The height of its letters, paper mm. Default: 0, the drawing's text height.",
+                  "type": "number"
+                },
+                "leader": {
+                  "$ref": "#/$defs/Target",
+                  "description": "What its leader points at; the text sits on the leader's shoulder at `at`. Absent: no leader, the first baseline starts at `at`."
+                },
+                "links": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "The values its `<name>`s show, as last taken from the view's 3D: a design dimension (`Pad.1\\FirstLimit`), a user parameter or a property (`PartNumber`) to its written value. A name without a value is written as typed. Default: none.",
+                  "type": "object"
+                },
+                "text": {
+                  "description": "The text; a line break starts a new line.",
+                  "type": "string"
+                },
+                "width": {
+                  "description": "How wide it may be, paper mm: a line that is longer is broken between words. Default: 0, broken only where the text is.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Text"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A balloon (ISO 6433) centred at `at`.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Balloon": {
+              "description": "A balloon (ISO 6433) centred at `at`.",
+              "properties": {
+                "more": {
+                  "description": "Further numbers on the same leader, each in a circle beside the last, away from the part. Default: none.",
+                  "items": {
+                    "$ref": "#/$defs/BalloonPart"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "description": "The part whose number it shows, as `key` of a BomRow: Update writes the number the product holds for it. Absent: the text was typed and stays.",
+                  "type": "string"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target",
+                  "description": "What its leader points at."
+                },
+                "text": {
+                  "description": "Its number.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text",
+                "target"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Balloon"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A surface texture symbol (ISO 1302).",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Roughness": {
+              "description": "A surface texture symbol (ISO 1302).",
+              "properties": {
+                "a": {
+                  "description": "The requirement (`Ra 1.6`).",
+                  "type": "string"
+                },
+                "all_around": {
+                  "description": "For all surfaces around the outline. Default: false.",
+                  "type": "boolean"
+                },
+                "b": {
+                  "description": "A second requirement under the first. Default: none.",
+                  "type": "string"
+                },
+                "c": {
+                  "description": "The manufacturing method. Default: none.",
+                  "type": "string"
+                },
+                "d": {
+                  "description": "The lay of the surface (`=`, `X`, `M`). Default: none.",
+                  "type": "string"
+                },
+                "e": {
+                  "description": "The machining allowance, mm. Default: none.",
+                  "type": "string"
+                },
+                "leader": {
+                  "description": "The symbol stands upright at `at` and a leader runs to the target. Default: false.",
+                  "type": "boolean"
+                },
+                "process": {
+                  "$ref": "#/$defs/Process",
+                  "description": "Default: `Any`."
+                },
+                "target": {
+                  "$ref": "#/$defs/Target",
+                  "description": "The edge of the surface; the symbol stands on its target point, square to the edge, on the side of `at`."
+                }
+              },
+              "required": [
+                "a",
+                "target"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Roughness"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The surface symbol for the whole sheet, its foot at `at`; the other values in use on the sheet follow in brackets. Of a sheet only.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "GeneralRoughness": {
+              "description": "The surface symbol for the whole sheet, its foot at `at`; the other values in use on the sheet follow in brackets. Of a sheet only.",
+              "properties": {
+                "a": {
+                  "description": "The requirement. Default: none, the one most symbols of the sheet have.",
+                  "type": "string"
+                },
+                "process": {
+                  "$ref": "#/$defs/Process",
+                  "description": "Default: `Any`."
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "GeneralRoughness"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The ring nearest to the centres of the holes, with a stroke across it at each; the holes have no centre lines of their own then.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "HoleRing": {
+              "description": "The ring nearest to the centres of the holes, with a stroke across it at each; the holes have no centre lines of their own then.",
+              "properties": {
+                "holes": {
+                  "description": "The circles of the holes, three at least.",
+                  "items": {
+                    "$ref": "#/$defs/GeomRef"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "holes"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "HoleRing"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A free arrow.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Arrow": {
+              "description": "A free arrow.",
+              "properties": {
+                "from": {
+                  "description": "Its tail, mm; the head is at `at`.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "from"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Arrow"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A datum target (ISO 5459): the divided label circle at `at` on a leader.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "DatumTarget": {
+              "description": "A datum target (ISO 5459): the divided label circle at `at` on a leader.",
+              "properties": {
+                "area": {
+                  "description": "The size of a target area written above the label (`Ø6`). Default: none.",
+                  "type": "string"
+                },
+                "label": {
+                  "description": "The datum letter and target number (`A1`).",
+                  "type": "string"
+                },
+                "radius": {
+                  "description": "The radius of a circular target area, mm; 0: a target point (a cross). Default: 0.",
+                  "type": "number"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target",
+                  "description": "Where the target is."
+                }
+              },
+              "required": [
+                "label",
+                "target"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "DatumTarget"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A welding symbol (ISO 2553); the reference line starts at `at`.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Weld": {
+              "description": "A welding symbol (ISO 2553); the reference line starts at `at`.",
+              "properties": {
+                "all_around": {
+                  "description": "Welded all around: a circle at the elbow. Default: false.",
+                  "type": "boolean"
+                },
+                "field": {
+                  "description": "Welded on site: a flag at the elbow. Default: false.",
+                  "type": "boolean"
+                },
+                "finish": {
+                  "$ref": "#/$defs/WeldFinish",
+                  "description": "The shape of the weld's face. Default: `None`."
+                },
+                "length": {
+                  "description": "Written after the symbol (`4x50`). Default: none.",
+                  "type": "string"
+                },
+                "seam": {
+                  "description": "The `number` of the weld of the product it stands for: all but `side` and `target` is as last taken from that. Absent: typed.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "side": {
+                  "$ref": "#/$defs/WeldSide",
+                  "description": "Default: `Arrow`."
+                },
+                "size": {
+                  "description": "Written before the symbol (`a5`). Default: none.",
+                  "type": "string"
+                },
+                "tail": {
+                  "description": "The process in the tail (`111`). Default: none, no tail.",
+                  "type": "string"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target",
+                  "description": "The joint the arrow points at."
+                },
+                "weld": {
+                  "$ref": "#/$defs/WeldKind",
+                  "description": "Default: `Fillet`."
+                }
+              },
+              "required": [
+                "target"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Weld"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The point's coordinates in its view's plane, `(x, y)` on a leader at `at`.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Coordinate": {
+              "description": "The point's coordinates in its view's plane, `(x, y)` on a leader at `at`.",
+              "properties": {
+                "target": {
+                  "$ref": "#/$defs/Target",
+                  "description": "The point, a vertex of the view."
+                }
+              },
+              "required": [
+                "target"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Coordinate"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "All the shop needs of a hole, in lines at `at`, made from `hole`.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "HoleNote": {
+              "description": "All the shop needs of a hole, in lines at `at`, made from `hole`.",
+              "properties": {
+                "hole": {
+                  "$ref": "#/$defs/HoleData",
+                  "description": "The hole as last taken from the view's 3D."
+                },
+                "look": {
+                  "$ref": "#/$defs/HoleNoteLook",
+                  "description": "What it writes. Default: as `HoleNoteLook` with no member."
+                },
+                "target": {
+                  "$ref": "#/$defs/Target",
+                  "description": "The circle or the outline of the hole."
+                },
+                "was": {
+                  "description": "What it said before the hole changed, until somebody confirms it. Absent: nothing to confirm.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "target",
+                "hole"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "HoleNote"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The axis halfway between two lines, run 3 mm of paper past their ends.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "AxisLine": {
+              "description": "The axis halfway between two lines, run 3 mm of paper past their ends.",
+              "properties": {
+                "a": {
+                  "$ref": "#/$defs/GeomRef",
+                  "description": "One line."
+                },
+                "b": {
+                  "$ref": "#/$defs/GeomRef",
+                  "description": "The other."
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "AxisLine"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The centre lines of a circle or arc.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "CenterLine": {
+              "description": "The centre lines of a circle or arc.",
+              "properties": {
+                "circle": {
+                  "$ref": "#/$defs/GeomRef",
+                  "description": "The circle or arc."
+                }
+              },
+              "required": [
+                "circle"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "CenterLine"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A hatched or filled polygon.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "AreaFill": {
+              "description": "A hatched or filled polygon.",
+              "properties": {
+                "holes": {
+                  "description": "Islands left out of the polygon, mm. Default: none.",
+                  "items": {
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "pattern": {
+                  "description": "Hatch angle (degrees) and spacing (paper mm). Absent: a solid fill.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "points": {
+                  "description": "The corners of the polygon, mm.",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "points"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "AreaFill"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A line.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Line": {
+              "description": "A line.",
+              "properties": {
+                "a": {
+                  "description": "One end, mm.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "b": {
+                  "description": "The other end, mm.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Line"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A circle.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Circle": {
+              "description": "A circle.",
+              "properties": {
+                "center": {
+                  "description": "Centre, mm.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "radius": {
+                  "description": "Radius, mm.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "center",
+                "radius"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Circle"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An arc.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Arc": {
+              "description": "An arc.",
+              "properties": {
+                "center": {
+                  "description": "Centre, mm.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "end": {
+                  "description": "End angle, radians; the arc runs counter-clockwise from the start.",
+                  "type": "number"
+                },
+                "radius": {
+                  "description": "Radius, mm.",
+                  "type": "number"
+                },
+                "start": {
+                  "description": "Start angle, radians.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "center",
+                "radius",
+                "start",
+                "end"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Arc"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Annotation": {
+      "description": "A text, balloon, symbol or 2D element of a view (view plane, model mm) or of a sheet (sheet mm).",
+      "properties": {
+        "at": {
+          "description": "Where its text or symbol is, in its owner's plane. Lines between edges and 2D geometry do not use it.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "id": {
+          "description": "Its id, from the drawing's `next_id` counter, never reused.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "$ref": "#/$defs/AnnotKind",
+          "description": "What it is."
+        },
+        "lost": {
+          "description": "An edge it refers to was not found when the view was last projected: drawn where it last was. Default: false.",
+          "type": "boolean"
+        },
+        "pen": {
+          "$ref": "#/$defs/Pen",
+          "description": "What a line, a circle or an arc is drawn with. Absent: as a visible edge."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "at"
+      ],
+      "type": "object"
+    },
+    "ArrowSide": {
+      "description": "Where the arrows of a dimension are.",
+      "enum": [
+        "Auto",
+        "Inside",
+        "Outside"
+      ]
+    },
+    "Attach": {
+      "description": "What a note points at.",
+      "oneOf": [
+        {
+          "description": "An edge of the view.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Edge": {
+              "description": "An edge of the view.",
+              "properties": {
+                "edge": {
+                  "$ref": "#/$defs/GeomRef",
+                  "description": "The edge."
+                },
+                "near": {
+                  "description": "The point of the edge it points at, view plane (the nearest point of the edge to it).",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "edge",
+                "near"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Edge"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A dimension of the same view, by id: the middle of its line, else its `at`.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Dimension": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "Dimension"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A note of the part the view shows. What it says comes from the part; only its place is the drawing's own.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Part": {
+              "description": "A note of the part the view shows. What it says comes from the part; only its place is the drawing's own.",
+              "properties": {
+                "at": {
+                  "description": "Where it points, view plane, as the part had it last.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "note": {
+                  "description": "The id of the note in the part (`notes` of the part file).",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "note",
+                "at"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Part"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "BalloonPart": {
+      "description": "A further number of a balloon.",
+      "properties": {
+        "part": {
+          "description": "As the balloon's own.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The number.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "BendNote": {
+      "description": "What is bent at a bend line of a flat pattern.",
+      "properties": {
+        "angle": {
+          "description": "How far it is bent.",
+          "type": "number"
+        },
+        "radius": {
+          "description": "The inner radius.",
+          "type": "number"
+        },
+        "up": {
+          "description": "Towards the eye.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "up",
+        "angle",
+        "radius"
+      ],
+      "type": "object"
+    },
+    "BendRow": {
+      "description": "A bend line of an unfolded view.",
+      "properties": {
+        "at": {
+          "description": "Where its number stands, the view's plane.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "length": {
+          "description": "The length of the line.",
+          "type": "number"
+        },
+        "note": {
+          "$ref": "#/$defs/BendNote",
+          "description": "What is bent there."
+        }
+      },
+      "required": [
+        "at",
+        "length",
+        "note"
+      ],
+      "type": "object"
+    },
+    "Block": {
+      "description": "A 2D drawing kept in the sheet (a DXF file inserted): its strokes, in its own millimetres with the lower left corner of their box at the origin.",
+      "properties": {
+        "id": {
+          "description": "Its id, from the drawing's `next_id` counter, never reused.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "The name of the file it was read from, without folders.",
+          "type": "string"
+        },
+        "position": {
+          "description": "Where the lower left corner of its box is on the sheet.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "scale": {
+          "description": "Paper mm per block mm, greater than 0. Default: 1.",
+          "type": "number"
+        },
+        "size": {
+          "description": "The size of its box, block mm.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "strokes": {
+          "description": "What it draws.",
+          "items": {
+            "$ref": "#/$defs/Stroke"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position",
+        "size",
+        "strokes"
+      ],
+      "type": "object"
+    },
+    "BomColumn": {
+      "description": "A column of a bill of material.",
+      "properties": {
+        "source": {
+          "description": "What it shows: `Number`, `Part Number`, `Quantity`, `Type`, or a name of `texts` of the rows.",
+          "type": "string"
+        },
+        "title": {
+          "description": "What stands above it. Absent: the name of what it shows.",
+          "type": "string"
+        },
+        "width": {
+          "description": "Absent: as its texts need.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "BomLook": {
+      "description": "How a bill of material is shown.",
+      "properties": {
+        "columns": {
+          "description": "The columns, from the left; those added in the table come after them. Default: Number, Part Number, Quantity and Type.",
+          "items": {
+            "$ref": "#/$defs/BomColumn"
+          },
+          "type": "array"
+        },
+        "down": {
+          "description": "The header on top and the rows below it; `at` is then the upper left corner. Default: false.",
+          "type": "boolean"
+        },
+        "levels": {
+          "description": "The rows of all levels, those of a sub-product after its own. Default: false.",
+          "type": "boolean"
+        },
+        "order": {
+          "$ref": "#/$defs/BomOrder",
+          "description": "The order of the rows of one level. Default: `Tree`."
+        },
+        "split": {
+          "description": "So many rows at most, then the table goes on beside itself with its header again. Default: 0, any number.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "BomOrder": {
+      "description": "The order of the rows of a bill of material.",
+      "enum": [
+        "Tree",
+        "Number",
+        "PartNumber"
+      ]
+    },
+    "BomRow": {
+      "description": "A part or product the product holds, with how many of it are beside each other.",
+      "properties": {
+        "key": {
+          "description": "What tells it from the other rows: the `id` of the document, or `#` and the name of a component of the product's own. Absent in older files.",
+          "type": "string"
+        },
+        "level": {
+          "description": "How many sub-products it is in. Default: 0, just below the product.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "number": {
+          "description": "The number the product holds for it. Absent: none.",
+          "type": "string"
+        },
+        "part_number": {
+          "description": "Its part number.",
+          "type": "string"
+        },
+        "product": {
+          "description": "It is a product (an assembly). Default: false.",
+          "type": "boolean"
+        },
+        "quantity": {
+          "description": "How many instances of it.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "texts": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "What a column can say of it, by name: `Description`, `Nomenclature`, `Revision`, `Material`, `Mass`, `Total Mass` and the properties of the document. Default: none.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "part_number",
+        "quantity"
+      ],
+      "type": "object"
+    },
+    "BreakAxis": {
+      "description": "An axis of the view plane.",
+      "enum": [
+        "X",
+        "Y"
+      ]
+    },
+    "BreakLine": {
+      "description": "A break line (ISO 128): thin.",
+      "enum": [
+        "Zigzag",
+        "Wavy",
+        "Straight",
+        "None"
+      ]
+    },
+    "CachedEdge": {
+      "description": "One projected edge or piece of one.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/EdgeKind",
+          "description": "What it comes from. Default: `Sharp`."
+        },
+        "pen": {
+          "$ref": "#/$defs/EdgePen",
+          "description": "The line it is drawn with. Default: `Own`."
+        },
+        "prim": {
+          "$ref": "#/$defs/CachedPrim",
+          "description": "Its geometry."
+        },
+        "source": {
+          "description": "The solid (index among the source's solids) and the B-rep edge it is the projection of, what dimensions refer to. Absent for silhouettes.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "visible": {
+          "description": "False for a hidden piece (drawn dashed). Default: true.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "prim"
+      ],
+      "type": "object"
+    },
+    "CachedMark": {
+      "description": "An axis line or a centre mark, drawn with the chain pen.",
+      "properties": {
+        "bend": {
+          "$ref": "#/$defs/BendNote",
+          "description": "What is bent at a bend line. Absent: no bend line."
+        },
+        "center": {
+          "description": "The circle's centre, or the middle of the axis.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/MarkKind",
+          "description": "What it is."
+        },
+        "lines": {
+          "description": "Its lines: one for an axis, two for a centre mark.",
+          "items": {
+            "$ref": "#/$defs/CachedPrim"
+          },
+          "type": "array"
+        },
+        "radius": {
+          "description": "The radius of the circle or of the face; of a bend line its inner radius.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "lines",
+        "center",
+        "radius"
+      ],
+      "type": "object"
+    },
+    "CachedMove": {
+      "description": "How a view shows a part elsewhere than it is.",
+      "properties": {
+        "shift": {
+          "description": "In the view plane, mm.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "turned": {
+          "description": "Parts turned alike have one number. 0: not turned.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "shift",
+        "turned"
+      ],
+      "type": "object"
+    },
+    "CachedPrim": {
+      "description": "A projected curve.",
+      "oneOf": [
+        {
+          "description": "A segment.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Line": {
+              "description": "A segment.",
+              "properties": {
+                "a": {
+                  "description": "Start.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "b": {
+                  "description": "End.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Line"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A circular arc.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Arc": {
+              "description": "A circular arc.",
+              "properties": {
+                "center": {
+                  "description": "Centre.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "end": {
+                  "description": "End angle; the arc runs counter-clockwise from `start`.",
+                  "type": "number"
+                },
+                "radius": {
+                  "description": "Radius.",
+                  "type": "number"
+                },
+                "start": {
+                  "description": "Start angle, radians from +x.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "center",
+                "radius",
+                "start",
+                "end"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Arc"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A full circle.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Circle": {
+              "description": "A full circle.",
+              "properties": {
+                "center": {
+                  "description": "Centre.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "radius": {
+                  "description": "Radius.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "center",
+                "radius"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Circle"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A chain of points (free-form curves, ellipses).",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Polyline": {
+              "description": "A chain of points (free-form curves, ellipses).",
+              "properties": {
+                "closed": {
+                  "description": "The last point joins the first. Default: false.",
+                  "type": "boolean"
+                },
+                "points": {
+                  "description": "Its points.",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "points"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Polyline"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "CellsLook": {
+      "description": "How a table of typed texts looks.",
+      "properties": {
+        "align": {
+          "description": "How the texts of each column stand. Default: `Left`.",
+          "items": {
+            "$ref": "#/$defs/ColumnAlign"
+          },
+          "type": "array"
+        },
+        "formulas": {
+          "description": "A cell that begins with `=` is worked out from others (`=B1*2.5`, `=SUM(B1:B4)`; + - * /, brackets, SUM, COUNT, MIN, MAX). Default: false, it is a text.",
+          "type": "boolean"
+        },
+        "widths": {
+          "description": "The widths of the columns, mm; 0: as wide as the texts need. Default: all so.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "ChamferForm": {
+      "description": "How a chamfer reads.",
+      "enum": [
+        "LengthAngle",
+        "LengthLength",
+        "Length",
+        "Angle"
+      ]
+    },
+    "Change": {
+      "description": "A row of the list of changes.",
+      "properties": {
+        "approved": {
+          "description": "Who approved it. Default: none.",
+          "type": "string"
+        },
+        "date": {
+          "description": "The day, `2026-12-30`. Default: none.",
+          "type": "string"
+        },
+        "letter": {
+          "description": "What it is called: `A`, `B`, ... or a number.",
+          "type": "string"
+        },
+        "text": {
+          "description": "What was changed.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The revision and iteration in the vault the row was taken from (`B.3`). Absent: typed.",
+          "type": "string"
+        },
+        "who": {
+          "description": "Who changed it. Default: none.",
+          "type": "string"
+        },
+        "zone": {
+          "description": "The field of the sheet's grid the change is in (`C7`). Default: none.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "letter",
+        "text"
+      ],
+      "type": "object"
+    },
+    "ColumnAlign": {
+      "description": "How the texts of a column stand.",
+      "enum": [
+        "Left",
+        "Center",
+        "Right"
+      ]
+    },
+    "CornerCut": {
+      "description": "What is cut away towards the eye in a picture.",
+      "properties": {
+        "at": {
+          "description": "The point it is cut down to, in the space of the document.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "away": {
+          "$ref": "#/$defs/CutAway",
+          "description": "What goes. Default: `Quarter`."
+        }
+      },
+      "required": [
+        "at"
+      ],
+      "type": "object"
+    },
+    "CutAway": {
+      "description": "What is cut away.",
+      "enum": [
+        "Quarter",
+        "HalfX",
+        "HalfY"
+      ]
+    },
+    "CutPin": {
+      "description": "A hole centre a cut line goes through and follows.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/GeomRef",
+          "description": "The circle or arc of the parent."
+        },
+        "leg": {
+          "description": "`on` counts cuts, not points. Default: false.",
+          "type": "boolean"
+        },
+        "on": {
+          "description": "The point of the cut line that lies on it (0 `from`, 1 `to`, then `steps`), or with `leg` the cut that runs through it (0 the first).",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "on",
+        "at"
+      ],
+      "type": "object"
+    },
+    "DimArrow": {
+      "description": "How the ends of a dimension line are marked.",
+      "enum": [
+        "Open",
+        "Filled",
+        "Closed",
+        "Oblique",
+        "Dot",
+        "None"
+      ]
+    },
+    "DimGap": {
+      "description": "A stretch of an extension line that is not drawn.",
+      "properties": {
+        "from": {
+          "description": "Where it begins, from the measured point towards the dimension line, view plane.",
+          "type": "number"
+        },
+        "line": {
+          "description": "The line of which measured point, in their order, from 0.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "to": {
+          "description": "Where it ends.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "line",
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "DimKind": {
+      "description": "What a dimension measures.",
+      "oneOf": [
+        {
+          "description": "A length (one line) or a distance (two references; between parallel lines and from a point to a line it is measured square to the line).",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Linear": {
+              "description": "A length (one line) or a distance (two references; between parallel lines and from a point to a line it is measured square to the line).",
+              "properties": {
+                "orientation": {
+                  "$ref": "#/$defs/DimOrientation",
+                  "description": "Default: `Auto`."
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Linear"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "Angle",
+          "description": "The angle between two lines; `at` is in the angle measured."
+        },
+        {
+          "const": "Radius",
+          "description": "The radius of a circle or arc."
+        },
+        {
+          "const": "Diameter",
+          "description": "The diameter of a circle or arc."
+        },
+        {
+          "const": "Chamfer",
+          "description": "A chamfer line, length x angle against a second, reference line (absent: the view's x)."
+        },
+        {
+          "const": "Slope",
+          "description": "How much a line rises against a second, reference line (absent: the view's x)."
+        },
+        {
+          "const": "Taper",
+          "description": "The taper of the cone two lines are the outlines of: the change of its diameter over its length."
+        },
+        {
+          "const": "Curve",
+          "description": "The length of an arc, a circle or another curve along it, as projected."
+        },
+        {
+          "description": "Each pair of neighbouring points, on one line.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Chained": {
+              "description": "Each pair of neighbouring points, on one line.",
+              "properties": {
+                "orientation": {
+                  "$ref": "#/$defs/DimOrientation",
+                  "description": "Default: `Auto`."
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Chained"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Every point from the first, on one line with running values.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Cumulated": {
+              "description": "Every point from the first, on one line with running values.",
+              "properties": {
+                "orientation": {
+                  "$ref": "#/$defs/DimOrientation",
+                  "description": "Default: `Auto`."
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Cumulated"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Every point from the first, each on its own line, 7 mm of paper apart.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Stacked": {
+              "description": "Every point from the first, each on its own line, 7 mm of paper apart.",
+              "properties": {
+                "orientation": {
+                  "$ref": "#/$defs/DimOrientation",
+                  "description": "Default: `Auto`."
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Stacked"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "DimLook": {
+      "description": "How a dimension is written.",
+      "properties": {
+        "arrows": {
+          "$ref": "#/$defs/ArrowSide",
+          "description": "Default: `Auto`."
+        },
+        "beside": {
+          "description": "The text stands beside the dimension line, on a leader from it. Default: false.",
+          "type": "boolean"
+        },
+        "chamfer": {
+          "$ref": "#/$defs/ChamferForm",
+          "description": "How a chamfer reads. Default: `LengthAngle`."
+        },
+        "decimals": {
+          "description": "Decimals of the value, at most 6. Absent: 2.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "frame": {
+          "$ref": "#/$defs/ValueFrame",
+          "description": "Default: `None`."
+        },
+        "half": {
+          "description": "Drawn half: one arrow at the first reference, the line ending past the middle. Default: false; a length to a point the view does not show is drawn so in any case.",
+          "type": "boolean"
+        },
+        "inches": {
+          "description": "The length is also written in inches, in brackets, with this many decimals. Absent: not.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keep_zeros": {
+          "description": "Trailing zeros are written (`25.00`). Default: false.",
+          "type": "boolean"
+        },
+        "no_extension": {
+          "description": "Two members: the first, the second extension line is not drawn. Default: both are.",
+          "items": {
+            "type": "boolean"
+          },
+          "type": "array"
+        },
+        "one_unit": {
+          "description": "Not written in the second unit of the drawing (`DrawingWords`). Default: false.",
+          "type": "boolean"
+        },
+        "radius": {
+          "$ref": "#/$defs/RadiusLine",
+          "description": "Default: `Auto`."
+        },
+        "slant": {
+          "description": "The angle of the extension lines of a length to its dimension line, degrees, 20 to 160. Absent: square to it.",
+          "type": "number"
+        },
+        "slope": {
+          "$ref": "#/$defs/SlopeForm",
+          "description": "How a slope or a taper reads. Default: `Ratio`."
+        },
+        "spacing": {
+          "description": "Paper mm between the lines of a stacked dimension. Absent: 7.",
+          "type": "number"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "DimOrientation": {
+      "description": "The direction a linear dimension measures in.",
+      "enum": [
+        "Auto",
+        "Horizontal",
+        "Vertical",
+        "Aligned"
+      ]
+    },
+    "DimTolerance": {
+      "description": "The tolerance written with a dimension.",
+      "oneOf": [
+        {
+          "const": "None",
+          "description": "None."
+        },
+        {
+          "description": "Plus-minus this value.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Symmetric": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "Symmetric"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Upper and lower deviations after the value.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Deviations": {
+              "description": "Upper and lower deviations after the value.",
+              "properties": {
+                "lower": {
+                  "description": "Lower deviation, not above `upper`.",
+                  "type": "number"
+                },
+                "upper": {
+                  "description": "Upper deviation.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "upper",
+                "lower"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Deviations"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The two limits written in place of the value.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Limits": {
+              "description": "The two limits written in place of the value.",
+              "properties": {
+                "lower": {
+                  "description": "Lower deviation.",
+                  "type": "number"
+                },
+                "upper": {
+                  "description": "Upper deviation.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "upper",
+                "lower"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Limits"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An ISO 286 class or fit.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Class": {
+              "description": "An ISO 286 class or fit.",
+              "properties": {
+                "class": {
+                  "description": "An ISO 286 class (`H7`) or fit (`H7/g6`).",
+                  "type": "string"
+                },
+                "values": {
+                  "description": "Write the deviations of the first class after it. Default: false.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "class"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Class"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Dimension": {
+      "description": "A dimension of a view. It refers to projected edges, not to 2D points, and is kept in the view plane.",
+      "properties": {
+        "above": {
+          "description": "Written over the value. Default: none.",
+          "type": "string"
+        },
+        "arrow": {
+          "$ref": "#/$defs/DimArrow",
+          "description": "Default: `Open`."
+        },
+        "at": {
+          "description": "A point the dimension line (a radius's text) passes through, view plane.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "below": {
+          "description": "Written under the dimension line. Default: none.",
+          "type": "string"
+        },
+        "count": {
+          "description": "How many rounds like its own the view showed when last projected; more than one is written before the value (`4x`). Absent: not counted.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "gaps": {
+          "description": "The stretches of its extension lines that are not drawn. Default: none.",
+          "items": {
+            "$ref": "#/$defs/DimGap"
+          },
+          "type": "array"
+        },
+        "generated": {
+          "description": "The 3D dimension Generate Dimensions made it from (`Sketch.1\\Length.3`, `Pad.1\\FirstLimit`), so it is not generated twice. Default: placed by hand.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Its id, from the drawing's `next_id` counter, never reused.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "$ref": "#/$defs/DimKind",
+          "description": "What it measures."
+        },
+        "look": {
+          "$ref": "#/$defs/DimLook",
+          "description": "How it is written beyond its text. Default: as `DimLook` with no member."
+        },
+        "lost": {
+          "description": "A reference was not found when the view was last projected: drawn where it last was. Default: false.",
+          "type": "boolean"
+        },
+        "prefix": {
+          "description": "Written before the value (`2x`). Default: none (`R` and `Ø` are added by the kind).",
+          "type": "string"
+        },
+        "refs": {
+          "description": "What it measures, in order: one line (its length), one circle or arc, two references (their distance or angle), or the points of a chain.",
+          "items": {
+            "$ref": "#/$defs/GeomRef"
+          },
+          "type": "array"
+        },
+        "suffix": {
+          "description": "Written after the value. Default: none.",
+          "type": "string"
+        },
+        "text_shift": {
+          "description": "How far its text is slid along the dimension line from the middle, mm, view plane. Default: the middle.",
+          "type": "number"
+        },
+        "tolerance": {
+          "$ref": "#/$defs/DimTolerance",
+          "description": "Default: `None`."
+        },
+        "value": {
+          "description": "Written in place of the measured value. Default: the measured value.",
+          "type": "string"
+        },
+        "was": {
+          "description": "What it said before the model changed, until somebody confirms the new value. Absent: nothing to confirm.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "refs",
+        "at"
+      ],
+      "type": "object"
+    },
+    "Direction": {
+      "description": "The side a projection view looks from, seen from its parent.",
+      "enum": [
+        "Left",
+        "Right",
+        "Top",
+        "Bottom",
+        "Rear"
+      ]
+    },
+    "Drawing": {
+      "description": "The drawing: its sheets and the documents its views show.",
+      "properties": {
+        "active_sheet": {
+          "description": "The `id` of the active sheet: the one new views go on and the canvas shows.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "callouts": {
+          "description": "How many callout letters (`A`, `B`, ...) were given out to sections, details and auxiliary views; the next view gets the letter after. Default: 0.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "changes": {
+          "description": "The list of changes, the oldest first. It is drawn on the title block with the newest next to it. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "The title the title block shows. Absent: the name.",
+          "type": "string"
+        },
+        "documents": {
+          "description": "The part and product documents the views show, each once. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Link"
+          },
+          "type": "array"
+        },
+        "given": {
+          "description": "Sizes the shop knows from elsewhere: the check of the dimensions does not ask for them. Default: none.",
+          "items": {
+            "$ref": "#/$defs/GivenSize"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The drawing's name. A reader that opens the file names the drawing after the file instead.",
+          "type": "string"
+        },
+        "next_id": {
+          "description": "The id the next sheet or view gets; greater than every sheet and view id in use.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "part_number": {
+          "description": "The drawing number the title block shows, when it is not the name. Absent: the name.",
+          "type": "string"
+        },
+        "properties": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "User properties (name to text). The title block shows `Created by`, `Approved by` and `Revision` from here. Default: none.",
+          "type": "object"
+        },
+        "sheet_notes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "What holds for the whole drawing, by name (`General tolerance`, `Edges`, `Surface`, `Units`, `Copyright` or a name of the user's): a row each on the built-in title block, and what a text says for `<name>`. Default: none.",
+          "type": "object"
+        },
+        "sheets": {
+          "description": "The sheets in tree order; at least one.",
+          "items": {
+            "$ref": "#/$defs/Sheet"
+          },
+          "type": "array"
+        },
+        "standard": {
+          "$ref": "#/$defs/Standard",
+          "description": "The drafting standard. Default: `Iso`."
+        },
+        "style": {
+          "$ref": "#/$defs/DrawingStyle",
+          "description": "The line widths and letter heights of all sheets. Absent: visible edges 0.5, hidden edges 0.35, other lines 0.25 mm, letters 3.5 mm."
+        },
+        "units": {
+          "description": "The units the document is shown and typed in: `mm`, `m`, `cm`, `in` or `ft-in` (feet with inches). The numbers of the file do not follow it: lengths are always mm. Absent: a program shows it in the units its user has chosen.",
+          "type": "string"
+        },
+        "words": {
+          "$ref": "#/$defs/DrawingWords",
+          "description": "How the values of all views are written. Default: as `DrawingWords` with no member."
+        }
+      },
+      "required": [
+        "name",
+        "next_id",
+        "active_sheet",
+        "sheets"
+      ],
+      "type": "object"
+    },
+    "DrawingStyle": {
+      "description": "Line widths and letter heights on paper.",
+      "properties": {
+        "arrow": {
+          "description": "The length of an arrow head. Absent: the height of the letters beside it.",
+          "type": "number"
+        },
+        "dimensions": {
+          "description": "The height of those of dimensions and tolerances. Absent: `letters`.",
+          "type": "number"
+        },
+        "letters": {
+          "description": "The height of the letters of notes, tables and names of views, 1 to 50.",
+          "type": "number"
+        },
+        "thick": {
+          "description": "The width of visible edges, 0.05 to 5. Hidden edges, axes, dimension lines and hatching are half as wide; the frame stays 0.7.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "thick",
+        "letters"
+      ],
+      "type": "object"
+    },
+    "DrawingWords": {
+      "description": "How the values of a drawing are written, where a dimension does not say otherwise.",
+      "properties": {
+        "arrow": {
+          "$ref": "#/$defs/DimArrow",
+          "description": "The ends of the dimension lines that say `Open` or nothing. Absent: `Open`."
+        },
+        "comma": {
+          "description": "The decimal sign is a comma. Default: false.",
+          "type": "boolean"
+        },
+        "decimals": {
+          "description": "Decimals of values, at most 6. Absent: those of the units.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "gap": {
+          "description": "Paper between the outline and an extension line. Absent: as the letters are high.",
+          "type": "number"
+        },
+        "inches": {
+          "description": "Lengths are also written in inches, in brackets, with this many decimals. Absent: not.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keep_zeros": {
+          "description": "Trailing zeros are written (`25.00`). Default: false.",
+          "type": "boolean"
+        },
+        "overrun": {
+          "description": "Paper an extension line runs past the dimension line. Absent: as the letters are high.",
+          "type": "number"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "EdgeKind": {
+      "description": "What a projected edge comes from.",
+      "enum": [
+        "Sharp",
+        "Smooth",
+        "Silhouette"
+      ]
+    },
+    "EdgePen": {
+      "description": "The line of an edge.",
+      "enum": [
+        "Own",
+        "Off",
+        "Thin",
+        "Dashed",
+        "Phantom"
+      ]
+    },
+    "EdgeRule": {
+      "description": "An edge drawn otherwise.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/GeomRef",
+          "description": "The edge; it is followed as that of a dimension."
+        },
+        "pen": {
+          "$ref": "#/$defs/EdgePen",
+          "description": "Its line."
+        }
+      },
+      "required": [
+        "at",
+        "pen"
+      ],
+      "type": "object"
+    },
+    "Frame": {
+      "description": "A view frame: the eye looks along `-(x × y)`; a point `p` of the source is at `((p - origin)·x, (p - origin)·y)` in the view plane.",
+      "properties": {
+        "origin": {
+          "description": "The point of the source at the origin of the view plane.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "x": {
+          "description": "The view plane's x axis (to the right on paper): a unit vector.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "y": {
+          "description": "Its y axis (up on paper): a unit vector square to `x`.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "origin",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "FrameLine": {
+      "description": "The second line of a feature control frame.",
+      "properties": {
+        "characteristic": {
+          "description": "As the first line's.",
+          "type": "string"
+        },
+        "datums": {
+          "description": "Its datums. Default: none.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "diameter_zone": {
+          "description": "The zone is a cylinder. Default: false.",
+          "type": "boolean"
+        },
+        "marks": {
+          "description": "As the first line's. Default: none.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "value": {
+          "description": "The tolerance as written.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "characteristic",
+        "value"
+      ],
+      "type": "object"
+    },
+    "GdtNote": {
+      "description": "A geometrical tolerance frame (ISO 1101) or a datum feature indicator of a view.",
+      "properties": {
+        "at": {
+          "description": "Where it is, view plane: a frame's lower left corner, a datum square's centre.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "attach": {
+          "$ref": "#/$defs/Attach",
+          "description": "What it points at."
+        },
+        "id": {
+          "description": "Its id, from the drawing's `next_id` counter, never reused.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "$ref": "#/$defs/NoteKind",
+          "description": "What it says."
+        },
+        "lost": {
+          "description": "What it is attached to was not found when the view was last projected. Default: false.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "attach",
+        "at"
+      ],
+      "type": "object"
+    },
+    "GeomRef": {
+      "description": "A reference to a projected edge of the view.",
+      "properties": {
+        "among": {
+          "description": "How many edges the view showed when it was last found: while it shows as many, `edge` still is the number of the same one; else the only edge like `last` near it is taken. Absent: not known, and `edge` counts.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "crossing": {
+          "$ref": "#/$defs/GeomRef",
+          "description": "A second line: what counts is the point where the two would meet. Absent: this edge alone."
+        },
+        "edge": {
+          "description": "The solid and the B-rep edge it is the projection of (`source` of a `CachedEdge`).",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "last": {
+          "$ref": "#/$defs/CachedPrim",
+          "description": "Its geometry when it was last found, view plane: drawn while lost, and matched when the edges are numbered anew."
+        },
+        "point": {
+          "$ref": "#/$defs/RefPoint",
+          "description": "The point of it that counts. Absent: the whole edge (a line's length, a circle's radius; a line's middle and a circle's centre where a point is needed)."
+        }
+      },
+      "required": [
+        "edge",
+        "last"
+      ],
+      "type": "object"
+    },
+    "GivenSize": {
+      "description": "A size that is given elsewhere than on the drawing.",
+      "properties": {
+        "source": {
+          "description": "The `id` of the document it is a size of.",
+          "type": "string"
+        },
+        "what": {
+          "$ref": "#/$defs/GivenWhat",
+          "description": "Which size."
+        }
+      },
+      "required": [
+        "source",
+        "what"
+      ],
+      "type": "object"
+    },
+    "GivenWhat": {
+      "description": "Which size of a document.",
+      "oneOf": [
+        {
+          "description": "Where something lies along a direction.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Place": {
+              "description": "Where something lies along a direction.",
+              "properties": {
+                "along": {
+                  "description": "A unit direction of the model.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "at": {
+                  "description": "How far along it, from the origin of the model.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "along",
+                "at"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Place"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "All rounds of this radius, mm.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Radius": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "Radius"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "HatchLook": {
+      "description": "The hatching of a section's cut faces.",
+      "properties": {
+        "angle": {
+          "description": "Degrees from the sheet's x. Default: 45.",
+          "type": "number"
+        },
+        "per_part": {
+          "description": "Every part of a product has its own angle and spacing, by its row in the bill of material, or by what it touches where the cache says so (`hatch_looks`). Default: false.",
+          "type": "boolean"
+        },
+        "spacing": {
+          "description": "Paper mm between the lines, greater than 0. Default: 2.5.",
+          "type": "number"
+        },
+        "thin_black": {
+          "description": "A cut face less than 1 mm wide on average on paper is filled. Default: false.",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "HoleData": {
+      "description": "A hole as the part has it.",
+      "properties": {
+        "count": {
+          "description": "How many the feature and its copies make.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "depth": {
+          "description": "How deep. Absent: through, or not known.",
+          "type": "number"
+        },
+        "diameter": {
+          "description": "The hole itself, the core of a thread.",
+          "type": "number"
+        },
+        "feature": {
+          "description": "The feature that makes it (`Hole.1`; in a product after the name of its part, `Plate\\Hole.1`). Absent: none, and the size was measured in the view.",
+          "type": "string"
+        },
+        "head": {
+          "$ref": "#/$defs/HoleHead",
+          "description": "Its wider top. Absent: none."
+        },
+        "thread": {
+          "$ref": "#/$defs/HoleThread",
+          "description": "Absent: none."
+        },
+        "through": {
+          "description": "It goes through the part. Default: false.",
+          "type": "boolean"
+        },
+        "tolerance": {
+          "$ref": "#/$defs/DimTolerance",
+          "description": "Of the diameter. Default: `None`."
+        }
+      },
+      "required": [
+        "diameter",
+        "count"
+      ],
+      "type": "object"
+    },
+    "HoleHead": {
+      "description": "The wider top of a hole; lengths in mm, angles in degrees.",
+      "oneOf": [
+        {
+          "description": "Counterbored.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Bore": {
+              "description": "Counterbored.",
+              "properties": {
+                "depth": {
+                  "description": "Its depth.",
+                  "type": "number"
+                },
+                "diameter": {
+                  "description": "Its diameter.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "diameter",
+                "depth"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Bore"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Countersunk.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Sink": {
+              "description": "Countersunk.",
+              "properties": {
+                "angle": {
+                  "description": "Of the cone.",
+                  "type": "number"
+                },
+                "diameter": {
+                  "description": "Its diameter at the top.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "diameter",
+                "angle"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Sink"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Counterdrilled.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Drill": {
+              "description": "Counterdrilled.",
+              "properties": {
+                "angle": {
+                  "description": "Of the cone below it.",
+                  "type": "number"
+                },
+                "depth": {
+                  "description": "Its depth.",
+                  "type": "number"
+                },
+                "diameter": {
+                  "description": "Its diameter.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "diameter",
+                "depth",
+                "angle"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Drill"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "HoleNoteLook": {
+      "description": "What a hole note writes.",
+      "properties": {
+        "after": {
+          "description": "A line at the end. Default: none.",
+          "type": "string"
+        },
+        "class": {
+          "description": "The class of the thread (`6H`). Default: none.",
+          "type": "string"
+        },
+        "head_first": {
+          "description": "The line of the wider top comes first. Default: false.",
+          "type": "boolean"
+        },
+        "left_out": {
+          "description": "What it does not say. Default: it says all.",
+          "items": {
+            "$ref": "#/$defs/HoleNotePart"
+          },
+          "type": "array"
+        },
+        "through": {
+          "description": "`THRU` after a hole that goes through. Default: false.",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "HoleNotePart": {
+      "description": "A part of a hole note.",
+      "enum": [
+        "Count",
+        "Tolerance",
+        "Depth",
+        "Core",
+        "Head"
+      ]
+    },
+    "HoleRow": {
+      "description": "A hole seen end on.",
+      "properties": {
+        "center": {
+          "description": "Its centre in the view's plane, mm.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "diameter": {
+          "description": "Its diameter, mm (the smallest of concentric circles).",
+          "type": "number"
+        },
+        "hole": {
+          "$ref": "#/$defs/HoleData",
+          "description": "Its data, in a table that lists them."
+        },
+        "label": {
+          "description": "`A1`, `A2`, `B1`: a letter per diameter, a number per hole.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "center",
+        "diameter"
+      ],
+      "type": "object"
+    },
+    "HoleTableLook": {
+      "description": "What a hole table lists.",
+      "properties": {
+        "by_kind": {
+          "description": "One row for all holes alike, with their number instead of a place. Default: false.",
+          "type": "boolean"
+        },
+        "details": {
+          "description": "Depth, thread, fit and head of each hole too. Default: false.",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "HoleThread": {
+      "description": "The thread of a hole.",
+      "properties": {
+        "depth": {
+          "description": "Absent: as far as the hole goes.",
+          "type": "number"
+        },
+        "left": {
+          "description": "Left-handed. Default: false.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "`M8`, `M10x1`, `1/4-20 UNC`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "Limit": {
+      "description": "What a view is limited to.",
+      "properties": {
+        "no_edge": {
+          "description": "Its edge is not drawn. Default: false.",
+          "type": "boolean"
+        },
+        "region": {
+          "$ref": "#/$defs/Region",
+          "description": "The region shown."
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "LineType": {
+      "description": "An ISO 128 line type.",
+      "enum": [
+        "Continuous",
+        "Dashed",
+        "Chain",
+        "Phantom"
+      ]
+    },
+    "Link": {
+      "description": "A document the views point to. Its identity is `id`; `path` only says where it was last found (the product file's link).",
+      "properties": {
+        "id": {
+          "description": "The permanent `id` of the part or product file.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/LinkKind",
+          "description": "What the document is."
+        },
+        "name": {
+          "description": "The document's name when the drawing was last saved (its file name without the extension).",
+          "type": "string"
+        },
+        "part_number": {
+          "description": "The document's part number when it is not `name`.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Where the file was when the drawing was last saved: relative to the folder of the drawing file, with `/` between folders; absolute only when no relative path exists. Absent while the document was never saved. A reader looks there first, then for a file with this `id` next to the drawing.",
+          "type": "string"
+        },
+        "revision": {
+          "$ref": "#/$defs/LinkRevision",
+          "description": "The revision of the document the drawing was saved against, as in the product file's link: `label` (`B.2`) and `content_hash` (`sha256:` and hex). Written by a vault at check-in; kept as it is otherwise."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
+      "type": "object"
+    },
+    "LinkKind": {
+      "description": "The kind of a pointed document.",
+      "enum": [
+        "part",
+        "product"
+      ]
+    },
+    "LinkRevision": {
+      "description": "The revision a link was saved against.",
+      "properties": {
+        "content_hash": {
+          "description": "The content hash of that document then, with its algorithm prefix.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The revision and iteration label of the document pointed to: `B.2`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "MarkKind": {
+      "description": "What an axis mark is.",
+      "enum": [
+        "Axis",
+        "Center",
+        "Bend"
+      ]
+    },
+    "NoteKind": {
+      "description": "What a note says.",
+      "oneOf": [
+        {
+          "description": "A feature control frame.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Frame": {
+              "description": "A feature control frame.",
+              "properties": {
+                "above": {
+                  "description": "A text over the frame (`4x`). Default: none.",
+                  "type": "string"
+                },
+                "all_around": {
+                  "description": "It holds all around the outline shown: a circle on the leader's knee. Default: false.",
+                  "type": "boolean"
+                },
+                "ball_zone": {
+                  "description": "The zone is a ball (SØ before the value). Default: false.",
+                  "type": "boolean"
+                },
+                "below": {
+                  "description": "A text under it. Default: none.",
+                  "type": "string"
+                },
+                "characteristic": {
+                  "description": "`Straightness`, `Flatness`, `Roundness`, `Cylindricity`, `LineProfile`, `SurfaceProfile`, `Parallelism`, `Perpendicularity`, `Angularity`, `Position`, `Concentricity`, `Symmetry`, `CircularRunout` or `TotalRunout`.",
+                  "type": "string"
+                },
+                "datums": {
+                  "description": "Primary, secondary and tertiary datums (`A`, `A-B`, `A(M)` with its material modifier). Default: none.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "diameter_zone": {
+                  "description": "The zone is a cylinder (Ø before the value). Default: false.",
+                  "type": "boolean"
+                },
+                "marks": {
+                  "description": "What follows the value: `P10` (projected zone and its length), `F` (free state), `T` (tangent plane), `U0.1` (uneven zone and its offset), each letter in a circle, and `CZ` (common zone). Default: none.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "modifier": {
+                  "description": "The material condition of the tolerance: `M` (maximum) or `L` (least). Default: none.",
+                  "type": "string"
+                },
+                "second": {
+                  "$ref": "#/$defs/FrameLine",
+                  "description": "A second line under the first. Default: none."
+                },
+                "value": {
+                  "description": "The tolerance as written (`0.05`).",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "characteristic",
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Frame"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A datum feature indicator.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Datum": {
+              "description": "A datum feature indicator.",
+              "properties": {
+                "letter": {
+                  "description": "Its letter.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "letter"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Datum"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A size, a surface texture or a text of the part, as written there.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Said": {
+              "description": "A size, a surface texture or a text of the part, as written there.",
+              "properties": {
+                "text": {
+                  "description": "What it says; a line break starts a new line.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Said"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Opening": {
+      "description": "A broken-out section in a view.",
+      "properties": {
+        "depth": {
+          "description": "How far behind the front of the part it is cut. Absent: through the axis of the hole, else of the round body, under the outline.",
+          "type": "number"
+        },
+        "region": {
+          "$ref": "#/$defs/Region",
+          "description": "Its outline."
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "Orientation": {
+      "description": "How the paper lies.",
+      "enum": [
+        "Landscape",
+        "Portrait"
+      ]
+    },
+    "Paper": {
+      "description": "A paper format (landscape size): ISO 216, and ASME Y14.1.",
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "AnsiA",
+        "AnsiB",
+        "AnsiC",
+        "AnsiD",
+        "AnsiE"
+      ]
+    },
+    "PartRule": {
+      "description": "How a part of a product is drawn in a view.",
+      "properties": {
+        "part": {
+          "description": "Its part number.",
+          "type": "string"
+        },
+        "show": {
+          "$ref": "#/$defs/PartShow",
+          "description": "How."
+        }
+      },
+      "required": [
+        "part",
+        "show"
+      ],
+      "type": "object"
+    },
+    "PartShow": {
+      "description": "How a part is drawn.",
+      "enum": [
+        "Whole",
+        "Off",
+        "Thin",
+        "Phantom"
+      ]
+    },
+    "Pen": {
+      "description": "A pen.",
+      "properties": {
+        "color": {
+          "description": "sRGB red, green and blue, 0 to 255. Default: black.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "line": {
+          "$ref": "#/$defs/LineType",
+          "description": "The line type. Default: `Continuous`."
+        },
+        "width": {
+          "description": "The line width on paper.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "width"
+      ],
+      "type": "object"
+    },
+    "PointRow": {
+      "description": "A vertex of a view in a point table.",
+      "properties": {
+        "label": {
+          "description": "`P1`, `P2`, ...",
+          "type": "string"
+        },
+        "lost": {
+          "description": "It was not found when the view was last projected: listed where it last was. Default: false.",
+          "type": "boolean"
+        },
+        "point": {
+          "$ref": "#/$defs/GeomRef",
+          "description": "The vertex."
+        }
+      },
+      "required": [
+        "label",
+        "point"
+      ],
+      "type": "object"
+    },
+    "Prim": {
+      "description": "A 2D primitive, in the millimetres of what holds it.",
+      "oneOf": [
+        {
+          "description": "A segment.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Line": {
+              "description": "A segment.",
+              "properties": {
+                "a": {
+                  "description": "Start.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "b": {
+                  "description": "End.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "a",
+                "b"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Line"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A circular arc.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Arc": {
+              "description": "A circular arc.",
+              "properties": {
+                "center": {
+                  "description": "Centre.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "end": {
+                  "description": "End angle; the arc runs counter-clockwise from `start`.",
+                  "type": "number"
+                },
+                "radius": {
+                  "description": "Radius.",
+                  "type": "number"
+                },
+                "start": {
+                  "description": "Start angle, radians from +x.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "center",
+                "radius",
+                "start",
+                "end"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Arc"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A full circle.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Circle": {
+              "description": "A full circle.",
+              "properties": {
+                "center": {
+                  "description": "Centre.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "radius": {
+                  "description": "Radius.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "center",
+                "radius"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Circle"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A chain of points.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Polyline": {
+              "description": "A chain of points.",
+              "properties": {
+                "closed": {
+                  "description": "The last point joins the first. Default: false.",
+                  "type": "boolean"
+                },
+                "points": {
+                  "description": "Its points.",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "points"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Polyline"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A line of text.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Text": {
+              "description": "A line of text.",
+              "properties": {
+                "anchor": {
+                  "$ref": "#/$defs/Anchor",
+                  "description": "Which point of the text `at` is. Default: `BottomLeft`."
+                },
+                "angle": {
+                  "description": "Radians, counter-clockwise from +x. Default: 0.",
+                  "type": "number"
+                },
+                "at": {
+                  "description": "The anchor point.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "height": {
+                  "description": "The cap height.",
+                  "type": "number"
+                },
+                "text": {
+                  "description": "One line of text.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "at",
+                "height",
+                "text"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Text"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A filled or hatched area.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Area": {
+              "description": "A filled or hatched area.",
+              "properties": {
+                "loops": {
+                  "description": "The outer loop, then the holes.",
+                  "items": {
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "pattern": {
+                  "description": "Hatch angle (radians) and spacing (mm). Absent: a solid fill.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "loops"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Area"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Process": {
+      "description": "ISO 1302: whether material is to be removed.",
+      "enum": [
+        "Any",
+        "Removal",
+        "NoRemoval"
+      ]
+    },
+    "Projection": {
+      "description": "The projection method.",
+      "enum": [
+        "FirstAngle",
+        "ThirdAngle"
+      ]
+    },
+    "RadiusLine": {
+      "description": "How the line of a radius runs.",
+      "enum": [
+        "Auto",
+        "Centre",
+        "Arrow",
+        "Kinked"
+      ]
+    },
+    "RefPoint": {
+      "description": "A point of an edge.",
+      "enum": [
+        "Start",
+        "End",
+        "Mid",
+        "Center",
+        "Left",
+        "Right",
+        "Bottom",
+        "Top"
+      ]
+    },
+    "Region": {
+      "description": "A region of the view plane, model mm.",
+      "oneOf": [
+        {
+          "description": "One side of a line.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Half": {
+              "description": "One side of a line.",
+              "properties": {
+                "at": {
+                  "description": "Where the line is: its x for the left and right halves, its y for the others.",
+                  "type": "number"
+                },
+                "keep": {
+                  "$ref": "#/$defs/Side",
+                  "description": "The side of the line that belongs to it."
+                }
+              },
+              "required": [
+                "keep",
+                "at"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Half"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A circle.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Circle": {
+              "description": "A circle.",
+              "properties": {
+                "center": {
+                  "description": "Its centre.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "radius": {
+                  "description": "Its radius, greater than 0.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "center",
+                "radius"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Circle"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A closed outline.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Outline": {
+              "description": "A closed outline.",
+              "properties": {
+                "points": {
+                  "description": "Its corners, three or more; the last joins the first.",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "points"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Outline"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Revision": {
+      "description": "Revision metadata, reserved for a data management system; every member is optional text, kept verbatim.",
+      "properties": {
+        "author": {
+          "description": "Who made the revision.",
+          "type": "string"
+        },
+        "comment": {
+          "description": "Change comment.",
+          "type": "string"
+        },
+        "content_hash": {
+          "description": "Hash of the document content. Reserved.",
+          "type": "string"
+        },
+        "date": {
+          "description": "When, RFC 3339.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Revision label.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "Sheet": {
+      "description": "One sheet of paper.",
+      "properties": {
+        "annotations": {
+          "description": "Texts and 2D geometry of the sheet itself, sheet mm. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Annotation"
+          },
+          "type": "array"
+        },
+        "blocks": {
+          "description": "The 2D blocks on the sheet (Insert DXF). Default: none.",
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": "array"
+        },
+        "custom": {
+          "description": "Width and height in landscape, mm, of a paper that is none of the formats; used in place of `paper`. Absent: `paper`.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "id": {
+          "description": "Its id, from the drawing's `next_id` counter (shared with the views), never reused.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name in the tree (`Sheet.1`), unique in the drawing.",
+          "type": "string"
+        },
+        "no_frame": {
+          "description": "No frame, grid references and centring marks. Default: false.",
+          "type": "boolean"
+        },
+        "no_title_block": {
+          "description": "No title block. Default: false.",
+          "type": "boolean"
+        },
+        "notes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Notes of its title block in place of the drawing's `sheet_notes` of the same name; an empty text takes one away. Default: none.",
+          "type": "object"
+        },
+        "orientation": {
+          "$ref": "#/$defs/Orientation",
+          "description": "Default: `Landscape`."
+        },
+        "paper": {
+          "$ref": "#/$defs/Paper",
+          "description": "The paper format. Default: `A0`."
+        },
+        "projection": {
+          "$ref": "#/$defs/Projection",
+          "description": "Where projection views go. Default: `FirstAngle`."
+        },
+        "scale": {
+          "description": "The scale new views get and the title block shows: paper mm per model mm, greater than 0. Default: 1.",
+          "type": "number"
+        },
+        "tables": {
+          "description": "Its tables and bills of material. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Table"
+          },
+          "type": "array"
+        },
+        "template": {
+          "$ref": "#/$defs/SheetTemplate",
+          "description": "The title block, or frame and title block, read from a file that take the place of the built-in ones. Absent: the built-in ones."
+        },
+        "views": {
+          "description": "The views on the sheet, in tree order. Default: none.",
+          "items": {
+            "$ref": "#/$defs/View"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "SheetTemplate": {
+      "description": "A title block or a whole frame read from a DXF file and kept in the sheet. A text that names a field between angle brackets (`<PartNumber>`) is written with its value.",
+      "properties": {
+        "name": {
+          "description": "The name of the file it was read from, without folders.",
+          "type": "string"
+        },
+        "origin": {
+          "description": "The lower left corner of its box in the file.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "size": {
+          "description": "The size of its box.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "strokes": {
+          "description": "What it draws, from that corner.",
+          "items": {
+            "$ref": "#/$defs/Stroke"
+          },
+          "type": "array"
+        },
+        "whole": {
+          "description": "It is a frame with its title block, placed where the file has it; the built-in frame is not drawn. Default: false, a title block in the lower right corner of the frame.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "origin",
+        "size",
+        "strokes"
+      ],
+      "type": "object"
+    },
+    "Side": {
+      "description": "A side of a line.",
+      "enum": [
+        "Left",
+        "Right",
+        "Top",
+        "Bottom"
+      ]
+    },
+    "SlopeForm": {
+      "description": "How a slope or a taper reads.",
+      "enum": [
+        "Ratio",
+        "Percent",
+        "Angle"
+      ]
+    },
+    "Standard": {
+      "description": "A drafting standard.",
+      "enum": [
+        "Iso"
+      ]
+    },
+    "Stroke": {
+      "description": "A 2D primitive drawn with a pen.",
+      "properties": {
+        "pen": {
+          "$ref": "#/$defs/Pen",
+          "description": "How it is drawn."
+        },
+        "prim": {
+          "$ref": "#/$defs/Prim",
+          "description": "Its geometry."
+        }
+      },
+      "required": [
+        "prim",
+        "pen"
+      ],
+      "type": "object"
+    },
+    "Table": {
+      "description": "A table of a sheet.",
+      "properties": {
+        "at": {
+          "description": "The upper left corner of a table of cells, the lower left corner of a bill of material (it grows upwards from its header), sheet mm.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "content": {
+          "$ref": "#/$defs/TableContent",
+          "description": "What it holds."
+        },
+        "id": {
+          "description": "Its id, from the drawing's `next_id` counter, never reused.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "content",
+        "at"
+      ],
+      "type": "object"
+    },
+    "TableContent": {
+      "description": "What a table holds.",
+      "oneOf": [
+        {
+          "description": "Typed texts, or those of a file.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Cells": {
+              "description": "Typed texts, or those of a file.",
+              "properties": {
+                "file": {
+                  "description": "Where the CSV or tab separated file is the rows were read from and follow. A reader without the file keeps the rows. Absent: they follow none.",
+                  "type": "string"
+                },
+                "header": {
+                  "description": "The first row is a header. Default: false.",
+                  "type": "boolean"
+                },
+                "look": {
+                  "$ref": "#/$defs/CellsLook",
+                  "description": "Its columns and formulas. Default: as `CellsLook` with no member."
+                },
+                "rows": {
+                  "description": "The texts, row by row.",
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "rows"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Cells"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A bill of material: the columns Number, Part Number, Quantity and Type, then the added ones.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Bom": {
+              "description": "A bill of material: the columns Number, Part Number, Quantity and Type, then the added ones.",
+              "properties": {
+                "cells": {
+                  "additionalProperties": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "description": "The added columns' texts by part number, so they stay with their part when the rows change. Default: none.",
+                  "type": "object"
+                },
+                "columns": {
+                  "description": "Titles of columns added after the standard ones. Default: none.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "look": {
+                  "$ref": "#/$defs/BomLook",
+                  "description": "Its columns, levels, order and pieces. Default: the columns Number, Part Number, Quantity and Type, the first level, in one piece that grows upwards."
+                },
+                "recap": {
+                  "description": "The recapitulation as last taken: every part document at every level of the product with its total quantity; drawn as a second table (Part Number, Total Quantity, Type) 5 mm above the bill. Absent: not shown.",
+                  "items": {
+                    "$ref": "#/$defs/BomRow"
+                  },
+                  "type": "array"
+                },
+                "rows": {
+                  "description": "The rows as last taken from the product, in its order. The Number column shows the number of a row; in a list where none has one, its place, from 1 (`2.1` below the second); `-` for one without beside others that have one.",
+                  "items": {
+                    "$ref": "#/$defs/BomRow"
+                  },
+                  "type": "array"
+                },
+                "view": {
+                  "description": "The `id` of the view of the product.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "view",
+                "rows"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Bom"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A hole table: the columns Hole, X, Y and Diameter; each label is also written beside its hole in the view. `at` is its upper left corner.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Holes": {
+              "description": "A hole table: the columns Hole, X, Y and Diameter; each label is also written beside its hole in the view. `at` is its upper left corner.",
+              "properties": {
+                "look": {
+                  "$ref": "#/$defs/HoleTableLook",
+                  "description": "What it lists of them. Default: as `HoleTableLook` with no member."
+                },
+                "origin": {
+                  "description": "Where the positions are measured from, the view's plane, mm.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "rows": {
+                  "description": "The holes as last found.",
+                  "items": {
+                    "$ref": "#/$defs/HoleRow"
+                  },
+                  "type": "array"
+                },
+                "view": {
+                  "description": "The `id` of the view whose holes it lists.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "view",
+                "origin",
+                "rows"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Holes"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A point table: the columns Point, X and Y; each label is also written beside its point in the view. `at` is its upper left corner.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Points": {
+              "description": "A point table: the columns Point, X and Y; each label is also written beside its point in the view. `at` is its upper left corner.",
+              "properties": {
+                "origin": {
+                  "description": "Where the positions are measured from, the view's plane, mm.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "rows": {
+                  "description": "The points, in the order they were picked.",
+                  "items": {
+                    "$ref": "#/$defs/PointRow"
+                  },
+                  "type": "array"
+                },
+                "view": {
+                  "description": "The `id` of the view the points are in.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "view",
+                "origin",
+                "rows"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Points"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A table of bends: the columns Bend, Direction, Angle, Inner radius and Length; each number is also written at its bend line. `at` is its upper left corner.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Bends": {
+              "description": "A table of bends: the columns Bend, Direction, Angle, Inner radius and Length; each number is also written at its bend line. `at` is its upper left corner.",
+              "properties": {
+                "rows": {
+                  "description": "Its bends as last found.",
+                  "items": {
+                    "$ref": "#/$defs/BendRow"
+                  },
+                  "type": "array"
+                },
+                "view": {
+                  "description": "The `id` of the unfolded view.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "view",
+                "rows"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Bends"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TangentEdges": {
+      "description": "How the edges between tangent faces are drawn.",
+      "enum": [
+        "Shown",
+        "Thin",
+        "Hidden"
+      ]
+    },
+    "Target": {
+      "description": "What an annotation points at.",
+      "oneOf": [
+        {
+          "description": "An edge of the view (only in a view).",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Edge": {
+              "description": "An edge of the view (only in a view).",
+              "properties": {
+                "edge": {
+                  "$ref": "#/$defs/GeomRef",
+                  "description": "The edge."
+                },
+                "near": {
+                  "description": "The point of the edge it points at, view plane.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "edge",
+                "near"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Edge"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A fixed point of the owner's plane, mm.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Point": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "Point"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TextFrame": {
+      "description": "The frame round a text.",
+      "enum": [
+        "None",
+        "Rectangle",
+        "Rounded",
+        "Circle",
+        "Flag"
+      ]
+    },
+    "ValueFrame": {
+      "description": "What a value is written in.",
+      "enum": [
+        "None",
+        "Exact",
+        "Reference"
+      ]
+    },
+    "View": {
+      "description": "A view on a sheet: a projection of its source document through its frame, scaled and placed.",
+      "properties": {
+        "annotations": {
+          "description": "Its texts, balloons, symbols and 2D geometry, view plane. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Annotation"
+          },
+          "type": "array"
+        },
+        "axes": {
+          "description": "Axis lines of cylinders and cones seen side-on are drawn. Default: false.",
+          "type": "boolean"
+        },
+        "cache": {
+          "$ref": "#/$defs/ViewCache",
+          "description": "What was last projected. Default: nothing projected yet."
+        },
+        "center_marks": {
+          "description": "Centre marks of circles seen face-on are drawn. Default: false.",
+          "type": "boolean"
+        },
+        "dimensions": {
+          "description": "Its dimensions. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Dimension"
+          },
+          "type": "array"
+        },
+        "frame": {
+          "$ref": "#/$defs/Frame",
+          "description": "Where it looks from, in the source document's coordinates."
+        },
+        "gdt": {
+          "description": "Its geometrical tolerances and datum features. Default: none.",
+          "items": {
+            "$ref": "#/$defs/GdtNote"
+          },
+          "type": "array"
+        },
+        "hidden_lines": {
+          "description": "Hidden edges are drawn (dashed). Default: false.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Its id, from the drawing's `next_id` counter, never reused.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ident": {
+          "description": "The callout letter of a section, detail or auxiliary view (`A`). Default: none.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ViewKind",
+          "description": "What it is and what it was made from."
+        },
+        "look": {
+          "$ref": "#/$defs/ViewLook",
+          "description": "What else it shows. Default: as `ViewLook` with no member."
+        },
+        "name": {
+          "description": "Its name in the tree and in its label (`Front view`, `Section view A-A`).",
+          "type": "string"
+        },
+        "position": {
+          "description": "Where the frame's origin is on the sheet, from the lower left corner of the paper.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "scale": {
+          "description": "Paper mm per model mm, greater than 0.",
+          "type": "number"
+        },
+        "shape": {
+          "$ref": "#/$defs/ViewShape",
+          "description": "What part of its model it shows. Default: all of it, unbroken."
+        },
+        "source": {
+          "description": "The `id` of the document it shows (one of the drawing's `documents`); a view made from a parent shows the parent's. Absent: a view of nothing.",
+          "type": "string"
+        },
+        "threads": {
+          "description": "Cosmetic threads are drawn (thin, ISO 6410). Default: false.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "frame",
+        "scale",
+        "position"
+      ],
+      "type": "object"
+    },
+    "ViewBreak": {
+      "description": "A stretch taken out of a view.",
+      "properties": {
+        "axis": {
+          "$ref": "#/$defs/BreakAxis",
+          "description": "Along which axis of the view plane. Default: `X`."
+        },
+        "from": {
+          "description": "Where it begins, view plane, model mm.",
+          "type": "number"
+        },
+        "to": {
+          "description": "Where it ends.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "ViewCache": {
+      "description": "What a view last projected, in its view plane (model mm). A reader shows it as it is; it projects again when the source's fingerprint changed.",
+      "properties": {
+        "borders": {
+          "description": "The break lines round what is cut open. Default: none.",
+          "items": {
+            "$ref": "#/$defs/CachedPrim"
+          },
+          "type": "array"
+        },
+        "edges": {
+          "description": "The projected edges. Default: none.",
+          "items": {
+            "$ref": "#/$defs/CachedEdge"
+          },
+          "type": "array"
+        },
+        "fingerprint": {
+          "description": "The fingerprint of the source the cache was made from: 64-bit FNV-1a of the source's features, parameters and product structure, 16 hex digits. Absent: never projected.",
+          "type": "string"
+        },
+        "hatch": {
+          "description": "The cut faces of a section, each as loops (outer first, then holes) of points. Default: none.",
+          "items": {
+            "items": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "hatch_looks": {
+          "description": "Which hatching each of `hatch` has when every part has its own: 0 as given, 1 turned by 90 degrees, 2 and 3 the same at 0.6 of the spacing, 4 and 5 at 1.6, 6 and 7 at 0.4, 8 and 9 at 2.5. Absent: by its row.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "hatch_parts": {
+          "description": "The part each of `hatch` is cut from: its row, from 0, in the source's bill of material, or the solid's place. Absent: one part.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "hatch_tilts": {
+          "description": "The direction that takes the place of 45 degrees for each of `hatch`, where a picture is cut. Absent: 45.",
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "marks": {
+          "description": "Axis lines and centre marks, when the view asks for them. Default: none.",
+          "items": {
+            "$ref": "#/$defs/CachedMark"
+          },
+          "type": "array"
+        },
+        "moved": {
+          "description": "How each solid of the source is moved in the scene the view shows, by its number. Default: none is.",
+          "items": {
+            "$ref": "#/$defs/CachedMove"
+          },
+          "type": "array"
+        },
+        "threads": {
+          "description": "The thin lines of cosmetic threads, when the view asks for them. Default: none.",
+          "items": {
+            "$ref": "#/$defs/CachedEdge"
+          },
+          "type": "array"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "ViewKind": {
+      "description": "The kind of a view. A parent is the `id` of another view of the drawing.",
+      "oneOf": [
+        {
+          "const": "Front",
+          "description": "The first view: on a plane or planar face of the source."
+        },
+        {
+          "description": "Projected from a parent, aligned with it.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Projection": {
+              "description": "Projected from a parent, aligned with it.",
+              "properties": {
+                "direction": {
+                  "$ref": "#/$defs/Direction",
+                  "description": "Which side of the parent it looks from."
+                },
+                "parent": {
+                  "description": "The view it is projected from.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "parent",
+                "direction"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Projection"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An isometric view: from the front, right and top of its parent.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Isometric": {
+              "description": "An isometric view: from the front, right and top of its parent.",
+              "properties": {
+                "parent": {
+                  "description": "The view whose axes it starts from. Absent: the model's front (X to the right, Z up).",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Isometric"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Looks at the parent perpendicular to a line in it, folded out about that line.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Auxiliary": {
+              "description": "Looks at the parent perpendicular to a line in it, folded out about that line.",
+              "properties": {
+                "angle": {
+                  "description": "The direction of the line it looks across, degrees from the parent's x axis.",
+                  "type": "number"
+                },
+                "edge": {
+                  "$ref": "#/$defs/GeomRef",
+                  "description": "The line of the parent it is square to: `angle` follows it. Absent: none."
+                },
+                "flip": {
+                  "description": "Looks from the right of the line instead of its left. Default: false.",
+                  "type": "boolean"
+                },
+                "parent": {
+                  "description": "The view it looks at.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "parent",
+                "angle"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Auxiliary"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A section of the source by the plane through the cut line and the parent's line of sight; the cut faces are hatched.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Section": {
+              "description": "A section of the source by the plane through the cut line and the parent's line of sight; the cut faces are hatched.",
+              "properties": {
+                "aligned": {
+                  "description": "The further cuts go on from end to end in any direction, each shown turned into the plane of the first. Default: false.",
+                  "type": "boolean"
+                },
+                "flip": {
+                  "description": "Looks from the right of the line instead of its left. Default: false.",
+                  "type": "boolean"
+                },
+                "from": {
+                  "description": "The cut line's first point, in the parent's view plane (model mm).",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "parent": {
+                  "description": "The view the cut line is drawn in.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "pins": {
+                  "description": "The hole centres the cut line goes through and follows. Default: none.",
+                  "items": {
+                    "$ref": "#/$defs/CutPin"
+                  },
+                  "type": "array"
+                },
+                "steps": {
+                  "description": "The ends of further cuts parallel to the first, in the parent's view plane: each goes through its end and starts where the one before ends. Default: none.",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "to": {
+                  "description": "Its second point.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "parent",
+                "from",
+                "to"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Section"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The part of the parent inside a circle, at the view's own scale.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Detail": {
+              "description": "The part of the parent inside a circle, at the view's own scale.",
+              "properties": {
+                "center": {
+                  "description": "The circle's centre, in the parent's view plane (model mm).",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "half": {
+                  "description": "Half the width and height of a rectangle about the centre that takes the place of the circle, mm. Absent: the circle.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "outline": {
+                  "description": "The corners of a closed outline that takes the place of both, `center` being the middle of its box. Default: none.",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "parent": {
+                  "description": "The view the circle is drawn in.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "pin": {
+                  "$ref": "#/$defs/GeomRef",
+                  "description": "The circle or arc of the parent its centre follows. Absent: none."
+                },
+                "radius": {
+                  "description": "Its radius, greater than 0.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "parent",
+                "center",
+                "radius"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Detail"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ViewLook": {
+      "description": "What a view shows beyond its kind.",
+      "properties": {
+        "corner": {
+          "$ref": "#/$defs/CornerCut",
+          "description": "A quarter or half cut away in a picture. Absent: nothing."
+        },
+        "cut_only": {
+          "description": "Section: the cut faces alone, nothing behind them. Default: false.",
+          "type": "boolean"
+        },
+        "depth": {
+          "description": "Section: nothing further than this behind the plane is shown, model mm, greater than 0. Absent: everything.",
+          "type": "number"
+        },
+        "edges": {
+          "description": "Edges drawn otherwise. Default: none.",
+          "items": {
+            "$ref": "#/$defs/EdgeRule"
+          },
+          "type": "array"
+        },
+        "free": {
+          "description": "It moves freely, not in line with its parent. Default: false.",
+          "type": "boolean"
+        },
+        "hatch": {
+          "$ref": "#/$defs/HatchLook",
+          "description": "The hatching of a section. Default: as `HatchLook` with no member."
+        },
+        "no_label": {
+          "description": "No name and scale below it. Default: false.",
+          "type": "boolean"
+        },
+        "parts": {
+          "description": "Parts of the product drawn otherwise; the last rule for a part counts. Default: none.",
+          "items": {
+            "$ref": "#/$defs/PartRule"
+          },
+          "type": "array"
+        },
+        "ribs_whole": {
+          "description": "Section: ribs and stiffeners the plane runs along are not hatched. Default: false.",
+          "type": "boolean"
+        },
+        "scene": {
+          "description": "The name of the named view of the product whose places its components have in this view. Absent: as the product stands.",
+          "type": "string"
+        },
+        "second": {
+          "description": "The named view whose places are drawn thin with two dots besides, of the components that stand elsewhere in it. Absent: none.",
+          "type": "string"
+        },
+        "tangent": {
+          "$ref": "#/$defs/TangentEdges",
+          "description": "How the edges between tangent faces are drawn. Default: `Shown`."
+        },
+        "uncut": {
+          "description": "Section: the part numbers of the components left whole. Default: none.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unfolded": {
+          "description": "The flat pattern of the part's sheet metal is shown, with its bend lines. Default: false.",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "ViewShape": {
+      "description": "What part of its model a view shows. Breaks and the limit change only how it is drawn: the cache keeps the whole projection and dimensions the true lengths.",
+      "properties": {
+        "breaks": {
+          "description": "The stretches taken out; what lies beyond moves towards the view's origin. Default: none.",
+          "items": {
+            "$ref": "#/$defs/ViewBreak"
+          },
+          "type": "array"
+        },
+        "gap": {
+          "description": "Paper mm left between the sides of a break. Absent: 4.",
+          "type": "number"
+        },
+        "limit": {
+          "$ref": "#/$defs/Limit",
+          "description": "The region it is limited to. Absent: none."
+        },
+        "line": {
+          "$ref": "#/$defs/BreakLine",
+          "description": "How the sides of a break and the edge of an outline are drawn. Default: `Zigzag`."
+        },
+        "openings": {
+          "description": "The outlines inside which the material in front is taken away. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Opening"
+          },
+          "type": "array"
+        },
+        "turn": {
+          "description": "Degrees by which the axes the breaks are along are turned from those of the view plane, about its origin. Default: 0.",
+          "type": "number"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "WeldFinish": {
+      "description": "The shape of a weld's face.",
+      "enum": [
+        "None",
+        "Flush",
+        "Convex",
+        "Concave"
+      ]
+    },
+    "WeldKind": {
+      "description": "The basic weld symbol (ISO 2553).",
+      "enum": [
+        "Fillet",
+        "SquareButt",
+        "VButt",
+        "BevelButt",
+        "Spot"
+      ]
+    },
+    "WeldSide": {
+      "description": "Which side of the joint is welded.",
+      "enum": [
+        "Arrow",
+        "Other",
+        "Both"
+      ]
+    },
+    "WrittenBy": {
+      "description": "The program that wrote the file.",
+      "properties": {
+        "application": {
+          "description": "Program name, `OpenKangal` for this program.",
+          "type": "string"
+        },
+        "version": {
+          "description": "Program version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "application",
+        "version"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:openkangal:schema:kdraw",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The whole file: a JSON object. `format` and `version` tell a reader what it holds; the rest is about the file; `document` is the drawing. The envelope members are those of a part file.",
+  "properties": {
+    "created": {
+      "description": "When the document was created: RFC 3339 UTC. The title block shows its date. Absent when the creating platform had no clock.",
+      "type": "string"
+    },
+    "document": {
+      "$ref": "#/$defs/Drawing",
+      "description": "The drawing."
+    },
+    "format": {
+      "const": "kdraw",
+      "description": "Always kdraw."
+    },
+    "id": {
+      "description": "The permanent id of the document: a UUID in text form, given when the drawing is created and never changed by Save or Save As.",
+      "type": "string"
+    },
+    "modified": {
+      "description": "When the file was last written, in the same form.",
+      "type": "string"
+    },
+    "origin": {
+      "description": "The `id` of the document this one was copied from. Absent for a document that is not a copy.",
+      "type": "string"
+    },
+    "revision": {
+      "$ref": "#/$defs/Revision",
+      "description": "Reserved for a data management system. Readers keep it verbatim and never interpret it."
+    },
+    "version": {
+      "const": 1,
+      "description": "The format version; the schema describes this one."
+    },
+    "written_by": {
+      "$ref": "#/$defs/WrittenBy",
+      "description": "The program that wrote the file. Informational."
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "document"
+  ],
+  "title": "OpenKangal drawing file (.kdraw), format version 1",
+  "type": "object"
+}

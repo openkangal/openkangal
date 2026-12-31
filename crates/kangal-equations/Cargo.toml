@@ -1,0 +1,11 @@
+[package]
+name = "kangal-equations"
+description = "Models written as equations in the open equation language: read, flattened, sorted, differentiated where they must be, and solved."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+

@@ -1,0 +1,55 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Pad.2",
+      "Pad"
+    ],
+    [
+      "TritangentFillet.1",
+      "TritangentFillet"
+    ],
+    [
+      "EdgeFillet.1",
+      "EdgeFillet"
+    ]
+  ],
+  "name": "Part1",
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 4
+  },
+  "solids": 1,
+  "volume": 33275.287973116196
+}

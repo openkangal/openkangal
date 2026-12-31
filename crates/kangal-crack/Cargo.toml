@@ -1,0 +1,19 @@
+[package]
+name = "kangal-crack"
+description = "Cracks: stress intensity, safety against fracture, growth under repeated load, and cracks put into a mesh"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-field = { path = "../kangal-field" }
+kangal-geom = { path = "../kangal-geom" }
+
+[dev-dependencies]
+# Solves the blocks with a known front.
+kangal-fe = { path = "../kangal-fe" }

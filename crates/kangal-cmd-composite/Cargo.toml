@@ -1,0 +1,21 @@
+[package]
+name = "kangal-cmd-composite"
+description = "OpenKangal commands: composite parts: plies on surfaces, their ply book and flat patterns, core samples, the laminate calculator."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-core = { path = "../kangal-core" }
+kangal-cmd-base = { path = "../kangal-cmd-base" }
+kangal-kernel = { path = "../kangal-kernel" }
+kangal-composite = { path = "../kangal-composite" }
+kangal-layup = { path = "../kangal-layup" }
+# Patterns laid on their rolls (`commands::on_roll`).
+kangal-make = { path = "../kangal-make" }
+kangal-matdata = { path = "../kangal-matdata" }
+glam.workspace = true

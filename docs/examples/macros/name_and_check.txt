@@ -1,0 +1,16 @@
+// openkangal macro 1
+// Name the pads and check the part
+let n = 0;
+for f in features("Pad") {
+    n += 1;
+    rename(f, `Pad ${n}`);
+}
+let bad = 0;
+for f in features() {
+    if f.failed {
+        print(`${f.name}: ${f.message}`);
+        bad += 1;
+    }
+}
+if bad > 0 { fail(`${bad} features have a problem`); }
+print(`${n} pads named, no problem found`);

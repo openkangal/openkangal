@@ -1,0 +1,66 @@
+{
+  "description": "CF-33. The open line of k3_pocket_open_line drawn the other way: which side the pocket removes.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "sketch",
+      "face": [
+        20,
+        10,
+        10
+      ],
+      "elements": [
+        {
+          "line": [
+            [
+              45,
+              12
+            ],
+            [
+              -5,
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 4
+    }
+  ],
+  "expected_mismatch": {
+    "CO-6": [
+      "counts"
+    ]
+  }
+}

@@ -1,0 +1,608 @@
+{
+  "document": {
+    "counters": {
+      "Extrude": 1,
+      "Geometrical Set": 1,
+      "Pad": 1,
+      "Plane": 4,
+      "Point": 6,
+      "Polyline": 1,
+      "Sketch": 2,
+      "Translat": 2
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -30.0,
+                      -20.0
+                    ],
+                    "b": [
+                      30.0,
+                      -20.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      30.0,
+                      -20.0
+                    ],
+                    "b": [
+                      30.0,
+                      20.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      30.0,
+                      20.0
+                    ],
+                    "b": [
+                      -30.0,
+                      20.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      -30.0,
+                      20.0
+                    ],
+                    "b": [
+                      -30.0,
+                      -20.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 5,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 10.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "RefPlane": {
+            "Offset": {
+              "offset": 100.0,
+              "plane": {
+                "Plane": 1
+              },
+              "reversed": false
+            }
+          }
+        },
+        "name": "Plane.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "RefPlane": {
+            "Between": {
+              "first": {
+                "Sub": {
+                  "Face": {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "EndCap",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        0.0,
+                        0.0,
+                        10.0
+                      ],
+                      "dir": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "kind": "Plane",
+                      "made": 1,
+                      "of": 1,
+                      "size": 200.0
+                    }
+                  }
+                }
+              },
+              "ratio": 0.25,
+              "second": {
+                "Plane": 7
+              }
+            }
+          }
+        },
+        "name": "Plane.2"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "RefPlane": {
+            "Between": {
+              "first": {
+                "Sub": {
+                  "Face": {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "EndCap",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        0.0,
+                        0.0,
+                        10.0
+                      ],
+                      "dir": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "kind": "Plane",
+                      "made": 1,
+                      "of": 1,
+                      "size": 200.0
+                    }
+                  }
+                }
+              },
+              "ratio": 0.5,
+              "second": {
+                "Plane": 7
+              }
+            }
+          }
+        },
+        "name": "Plane.3"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "RefPlane": {
+            "Between": {
+              "first": {
+                "Sub": {
+                  "Face": {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "EndCap",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        0.0,
+                        0.0,
+                        10.0
+                      ],
+                      "dir": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ],
+                      "kind": "Plane",
+                      "made": 1,
+                      "of": 1,
+                      "size": 200.0
+                    }
+                  }
+                }
+              },
+              "ratio": 0.75,
+              "second": {
+                "Plane": 7
+              }
+            }
+          }
+        },
+        "name": "Plane.4"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 40.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.2"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 40.0,
+              "y": 30.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.3"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 30.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.4"
+      },
+      {
+        "hidden": false,
+        "id": 17,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      0.0,
+                      30.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      30.0
+                    ],
+                    "b": [
+                      40.0,
+                      30.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 3,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.2"
+      },
+      {
+        "hidden": false,
+        "id": 19,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.5"
+      },
+      {
+        "hidden": false,
+        "id": 20,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 25.0
+            }
+          }
+        },
+        "name": "Point.6"
+      },
+      {
+        "hidden": false,
+        "id": 15,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "corners": [
+              {
+                "point": 1,
+                "radius": 5.0
+              },
+              {
+                "point": 2,
+                "radius": 8.0
+              }
+            ],
+            "points": [
+              {
+                "Plane": 11
+              },
+              {
+                "Plane": 12
+              },
+              {
+                "Plane": 13
+              },
+              {
+                "Plane": 14
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.1"
+      },
+      {
+        "hidden": false,
+        "id": 18,
+        "kind": {
+          "SurfaceExtrude": {
+            "first": 20.0,
+            "mirrored": false,
+            "reversed": false,
+            "second": 0.0,
+            "sketch": 17
+          }
+        },
+        "name": "Extrude.1"
+      },
+      {
+        "hidden": false,
+        "id": 21,
+        "kind": {
+          "Moved": {
+            "element": {
+              "Plane": 18
+            },
+            "motion": {
+              "Translation": {
+                "direction": null,
+                "distance": 10.0,
+                "mode": "PointToPoint",
+                "points": [
+                  {
+                    "Plane": 19
+                  },
+                  {
+                    "Plane": 20
+                  }
+                ],
+                "vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "name": "Translat.1"
+      },
+      {
+        "hidden": false,
+        "id": 22,
+        "kind": {
+          "Moved": {
+            "element": {
+              "Plane": 21
+            },
+            "motion": {
+              "Translation": {
+                "direction": null,
+                "distance": 10.0,
+                "mode": "PointToPoint",
+                "points": [
+                  {
+                    "Plane": 19
+                  },
+                  {
+                    "Plane": 20
+                  }
+                ],
+                "vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "name": "Translat.2"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 23
+  },
+  "format": "kpart",
+  "id": "068c14eb-c27f-4978-afff-9918fc54a7e4",
+  "modified": "2026-12-17T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

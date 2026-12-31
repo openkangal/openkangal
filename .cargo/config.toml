@@ -1,0 +1,8 @@
+# `cargo xtask <task>`: repository chores written in Rust (xtask/).
+[alias]
+xtask = "run --quiet --package xtask --"
+
+# The linker that comes with the toolchain: the large test programs link in
+# a fraction of the time.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"

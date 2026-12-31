@@ -1,0 +1,18 @@
+/target
+/dist
+/.build-lock/
+*.kpart.bak
+.DS_Store
+Thumbs.db
+/crates/kangal-app/dist
+# Working notes of the maintainer: research, reviews, drafts (kept on disk only)
+/notes/
+# Films and sound are never part of the repository
+*.mp4
+*.mov
+*.webm
+*.wav
+# Screenshot test output (only the reference *.png files are kept)
+*.new.png
+*.diff.png
+*.old.png

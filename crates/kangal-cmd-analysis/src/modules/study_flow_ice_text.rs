@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! The texts of ice on bodies in a stream (docs/design/flow-ice.md).
+
+pub(super) const TEXT: &[(&str, &str, &str)] = &[
+    ("ana_ice_heater", "Heater against Ice", ""),
+    ("f_ana_ice_gives", "The faces", ""),
+    ("ana_ice_keeps", "Are kept at a temperature", ""),
+    ("ana_ice_flux", "Get heat from inside", ""),
+    ("f_ana_ice_kept_at", "Kept at", ""),
+    ("f_ana_ice_heat", "Heat, W/m\u{b2}", ""),
+    ("f_ana_ice", "It carries a cloud that leaves ice", ""),
+    ("f_ana_ice_water", "Liquid water in the air, g/m\u{b3}", ""),
+    (
+        "f_ana_ice_diameter",
+        "Diameter of the drops, \u{b5}m (half of the water is in smaller ones)",
+        "",
+    ),
+    ("f_ana_ice_minutes", "It lasts, min", ""),
+    (
+        "f_ana_ice_shots",
+        "Shots: the shape is renewed after each",
+        "",
+    ),
+    ("f_ana_ice_differ", "The drops differ in size", ""),
+    (
+        "f_ana_ice_evenness",
+        "How alike they are (3: a usual cloud, not confirmed)",
+        "",
+    ),
+    ("f_ana_ice_moist", "Moisture of the air over water, %", ""),
+    (
+        "f_ana_ice_by_nose",
+        "Exchange of heat by the formula of a round nose",
+        "",
+    ),
+    ("f_ana_ice_nose", "Diameter of the nose", ""),
+    ("f_ana_ice_cold", "The bodies are kept cold", ""),
+    ("f_ana_ice_body_at", "Kept at", ""),
+    ("ana_ice_thick", "Ice", ""),
+    ("ana_ice_share", "Share of the cloud caught", ""),
+    ("ana_ice_frozen", "Part of the water that freezes", ""),
+    ("ana_ice_water", "Water that runs", ""),
+    ("ana_ice_wall", "Wall in the cloud", ""),
+    ("ana_ice_mass", "Ice", ""),
+    ("ana_ice_thickest", "Ice at its thickest", ""),
+    ("ana_ice_heat", "Heat against ice", ""),
+    ("f_ana_ice_thickest", "Ice at its thickest", ""),
+    ("f_ana_ice_mass", "Ice / water that strikes", ""),
+    ("f_ana_ice_left", "Dries / stays liquid at edges", ""),
+    (
+        "f_ana_ice_share",
+        "Share caught: of the front / largest",
+        "",
+    ),
+    ("f_ana_ice_warms", "Heated faces: heat; coldest", ""),
+    (
+        "f_ana_ice_force",
+        "Force with ice (before the last shot), X, Y, Z",
+        "",
+    ),
+];

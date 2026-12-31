@@ -1,0 +1,16 @@
+[package]
+name = "kangal-post"
+description = "Values, sections, paths and sums from results on a mesh"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+kangal-field = { path = "../kangal-field" }

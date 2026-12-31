@@ -1,0 +1,59 @@
+{
+  "constraints": {
+    "Sketch.1": 2,
+    "Sketch.2": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Hole.1",
+      "Hole"
+    ]
+  ],
+  "name": "Part1",
+  "parameters": {
+    "checks": 1,
+    "relations": 5,
+    "tables": 1,
+    "user": [
+      "Outer",
+      "Bore",
+      "Width",
+      "Wall",
+      "DesignTable.1.Row"
+    ]
+  },
+  "sketch_elements": {
+    "Sketch.1": 1,
+    "Sketch.2": 1
+  },
+  "solids": 1,
+  "volume": 11291.57456596534
+}

@@ -1,0 +1,9 @@
+{
+  "description": "PD1. A round on a block edge taken away with Remove Face: the sharp edge comes back.",
+  "steps": [
+    {"op": "sketch", "plane": "xy", "elements": [{"polygon": [[0, 0], [40, 0], [40, 20], [0, 20]]}]},
+    {"op": "pad", "length": 10},
+    {"op": "fillet", "edges": [[20, 0, 10]], "radius": 3},
+    {"op": "remove_face", "faces": [[20, 0.87867965644, 9.12132034356]]}
+  ]
+}

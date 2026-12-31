@@ -1,0 +1,43 @@
+{
+  "description": "DU1: the top rim of a boss of radius 20 and height 10 filleted with radius 2 at its vertex and 4 imposed at the opposite point, cubic variation.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 20
+          }
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "variable_fillet",
+      "edge": [
+        0,
+        20,
+        10
+      ],
+      "radii": [
+        2
+      ],
+      "points": [
+        [
+          -20,
+          0,
+          10,
+          4
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[package]
+name = "kangal-midsurface"
+description = "OpenKangal midsurfaces: from a thin solid to shell elements with the thickness of its walls."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-geom = { path = "../kangal-geom" }
+kangal-shell = { path = "../kangal-shell" }
+kangal-volmesh = { path = "../kangal-volmesh" }
+
+[dev-dependencies]
+kangal-kernel = { path = "../kangal-kernel" }

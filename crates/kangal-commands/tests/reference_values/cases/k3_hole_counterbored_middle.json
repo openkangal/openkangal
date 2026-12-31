@@ -1,0 +1,54 @@
+{
+  "description": "CF-54. A counterbored hole anchored at the bottom of its head.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "hole",
+      "at": [
+        20,
+        10,
+        10
+      ],
+      "type": "counterbored",
+      "diameter": 6,
+      "depth": 8,
+      "head_diameter": 10,
+      "head_depth": 3,
+      "anchor": "middle"
+    }
+  ],
+  "expected_mismatch": {
+    "CO-2": [
+      "counts"
+    ]
+  }
+}

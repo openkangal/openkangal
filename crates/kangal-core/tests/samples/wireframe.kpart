@@ -1,0 +1,500 @@
+{
+  "document": {
+    "counters": {
+      "Boundary": 1,
+      "Circle": 1,
+      "Extract": 1,
+      "Geometrical Set": 1,
+      "Intersect": 1,
+      "Plane": 1,
+      "Point": 6,
+      "Polyline": 2,
+      "Project": 1,
+      "Revolute": 1,
+      "Sketch": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 40.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.2"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 40.0,
+              "y": 40.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.3"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 40.0,
+              "y": 40.0,
+              "z": 30.0
+            }
+          }
+        },
+        "name": "Point.4"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      30.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      30.0,
+                      0.0
+                    ],
+                    "b": [
+                      30.0,
+                      80.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Arc": {
+                    "center": [
+                      20.0,
+                      80.0
+                    ],
+                    "end": [
+                      20.0,
+                      90.0
+                    ],
+                    "start": [
+                      30.0,
+                      80.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      20.0,
+                      90.0
+                    ],
+                    "b": [
+                      10.0,
+                      100.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      10.0,
+                      100.0
+                    ],
+                    "b": [
+                      10.0,
+                      120.0
+                    ]
+                  }
+                },
+                "id": 5,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      -10.0
+                    ],
+                    "b": [
+                      0.0,
+                      130.0
+                    ]
+                  }
+                },
+                "id": 6,
+                "role": "Axis"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 7,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "RefPlane": {
+            "Offset": {
+              "offset": 40.0,
+              "plane": {
+                "Plane": 3
+              },
+              "reversed": false
+            }
+          }
+        },
+        "name": "Plane.1"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 60.0,
+              "y": 20.0,
+              "z": -20.0
+            }
+          }
+        },
+        "name": "Point.5"
+      },
+      {
+        "hidden": false,
+        "id": 17,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 60.0,
+              "y": 60.0,
+              "z": 20.0
+            }
+          }
+        },
+        "name": "Point.6"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 5
+              },
+              {
+                "Plane": 6
+              },
+              {
+                "Plane": 7
+              },
+              {
+                "Plane": 8
+              }
+            ],
+            "radius": 5.0
+          }
+        },
+        "name": "Polyline.1"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "Circle": {
+            "center": {
+              "Plane": 7
+            },
+            "end": 1.5707963267948966,
+            "mode": "CenterRadius",
+            "radius": 10.0,
+            "start": 0.0,
+            "support": {
+              "Plane": 1
+            },
+            "whole": false
+          }
+        },
+        "name": "Circle.1"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "SurfaceRevolve": {
+            "axis": 6,
+            "first": 6.283185307179586,
+            "reversed": false,
+            "second": 0.0,
+            "sketch": 12
+          }
+        },
+        "name": "Revolute.1"
+      },
+      {
+        "hidden": false,
+        "id": 15,
+        "kind": {
+          "Intersection": {
+            "first": {
+              "Plane": 13
+            },
+            "second": {
+              "Plane": 14
+            }
+          }
+        },
+        "name": "Intersect.1"
+      },
+      {
+        "hidden": false,
+        "id": 18,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 16
+              },
+              {
+                "Plane": 17
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.2"
+      },
+      {
+        "hidden": false,
+        "id": 19,
+        "kind": {
+          "Projection": {
+            "projected": [
+              {
+                "Plane": 18
+              }
+            ],
+            "support": {
+              "Plane": 13
+            }
+          }
+        },
+        "name": "Project.1"
+      },
+      {
+        "hidden": false,
+        "id": 20,
+        "kind": {
+          "Boundary": {
+            "from": {
+              "Plane": 13
+            },
+            "propagation": "Complete"
+          }
+        },
+        "name": "Boundary.1"
+      },
+      {
+        "hidden": false,
+        "id": 21,
+        "kind": {
+          "Extract": {
+            "elements": [
+              {
+                "Sub": {
+                  "Face": {
+                    "element": 2,
+                    "feature": 13,
+                    "role": "Side",
+                    "seen": {
+                      "alike": 1,
+                      "at": [
+                        9.611317,
+                        40.0,
+                        0.0
+                      ],
+                      "dir": [
+                        0.0,
+                        1.0,
+                        0.0
+                      ],
+                      "kind": "Cylinder",
+                      "made": 5,
+                      "of": 1,
+                      "radius": 30.0,
+                      "size": 499.411255
+                    }
+                  }
+                }
+              }
+            ],
+            "propagation": "Tangent"
+          }
+        },
+        "name": "Extract.1"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 22
+  },
+  "format": "kpart",
+  "id": "06c7a265-08a3-4625-8945-3e02efae016a",
+  "modified": "2026-12-09T18:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

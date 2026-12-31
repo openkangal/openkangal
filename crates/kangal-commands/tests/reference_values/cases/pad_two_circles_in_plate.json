@@ -1,0 +1,53 @@
+{
+  "description": "A 50 x 30 plate with two circular holes in one sketch, padded 6.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              50,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        {
+          "circle": {
+            "center": [
+              10,
+              15
+            ],
+            "radius": 4
+          }
+        },
+        {
+          "circle": {
+            "center": [
+              40,
+              15
+            ],
+            "radius": 4
+          }
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 6
+    }
+  ]
+}

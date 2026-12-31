@@ -1,0 +1,43 @@
+{
+  "description": "An L profile on the zx plane padded 8 (sketch axes of the zx plane).",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "zx",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 8
+    }
+  ]
+}

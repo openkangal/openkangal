@@ -1,0 +1,48 @@
+{
+  "description": "CF-32. A half circle with its ends on the axis: a sphere.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "arc": {
+            "center": [
+              0,
+              0
+            ],
+            "start": [
+              0,
+              -10
+            ],
+            "end": [
+              0,
+              10
+            ]
+          }
+        },
+        {
+          "axis": [
+            [
+              0,
+              -20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "shaft",
+      "angle": 360
+    }
+  ],
+  "expected_mismatch": {
+    "CO-5": [
+      "counts"
+    ]
+  }
+}

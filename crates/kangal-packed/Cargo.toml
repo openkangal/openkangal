@@ -1,0 +1,40 @@
+[package]
+name = "kangal-packed"
+description = "Models packed by the open standard for the exchange of models (FMI 2.0 and 3.0): reading and writing the package, running one in step, several in step."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+kangal-simjob = { path = "../kangal-simjob" }
+# What runs a model of ours elsewhere: its data, its notice (giving/).
+kangal-given-out = { path = "../kangal-given-out" }
+# The hash a package is allowed by.
+kangal-base = { path = "../kangal-base" }
+# The two formats of a package: deflate and XML.
+flate2 = "1"
+roxmltree = "0.21"
+
+# A browser loads no libraries.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+libloading = "0.8"
+
+# The program the tests start as a worker; not shipped.
+[[bin]]
+name = "kangal-packed-test-worker"
+path = "test-worker/main.rs"
+test = false
+doc = false
+
+# The models the tests load as a foreign library (tests/foreign.rs); not
+# shipped.
+[[example]]
+name = "kangal_packed_test_models"
+path = "examples/test_models.rs"
+crate-type = ["cdylib"]
+doc = false

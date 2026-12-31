@@ -1,0 +1,1987 @@
+{
+  "document": {
+    "bodies": [
+      {
+        "body": 4,
+        "component": [
+          1
+        ],
+        "id": 39,
+        "name": "Flange.1"
+      },
+      {
+        "body": 4,
+        "component": [
+          2
+        ],
+        "id": 40,
+        "material": 7,
+        "mesh": 1,
+        "name": "Flange.2",
+        "size": 3.0
+      },
+      {
+        "body": 4,
+        "component": [
+          3,
+          1
+        ],
+        "id": 41,
+        "name": "Pump.1\\Screw.1"
+      },
+      {
+        "body": 4,
+        "component": [
+          4
+        ],
+        "id": 42,
+        "name": "Bracket.1",
+        "on": false
+      }
+    ],
+    "connections": [
+      {
+        "alike": 44,
+        "behaviour": "Bonded",
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 44,
+        "measured": {
+          "area": 5026.5,
+          "gap": [
+            0.0,
+            0.01
+          ]
+        },
+        "name": "Connection.1",
+        "origin": "Found",
+        "reason": "Flat faces lie on each other.",
+        "same_size": true,
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      },
+      {
+        "alike": 44,
+        "behaviour": "Sliding",
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 45,
+        "measured": {
+          "area": 5026.5,
+          "gap": [
+            0.0,
+            0.01
+          ]
+        },
+        "name": "Connection.2",
+        "on": false,
+        "origin": "Found",
+        "reason": "Flat faces lie on each other.",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      },
+      {
+        "behaviour": "Touching",
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 46,
+        "measured": {
+          "area": 5026.5,
+          "gap": [
+            0.0,
+            0.01
+          ]
+        },
+        "name": "Connection.3",
+        "origin": "Changed",
+        "reason": "Flat faces lie on each other.",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "start": "AsDrawn"
+      },
+      {
+        "behaviour": {
+          "Friction": 0.2
+        },
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 47,
+        "measured": {
+          "area": 5026.5,
+          "gap": [
+            0.0,
+            0.01
+          ]
+        },
+        "name": "Connection.4",
+        "origin": "Changed",
+        "reach": 0.05,
+        "reason": "Flat faces lie on each other.",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "start": {
+          "Gap": -0.02
+        }
+      },
+      {
+        "behaviour": "Rough",
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ],
+          "groups": [
+            43
+          ]
+        },
+        "id": 48,
+        "name": "Connection.5",
+        "origin": "User",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      },
+      {
+        "behaviour": {
+          "Bolt": {
+            "diameter": 9.0,
+            "engaged": 12.0,
+            "head": 16.0,
+            "preload": 25000.0,
+            "tightened": "Yield"
+          }
+        },
+        "bolt": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bearing": [
+            8.0,
+            9.1
+          ],
+          "clamped_length": 24.0,
+          "diameter": 10.0,
+          "fasteners": [
+            {
+              "body": 4,
+              "component": [
+                3,
+                1
+              ]
+            }
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            6.0
+          ]
+        },
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 49,
+        "name": "Connection.6",
+        "origin": "Changed",
+        "reason": "Flat faces lie on each other.",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      },
+      {
+        "behaviour": {
+          "Spring": {
+            "stiffness": [
+              100.0,
+              100.0,
+              5000.0
+            ],
+            "turning": [
+              0.0,
+              0.0,
+              12.5
+            ]
+          }
+        },
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 50,
+        "name": "Connection.7",
+        "origin": "User"
+      },
+      {
+        "behaviour": {
+          "Weld": {
+            "form": {
+              "Fillet": {
+                "throat": 4.0
+              }
+            },
+            "repeats": 2000000.0
+          }
+        },
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 51,
+        "line": [
+          {
+            "body": 4,
+            "component": [
+              2
+            ],
+            "face": {
+              "element": 3,
+              "feature": 6,
+              "role": "Side"
+            },
+            "label": "Pad.1\\Side.3"
+          }
+        ],
+        "name": "Connection.8",
+        "origin": "User",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      },
+      {
+        "behaviour": {
+          "Weld": {
+            "form": {
+              "Butt": {
+                "throat": 6.0
+              }
+            }
+          }
+        },
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 52,
+        "name": "Connection.9",
+        "origin": "User",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      },
+      {
+        "behaviour": {
+          "Weld": {
+            "form": {
+              "Spots": {
+                "diameter": 5.0,
+                "inset": 8.0,
+                "pitch": 25.0
+              }
+            }
+          }
+        },
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 53,
+        "name": "Connection.10",
+        "origin": "User",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      },
+      {
+        "behaviour": {
+          "Glued": {
+            "friction": 0.1,
+            "poisson": 0.35,
+            "strength": [
+              20.0,
+              20.0
+            ],
+            "thickness": 0.2,
+            "toughness": [
+              0.3,
+              1.0
+            ],
+            "young": 2000.0
+          }
+        },
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 54,
+        "name": "Connection.11",
+        "origin": "User",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      },
+      {
+        "behaviour": {
+          "Joint": {
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "motions": [
+              {
+                "Elastic": 2000.0
+              },
+              "Held",
+              "Held",
+              {
+                "Driven": 0.1
+              },
+              "Held",
+              "Held"
+            ]
+          }
+        },
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 55,
+        "name": "Connection.12",
+        "origin": "User",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      },
+      {
+        "behaviour": {
+          "Strut": {
+            "damping": 0.2,
+            "stiffness": 40.0,
+            "tension": 100.0
+          }
+        },
+        "first": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                1
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        },
+        "id": 56,
+        "name": "Connection.13",
+        "origin": "User",
+        "second": {
+          "faces": [
+            {
+              "body": 4,
+              "component": [
+                2
+              ],
+              "face": {
+                "element": 3,
+                "feature": 6,
+                "role": "Side"
+              },
+              "label": "Pad.1\\Side.3"
+            }
+          ]
+        }
+      }
+    ],
+    "counters": {
+      "Acceleration": 1,
+      "Bearing Load": 1,
+      "Clamp": 2,
+      "Connection": 13,
+      "Creep Life": 1,
+      "Displacement": 1,
+      "Distributed Force": 1,
+      "Elastic Support": 1,
+      "Energy": 3,
+      "Estimated Error": 1,
+      "Face Group": 1,
+      "Force and Moment": 1,
+      "Frequencies": 1,
+      "Largest Displacement": 4,
+      "Largest von Mises": 4,
+      "Liquid Pressure": 1,
+      "Load Combination": 1,
+      "Local Size": 2,
+      "Mass": 1,
+      "Natural Frequencies": 1,
+      "Pressure": 2,
+      "Rotation": 1,
+      "Safety Factor": 1,
+      "Static": 3,
+      "Surface Slider": 1,
+      "Temperature Change": 1,
+      "Tetrahedron Mesh": 1
+    },
+    "documents": [
+      {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "kind": "product",
+        "name": "Joint",
+        "path": "Joint.kproduct"
+      }
+    ],
+    "groups": [
+      {
+        "found": [
+          {
+            "body": 4,
+            "component": [
+              1
+            ],
+            "face": {
+              "element": 2,
+              "feature": 6,
+              "role": "Side"
+            },
+            "label": "Pad.1\\Side.2"
+          }
+        ],
+        "id": 43,
+        "name": "Face Group.1",
+        "picked": [
+          {
+            "body": 4,
+            "component": [
+              1
+            ],
+            "face": {
+              "element": 1,
+              "feature": 6,
+              "role": "Side"
+            },
+            "label": "Pad.1\\Side.1"
+          }
+        ],
+        "rule": "SameRadius"
+      }
+    ],
+    "materials": [
+      {
+        "id": 7,
+        "material": {
+          "color": [
+            158,
+            163,
+            170
+          ],
+          "data": {
+            "color": [
+              158,
+              163,
+              170
+            ],
+            "conductivity": {
+              "same": {
+                "data": {
+                  "constant": 50.0
+                },
+                "quality": "typical",
+                "source": "Typical value of the grade from public engineering references, rounded, room temperature; to be checked",
+                "unit": "W/(m.K)"
+              }
+            },
+            "density": {
+              "data": {
+                "constant": 7850.0
+              },
+              "quality": "typical",
+              "source": "Typical value of the grade from public engineering references, rounded, room temperature; to be checked",
+              "unit": "kg/m3"
+            },
+            "description": "General structural steel, strength as S235",
+            "elasticity": {
+              "isotropic": {
+                "poisson": {
+                  "data": {
+                    "constant": 0.3
+                  },
+                  "quality": "typical",
+                  "source": "Typical value of the grade from public engineering references, rounded, room temperature; to be checked",
+                  "unit": "1"
+                },
+                "young": {
+                  "data": {
+                    "constant": 210000.0
+                  },
+                  "quality": "typical",
+                  "source": "Typical value of the grade from public engineering references, rounded, room temperature; to be checked",
+                  "unit": "MPa"
+                }
+              }
+            },
+            "expansion": {
+              "alpha": {
+                "same": {
+                  "data": {
+                    "constant": 12.0
+                  },
+                  "quality": "typical",
+                  "source": "Typical value of the grade from public engineering references, rounded, room temperature; to be checked",
+                  "unit": "1e-6/K"
+                }
+              },
+              "kind": {
+                "mean": {
+                  "from": 293.15
+                }
+              }
+            },
+            "family": "Metal",
+            "friction": [
+              {
+                "partner": "Steel",
+                "sliding": {
+                  "data": {
+                    "constant": 0.57
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                },
+                "state": "dry",
+                "sticking": {
+                  "data": {
+                    "constant": 0.74
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                }
+              },
+              {
+                "partner": "Steel",
+                "sliding": {
+                  "data": {
+                    "constant": 0.09
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                },
+                "state": "greased"
+              },
+              {
+                "partner": "Cast iron",
+                "sliding": {
+                  "data": {
+                    "constant": 0.23
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                },
+                "state": "dry"
+              },
+              {
+                "partner": "Cast iron",
+                "sliding": {
+                  "data": {
+                    "constant": 0.133
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                },
+                "state": "greased",
+                "sticking": {
+                  "data": {
+                    "constant": 0.183
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                }
+              },
+              {
+                "partner": "Bronze",
+                "sliding": {
+                  "data": {
+                    "constant": 0.34
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                },
+                "state": "dry"
+              },
+              {
+                "partner": "Bronze",
+                "sliding": {
+                  "data": {
+                    "constant": 0.173
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                },
+                "state": "greased"
+              },
+              {
+                "partner": "Aluminium",
+                "sliding": {
+                  "data": {
+                    "constant": 0.47
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                },
+                "state": "dry",
+                "sticking": {
+                  "data": {
+                    "constant": 0.61
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                }
+              },
+              {
+                "partner": "Brass",
+                "sliding": {
+                  "data": {
+                    "constant": 0.44
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                },
+                "state": "dry",
+                "sticking": {
+                  "data": {
+                    "constant": 0.51
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                }
+              },
+              {
+                "partner": "Copper",
+                "sliding": {
+                  "data": {
+                    "constant": 0.36
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                },
+                "state": "dry",
+                "sticking": {
+                  "data": {
+                    "constant": 0.53
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                }
+              },
+              {
+                "partner": "PTFE",
+                "state": "dry",
+                "sticking": {
+                  "data": {
+                    "constant": 0.04
+                  },
+                  "note": "From old tests on clean surfaces; dirt, roughness, speed and coatings change it much",
+                  "quality": "typical",
+                  "source": "NASA RP-1228 (1990), table IV",
+                  "unit": "1"
+                }
+              }
+            ],
+            "group": "Structural steels",
+            "heat_capacity": {
+              "data": {
+                "constant": 460.0
+              },
+              "quality": "typical",
+              "source": "Typical value of the grade from public engineering references, rounded, room temperature; to be checked",
+              "unit": "J/(kg.K)"
+            },
+            "name": "Steel",
+            "tensile_strength": {
+              "data": {
+                "constant": 360.0
+              },
+              "note": "Smallest value: thickness up to 16 mm",
+              "quality": "typical",
+              "source": "Typical value of the grade from public engineering references, rounded, room temperature; to be checked",
+              "unit": "MPa"
+            },
+            "yield_strength": {
+              "data": {
+                "constant": 235.0
+              },
+              "note": "Smallest value: thickness up to 16 mm",
+              "quality": "typical",
+              "source": "Typical value of the grade from public engineering references, rounded, room temperature; to be checked",
+              "unit": "MPa"
+            }
+          },
+          "density": 7850.0,
+          "family": "Metal",
+          "name": "Steel",
+          "poisson_ratio": 0.3,
+          "thermal_expansion": 1.2e-05,
+          "yield_strength": 235.0,
+          "young_modulus": 210000.0
+        }
+      }
+    ],
+    "meshes": [
+      {
+        "body": 4,
+        "detail": {
+          "across": 2,
+          "growth": 1.3,
+          "min_size": 0.5,
+          "per_circle": 16
+        },
+        "id": 1,
+        "local_sizes": [
+          {
+            "id": 6,
+            "name": "Local Size.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 3,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.3"
+              }
+            ],
+            "what": {
+              "size": 2.0
+            }
+          },
+          {
+            "id": 20,
+            "name": "Local Size.2",
+            "supports": [
+              {
+                "body": 4,
+                "edge": [
+                  {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "Side"
+                  },
+                  {
+                    "element": 2,
+                    "feature": 6,
+                    "role": "Side"
+                  }
+                ],
+                "face": {
+                  "element": 1,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Edge.1"
+              }
+            ],
+            "what": {
+              "divisions": {
+                "count": 12,
+                "ratio": 3.0,
+                "short": "Start"
+              },
+              "size": 4.0
+            }
+          }
+        ],
+        "name": "Tetrahedron Mesh.1",
+        "order": "Parabolic",
+        "sag": 1.28,
+        "size": 8.0
+      }
+    ],
+    "name": "Bracket analysis",
+    "next_id": 58,
+    "studies": [
+      {
+        "id": 2,
+        "kind": "Static",
+        "loads": [
+          {
+            "groups": [
+              43
+            ],
+            "id": 18,
+            "name": "Pressure.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 4,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.4"
+              }
+            ],
+            "what": {
+              "Pressure": 0.5
+            }
+          }
+        ],
+        "material": 7,
+        "mesh": 1,
+        "name": "Static.1",
+        "number": 1,
+        "restraints": [
+          {
+            "id": 15,
+            "name": "Clamp.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 1,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.1"
+              },
+              {
+                "body": 4,
+                "face": {
+                  "element": 2,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.2"
+              }
+            ],
+            "what": "Clamp"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 3,
+            "name": "Largest Displacement.1",
+            "what": "MaxDisplacement"
+          },
+          {
+            "id": 4,
+            "name": "Largest von Mises.1",
+            "what": "MaxVonMises"
+          },
+          {
+            "id": 5,
+            "name": "Energy.1",
+            "what": "Energy"
+          }
+        ],
+        "solution": {
+          "bodies": [
+            {
+              "body": 39,
+              "nodes": [
+                0,
+                5310
+              ],
+              "skin": [
+                0,
+                2600
+              ]
+            }
+          ],
+          "elements": 2874,
+          "joints": [
+            {
+              "area": 0.0,
+              "at": [
+                40.0,
+                0.0,
+                12.0
+              ],
+              "connection": 49,
+              "demands": [
+                {
+                  "acting": 510.0,
+                  "allowed": 640.0,
+                  "of": "Stress",
+                  "what": "Stress under the loads"
+                }
+              ],
+              "force": [
+                0.0,
+                0.0,
+                25400.0
+              ],
+              "gap": 0.0,
+              "moment": [
+                1.5,
+                0.0,
+                0.0
+              ],
+              "pressure": 0.0,
+              "remarks": [
+                "Tightened with a torque wrench."
+              ],
+              "state": "Holding",
+              "tension": 25400.0
+            },
+            {
+              "area": 0.0,
+              "at": [
+                40.0,
+                0.0,
+                12.0
+              ],
+              "connection": 51,
+              "detail": {
+                "Weld": {
+                  "averaged_over": 12.0,
+                  "pieces": [
+                    {
+                      "at": [
+                        0.0,
+                        5.0,
+                        0.0
+                      ],
+                      "bending": 15.0,
+                      "force": [
+                        120.0,
+                        0.0,
+                        4.0
+                      ],
+                      "length": 10.0,
+                      "used": 0.4
+                    }
+                  ]
+                }
+              },
+              "force": [
+                0.0,
+                0.0,
+                25400.0
+              ],
+              "gap": 0.0,
+              "moment": [
+                1.5,
+                0.0,
+                0.0
+              ],
+              "pressure": 0.0,
+              "state": "Holding"
+            },
+            {
+              "area": 0.0,
+              "at": [
+                40.0,
+                0.0,
+                12.0
+              ],
+              "connection": 54,
+              "detail": {
+                "Glue": {
+                  "gone": 100.0,
+                  "holds": 900.0,
+                  "used": 0.9
+                }
+              },
+              "force": [
+                0.0,
+                0.0,
+                25400.0
+              ],
+              "gap": 0.0,
+              "moment": [
+                1.5,
+                0.0,
+                0.0
+              ],
+              "pressure": 0.0,
+              "state": "Holding"
+            },
+            {
+              "area": 0.0,
+              "at": [
+                40.0,
+                0.0,
+                12.0
+              ],
+              "connection": 55,
+              "detail": {
+                "Motion": {
+                  "axes": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "force": [
+                    5.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "motion": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.1,
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "force": [
+                0.0,
+                0.0,
+                25400.0
+              ],
+              "gap": 0.0,
+              "moment": [
+                1.5,
+                0.0,
+                0.0
+              ],
+              "pressure": 0.0,
+              "state": "Holding"
+            }
+          ],
+          "nodes": 5310,
+          "notes": [
+            "The bolt was computed as a beam."
+          ],
+          "stamp": "0f1e2d3c4b5a6978",
+          "values": {
+            "Static": {
+              "energy": 0.0451,
+              "max_displacement": 0.1234,
+              "max_displacement_at": [
+                60.0,
+                0.0,
+                8.0
+              ],
+              "max_von_mises": 45.5,
+              "max_von_mises_at": [
+                8.0,
+                25.0,
+                14.0
+              ],
+              "reaction": [
+                0.0,
+                0.0,
+                1150.0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 8,
+        "kind": "Static",
+        "loads": [
+          {
+            "id": 19,
+            "name": "Distributed Force.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 4,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.4"
+              }
+            ],
+            "what": {
+              "DistributedForce": [
+                0.0,
+                100.0,
+                -250.0
+              ]
+            }
+          }
+        ],
+        "material": 7,
+        "mesh": 1,
+        "name": "Static.2",
+        "number": 2,
+        "restraints": [
+          {
+            "id": 16,
+            "name": "Surface Slider.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 1,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.1"
+              },
+              {
+                "body": 4,
+                "face": {
+                  "element": 2,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.2"
+              }
+            ],
+            "what": "SurfaceSlider"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 9,
+            "name": "Largest Displacement.2",
+            "what": "MaxDisplacement"
+          },
+          {
+            "id": 10,
+            "name": "Largest von Mises.2",
+            "what": "MaxVonMises"
+          },
+          {
+            "id": 11,
+            "name": "Energy.2",
+            "what": "Energy"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "kind": {
+          "Frequency": {
+            "modes": 2
+          }
+        },
+        "mesh": 1,
+        "name": "Natural Frequencies.1",
+        "number": 3,
+        "restraints": [
+          {
+            "id": 17,
+            "name": "Clamp.2",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 1,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.1"
+              },
+              {
+                "body": 4,
+                "face": {
+                  "element": 2,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.2"
+              }
+            ],
+            "what": "Clamp"
+          }
+        ],
+        "sensors": [
+          {
+            "id": 13,
+            "name": "Frequencies.1",
+            "what": "Frequencies"
+          },
+          {
+            "id": 14,
+            "name": "Mass.1",
+            "what": "Mass"
+          }
+        ],
+        "solution": {
+          "elements": 2874,
+          "nodes": 5310,
+          "stamp": "8796a5b4c3d2e1f0",
+          "values": {
+            "Frequency": {
+              "mass": 0.4112,
+              "modes": [
+                {
+                  "frequency": 812.5,
+                  "participation": [
+                    0.01,
+                    0.0,
+                    0.44
+                  ]
+                },
+                {
+                  "frequency": 1430.25,
+                  "participation": [
+                    0.0,
+                    0.52,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 21,
+        "kind": "Static",
+        "loads": [
+          {
+            "id": 27,
+            "name": "Pressure.2",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 4,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.4"
+              }
+            ],
+            "what": {
+              "NormalForce": 1500.0
+            }
+          },
+          {
+            "id": 28,
+            "name": "Force and Moment.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 4,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.4"
+              }
+            ],
+            "what": {
+              "Remote": {
+                "at": [
+                  100.0,
+                  0.0,
+                  40.0
+                ],
+                "force": [
+                  0.0,
+                  0.0,
+                  -300.0
+                ],
+                "moment": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "id": 29,
+            "name": "Bearing Load.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 4,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.4"
+              }
+            ],
+            "what": {
+              "Bearing": [
+                800.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": 30,
+            "name": "Liquid Pressure.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 4,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.4"
+              }
+            ],
+            "what": {
+              "Liquid": {
+                "density": 1000.0,
+                "level": 60.0,
+                "up": [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          {
+            "id": 31,
+            "name": "Acceleration.1",
+            "supports": [],
+            "what": {
+              "Acceleration": [
+                0.0,
+                0.0,
+                -9.80665
+              ]
+            }
+          },
+          {
+            "id": 32,
+            "name": "Rotation.1",
+            "supports": [],
+            "what": {
+              "Rotation": {
+                "direction": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "point": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "speed": 3000.0,
+                "spin_up": 20.0
+              }
+            }
+          },
+          {
+            "id": 33,
+            "name": "Temperature Change.1",
+            "supports": [],
+            "what": {
+              "Temperature": 40.0
+            }
+          }
+        ],
+        "material": 7,
+        "mesh": 1,
+        "name": "Static.3",
+        "number": 4,
+        "refine": {
+          "passes": 4,
+          "target": 5.0
+        },
+        "restraints": [
+          {
+            "id": 25,
+            "name": "Displacement.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 1,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.1"
+              }
+            ],
+            "what": {
+              "Directions": {
+                "axes": "Face",
+                "values": [
+                  0.0,
+                  null,
+                  -0.5
+                ]
+              }
+            }
+          },
+          {
+            "id": 26,
+            "name": "Elastic Support.1",
+            "supports": [
+              {
+                "body": 4,
+                "face": {
+                  "element": 1,
+                  "feature": 6,
+                  "role": "Side"
+                },
+                "label": "Pad.1\\Side.1"
+              }
+            ],
+            "what": {
+              "Elastic": {
+                "across": 50.0,
+                "along": 10.0
+              }
+            }
+          }
+        ],
+        "sensors": [
+          {
+            "id": 22,
+            "name": "Largest Displacement.3",
+            "what": "MaxDisplacement"
+          },
+          {
+            "id": 23,
+            "name": "Largest von Mises.3",
+            "what": "MaxVonMises"
+          },
+          {
+            "id": 24,
+            "name": "Energy.3",
+            "what": "Energy"
+          },
+          {
+            "id": 34,
+            "name": "Safety Factor.1",
+            "what": "Safety"
+          },
+          {
+            "id": 35,
+            "name": "Estimated Error.1",
+            "what": "Error"
+          }
+        ],
+        "solution": {
+          "elements": 12770,
+          "nodes": 21044,
+          "stamp": "1122334455667788",
+          "values": {
+            "Static": {
+              "applied": [
+                800.0,
+                0.0,
+                -1804.5
+              ],
+              "energy": 0.75,
+              "error": 4.5,
+              "max_displacement": 0.052,
+              "max_displacement_at": [
+                60.0,
+                0.0,
+                8.0
+              ],
+              "max_von_mises": 71.25,
+              "max_von_mises_at": [
+                8.0,
+                25.0,
+                14.0
+              ],
+              "passes": [
+                {
+                  "elements": 2874,
+                  "error": 11.5,
+                  "max_displacement": 0.05,
+                  "max_von_mises": 60.5
+                },
+                {
+                  "elements": 12770,
+                  "error": 4.5,
+                  "max_displacement": 0.052,
+                  "max_von_mises": 71.25
+                }
+              ],
+              "reaction": [
+                -800.0,
+                0.0,
+                1804.5
+              ],
+              "reactions": [
+                {
+                  "at": [
+                    4.0,
+                    25.0,
+                    40.0
+                  ],
+                  "force": [
+                    -800.0,
+                    0.0,
+                    1804.5
+                  ],
+                  "item": 25,
+                  "moment": [
+                    2.5,
+                    -30.0,
+                    0.25
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 36,
+        "inputs": [
+          {
+            "factor": 1.5,
+            "from": 2,
+            "what": "solution"
+          },
+          {
+            "factor": -1.0,
+            "from": 8,
+            "what": "solution"
+          }
+        ],
+        "kind": "Combined",
+        "material": 7,
+        "mesh": 1,
+        "name": "Load Combination.1",
+        "number": 5,
+        "sensors": [
+          {
+            "id": 37,
+            "name": "Largest Displacement.4",
+            "what": "MaxDisplacement"
+          },
+          {
+            "id": 38,
+            "name": "Largest von Mises.4",
+            "what": "MaxVonMises"
+          }
+        ],
+        "solution": {
+          "elements": 2874,
+          "nodes": 5310,
+          "stamp": "8877665544332211",
+          "values": {
+            "Static": {
+              "max_displacement": 0.2,
+              "max_displacement_at": [
+                60.0,
+                0.0,
+                8.0
+              ],
+              "max_von_mises": 66.0,
+              "max_von_mises_at": [
+                8.0,
+                25.0,
+                14.0
+              ],
+              "reaction": [
+                0.0,
+                -100.0,
+                1475.0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "courses": {
+          "loads": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              1.0
+            ],
+            [
+              8.0,
+              1.0
+            ]
+          ]
+        },
+        "id": 57,
+        "inputs": [
+          {
+            "from": 2,
+            "what": "solution"
+          }
+        ],
+        "kind": {
+          "Form": {
+            "form": "creep_life",
+            "settings": {
+              "corner_creep": 0.3,
+              "corner_cycles": 0.3,
+              "cycles": "none",
+              "errors": 1.65,
+              "heat": "even",
+              "hours": 1000.0,
+              "loads": "table",
+              "principal": 0.0,
+              "stops": true,
+              "strain": 1.0,
+              "temperature": 873.15,
+              "together": "sum",
+              "wanted": 1.0
+            }
+          }
+        },
+        "mesh": 1,
+        "name": "Creep Life.1",
+        "number": 6
+      }
+    ],
+    "temperature": 150.0
+  },
+  "format": "kanalysis",
+  "id": "2f7c1d0a-93be-4b52-8f3e-5a0c64d1e7ba",
+  "modified": "2026-12-26T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

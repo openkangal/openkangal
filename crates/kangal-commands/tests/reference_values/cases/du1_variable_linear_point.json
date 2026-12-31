@@ -1,0 +1,62 @@
+{
+  "description": "DU1: the same edge, linear variation, 3 at the bottom, 8 at the top and 4 imposed at mid-height.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              60,
+              40
+            ],
+            [
+              0,
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 20
+    },
+    {
+      "op": "variable_fillet",
+      "edge": [
+        60,
+        0,
+        10
+      ],
+      "radii": [
+        3,
+        8
+      ],
+      "points": [
+        [
+          60,
+          0,
+          10,
+          4
+        ]
+      ],
+      "law": "linear"
+    }
+  ],
+  "expected_mismatch": {
+    "CO-15": [
+      "volume",
+      "area"
+    ]
+  }
+}

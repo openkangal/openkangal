@@ -1,0 +1,48 @@
+{
+  "area": 2925.66370614359,
+  "case": "k10_pocket_on_pad_bottom",
+  "cog": [
+    -1.20182760530657e-17,
+    -1.10937932797529e-17,
+    5.12262520505129
+  ],
+  "counts": {
+    "edges": 14,
+    "faces": 8,
+    "vertices": 8
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Sketch.2",
+      "op": "sketch",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Pocket.1",
+      "op": "pocket",
+      "status": "ok",
+      "step": 3
+    }
+  ],
+  "measured": "2026-12-10",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 7685.84073464102
+}

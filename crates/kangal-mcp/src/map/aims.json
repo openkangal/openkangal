@@ -1,0 +1,1067 @@
+{
+ "about": "The map for assistants: every aim, what it can do and which commands belong to it (docs/design/ability-map.md). Read by the program and by tools/guide.py. A pattern is a command, a beginning with *, or group: and the beginning of a ribbon group; a whole id counts before a beginning, a long beginning before a short one, both before a group.",
+ "aims": [
+  {
+   "key": "sketch",
+   "title": "Sketch",
+   "line": "profiles from lines, arcs, splines and text, held by dimensions and constraints",
+   "words": "profile outline 2D line circle rectangle constraint dimension degrees of freedom",
+   "chapter": "sketcher",
+   "when": [
+    "none",
+    "part",
+    "solid"
+   ],
+   "begin": "In a part: run_command sketch, then click a plane or a flat face. Finish with exit_sketch.",
+   "commands": [
+    "group:Sketcher ",
+    "profile_*",
+    "sketch",
+    "sketch_*",
+    "positioned_sketch",
+    "exit_sketch",
+    "change_sketch_support",
+    "analyse_sketch",
+    "cut_part_by_sketch",
+    "pale_part_in_sketch",
+    "hide_part_in_sketch",
+    "tidy_dimensions",
+    "show_geometrical",
+    "show_dimensional"
+   ],
+   "recipes": [
+    "sketch-and-pad"
+   ],
+   "limits": [
+    "A sketch lies on a plane or a flat face; a curved face needs a plane that touches it."
+   ],
+   "next": [
+    "part",
+    "sheet_metal",
+    "surface",
+    "sizes"
+   ],
+   "sets": [
+    "sketch"
+   ]
+  },
+  {
+   "key": "part",
+   "title": "Draw a part",
+   "line": "solids: pad, pocket, hole, shaft, rib, fillet, shell, pattern, booleans, wheels",
+   "words": "model solid 3D block plate bracket flange housing extrude revolve hole thread fillet chamfer shell loft sweep turbine blade",
+   "chapter": "solids",
+   "when": [
+    "none",
+    "part",
+    "solid"
+   ],
+   "begin": "new_document, then a sketch, then a feature on it. Main shape first, holes and fillets last.",
+   "commands": [
+    "group:Part Design ",
+    "bladed_wheel",
+    "explode_pattern",
+    "update*",
+    "compute_again",
+    "define_in_work_object",
+    "reorder",
+    "deactivate",
+    "activate",
+    "replace",
+    "mend_picks",
+    "feature_net",
+    "feature_times"
+   ],
+   "recipes": [
+    "sketch-and-pad",
+    "holes-on-a-circle-fillet-material",
+    "reading-an-error-refused-on-purpose"
+   ],
+   "limits": [
+    "A shape that cannot be made is refused with a reason; no broken solid is left."
+   ],
+   "next": [
+    "measure",
+    "drawing",
+    "strength",
+    "manufacture",
+    "assembly",
+    "sizes"
+   ],
+   "sets": []
+  },
+  {
+   "key": "measure",
+   "title": "Measure",
+   "line": "distances, angles, mass, inertia, bill of a part, comparison of two shapes",
+   "words": "weight mass volume centre of gravity inertia distance thickness compare difference",
+   "chapter": "solids",
+   "when": [
+    "solid",
+    "product"
+   ],
+   "begin": "Give the part its material first (apply_material): mass and inertia follow it. find_subs measures single faces and edges.",
+   "commands": [
+    "measure_*",
+    "compare_shapes",
+    "part_bill",
+    "material_from_test"
+   ],
+   "recipes": [],
+   "limits": [
+    "Without a material a density of 1000 kg/m3 is taken."
+   ],
+   "next": [
+    "part",
+    "drawing",
+    "strength"
+   ],
+   "sets": [
+    "select"
+   ]
+  },
+  {
+   "key": "surface",
+   "title": "Surfaces",
+   "line": "free-form skins and curves in space: sweep, blend, fill, trim, control points",
+   "words": "free form styling hull wing aerofoil curve spline helix loft skin class A shape",
+   "chapter": "surfaces",
+   "when": [
+    "none",
+    "part",
+    "solid"
+   ],
+   "begin": "In a part: draw the curves (sketches or gsd_spline), make the surface, join it, then thicken it (pd_thick_surface) or close it (pd_close_surface).",
+   "commands": [
+    "gsd_*",
+    "ff_*",
+    "view_zebra",
+    "view_curvature_comb",
+    "insert_geometrical_set"
+   ],
+   "recipes": [
+    "a-surface-made-thick"
+   ],
+   "limits": [
+    "A surface has no volume: it becomes a body by thickening or closing."
+   ],
+   "next": [
+    "part",
+    "composite",
+    "manufacture"
+   ],
+   "sets": []
+  },
+  {
+   "key": "sheet_metal",
+   "title": "Sheet metal",
+   "line": "walls, flanges, cutouts, the unfolded blank as DXF",
+   "words": "bend bracket box cover laser cutting plate flange K factor unfold flat pattern",
+   "chapter": "sheet-metal",
+   "when": [
+    "none",
+    "part"
+   ],
+   "begin": "In a part: sm_parameters first (thickness, bend radius), then a sketch and sm_wall.",
+   "commands": [
+    "sm_*"
+   ],
+   "recipes": [
+    "sheet-metal-bracket"
+   ],
+   "limits": [
+    "Openings are made with sm_cutout, repeated with the patterns and part_mirror, corners with sm_corners. Of other tools only what goes square through a wall is in the flat pattern; no sheet feature can follow them.",
+    "Flat sizes follow the DIN rule until the shop has measured bends (make_shop, f_make_which) and the part takes them (sm_parameters, f_sm_table); a hem pressed shut has no length before that."
+   ],
+   "next": [
+    "manufacture",
+    "drawing",
+    "strength"
+   ],
+   "sets": []
+  },
+  {
+   "key": "composite",
+   "title": "Composites",
+   "line": "plies on a surface, laminates, ply book, cutting patterns",
+   "words": "carbon fibre laminate layup ply prepreg drape layered skin shell sandwich",
+   "chapter": "composites",
+   "when": [
+    "part"
+   ],
+   "begin": "In a part with a surface: cmp_layup, choose the surface and the direction of 0 degrees, write the laminate, for example [45/-45/0/90]s.",
+   "commands": [
+    "cmp_*"
+   ],
+   "recipes": [],
+   "limits": [
+    "Cloth on strongly curved surfaces shears: the ply book shows where.",
+    "Whether it holds: a study Thin Part (new_analysis, ana_case_thin_part) with Walls are of: The plies of its Layup. guide/composites has the steps."
+   ],
+   "next": [
+    "surface",
+    "strength"
+   ],
+   "sets": []
+  },
+  {
+   "key": "lattice",
+   "title": "Lattices and textures",
+   "line": "bodies filled with gyroids or struts, hollowed, patterned skins",
+   "words": "gyroid TPMS infill foam voronoi honeycomb knurl relief light weight additive printing",
+   "chapter": "generative-texture",
+   "when": [
+    "solid"
+   ],
+   "begin": "In a part with a body: gt_tpms_fill, gt_lattice_fill or gt_surface_texture; gt_convert_mesh makes the triangles for a printer.",
+   "commands": [
+    "gt_*"
+   ],
+   "recipes": [
+    "a-block-filled-with-a-gyroid"
+   ],
+   "limits": [
+    "Such a body is a field, not faces: convert it before export."
+   ],
+   "next": [
+    "manufacture",
+    "files",
+    "blocks"
+   ],
+   "sets": []
+  },
+  {
+   "key": "blocks",
+   "title": "Shapes by blocks",
+   "line": "a graph of blocks that makes curves, points, bodies and textures by rule",
+   "words": "parametric visual programming nodes script pattern repeat generative algorithm",
+   "chapter": "artisan",
+   "when": [
+    "none",
+    "part",
+    "solid"
+   ],
+   "begin": "artisan_create in a part, then artisan_edit adds blocks and wires; artisan_read lists all blocks. ready_graphs opens a finished one.",
+   "commands": [
+    "ab_*",
+    "artisan_*"
+   ],
+   "recipes": [
+    "artisan-graph"
+   ],
+   "limits": [
+    "The graph remakes its shape whenever a number changes."
+   ],
+   "next": [
+    "lattice",
+    "sizes",
+    "best_size"
+   ],
+   "sets": [
+    "graphs",
+    "parameters"
+   ]
+  },
+  {
+   "key": "sizes",
+   "title": "Parameters",
+   "line": "named numbers, formulas, design tables, rules and checks that drive a part",
+   "words": "parametric variant table configuration equation family size change dimension",
+   "chapter": "parameters",
+   "when": [
+    "part",
+    "solid",
+    "product"
+   ],
+   "begin": "add_parameter, set_formula and set_parameter do it without a dialog; list_parameters names every number of the document.",
+   "commands": [
+    "know_*",
+    "formula",
+    "document_units"
+   ],
+   "recipes": [
+    "a-bore-driven-by-a-parameter"
+   ],
+   "limits": [
+    "A formula takes units: 5mm, 30deg; a bare number is mm or degrees."
+   ],
+   "next": [
+    "best_size",
+    "part",
+    "blocks",
+    "automate"
+   ],
+   "sets": [
+    "parameters"
+   ]
+  },
+  {
+   "key": "assembly",
+   "title": "Assembly",
+   "line": "parts put together with constraints, clash check, sections, bill of material",
+   "words": "product components mate constraint contact clash collide collision overlap interference fit together explode bom",
+   "chapter": "assembly",
+   "when": [
+    "none",
+    "product"
+   ],
+   "begin": "new_document with kind product, then insert_components with saved files. Fix one part (asm_fix), then constrain the others.",
+   "commands": [
+    "asm_*",
+    "compass_*",
+    "new_product"
+   ],
+   "recipes": [
+    "assembly-with-constraints"
+   ],
+   "limits": [
+    "Names of faces hold the instance: click_sub with feature flange.1."
+   ],
+   "next": [
+    "motion",
+    "standard_part",
+    "drawing",
+    "strength"
+   ],
+   "sets": [
+    "assembly"
+   ]
+  },
+  {
+   "key": "motion",
+   "title": "Mechanisms",
+   "line": "joints, drives, simulation, graphs of speed, traces and swept volumes",
+   "words": "kinematics joint hinge gear slider crank simulate movement",
+   "chapter": "assembly",
+   "when": [
+    "product"
+   ],
+   "begin": "In a product: kin_mechanism, the joints between two parts each, one fixed part (kin_fixed), then kin_simulation.",
+   "commands": [
+    "kin_*"
+   ],
+   "recipes": [],
+   "limits": [
+    "It moves the parts without forces; for forces take the study Mechanism (aim vibration)."
+   ],
+   "next": [
+    "assembly",
+    "vibration"
+   ],
+   "sets": [
+    "assembly"
+   ]
+  },
+  {
+   "key": "standard_part",
+   "title": "Standard parts and materials",
+   "line": "screws, nuts, bearings, keys, seals, profiles by size; frames of profiles; the material library",
+   "words": "bolt screw nut washer bearing ISO DIN frame weldment beam tube steel aluminium material density norm catalogue",
+   "chapter": "standard-parts",
+   "when": [
+    "solid",
+    "product"
+   ],
+   "begin": "asm_standard_parts in a product, standard_part in a part: search by size, click the hole. bar_frame puts a profile on every line of a sketch, make_saw_list lists the bars. apply_material gives a part its material.",
+   "commands": [
+    "standard_part",
+    "bar_frame",
+    "asm_standard_parts",
+    "apply_material",
+    "material_new",
+    "materials"
+   ],
+   "recipes": [
+    "a-screw-from-the-library",
+    "holes-on-a-circle-fillet-material"
+   ],
+   "limits": [
+    "A part keeps the copy of its material: apply it again after the library changed."
+   ],
+   "next": [
+    "assembly",
+    "strength",
+    "drawing"
+   ],
+   "sets": []
+  },
+  {
+   "key": "drawing",
+   "title": "Drawing",
+   "line": "sheets with views, sections, dimensions, tolerances, tables; PDF and DXF",
+   "words": "2D sheet blueprint workshop paper views section dimension tolerance GD&T weld title block",
+   "chapter": "drawings",
+   "when": [
+    "solid",
+    "product",
+    "drawing"
+   ],
+   "begin": "With the part in front: new_drawing, then drw_front_view and the other views, then dimensions. render shows the sheet.",
+   "commands": [
+    "drw_*",
+    "drawing_*",
+    "export_drawings",
+    "new_drawing"
+   ],
+   "recipes": [
+    "drawing-with-dimensions",
+    "export"
+   ],
+   "limits": [
+    "Dimensions come from sketches and features; what no feature has is added with drw_dimension."
+   ],
+   "next": [
+    "files",
+    "measure"
+   ],
+   "sets": []
+  },
+  {
+   "key": "strength",
+   "title": "Strength",
+   "line": "will it hold: stress, bending, yielding, buckling, impact, burst, bolts and welds, piles, wet ground",
+   "words": "composite layered shell skin failure FEM finite element stress load force deflection safety factor break bend von Mises pressure holds analysis simulation swelling pipe",
+   "chapter": "analysis",
+   "when": [
+    "solid",
+    "product",
+    "analysis"
+   ],
+   "begin": "With the part in front: new_analysis; study_map_edit adds a study and connects geometry, material and mesh; then restraints, loads, ana_compute.",
+   "commands": [
+    "group:Analysis ",
+    "new_analysis",
+    "ana_case_static",
+    "ana_case_nonlinear",
+    "ana_load_steps",
+    "ana_contact_check",
+    "ana_case_nonlinear_motion",
+    "ana_case_drop",
+    "ana_case_impact",
+    "ana_case_containment",
+    "ana_case_thin_blow",
+    "ana_case_combined", "ana_case_worst", "ana_case_load_scatter",
+    "ana_case_buckling",
+    "ana_case_wheel_strength",
+    "ana_case_thin_part",
+    "ana_case_frame",
+    "ana_ground",
+    "ana_case_settling",
+    "ana_case_moisture",
+    "group:Analysis › SETTLING GROUND",
+    "group:Analysis › MOISTURE",
+    "ana_case_winding",
+    "ana_case_curing",
+    "ana_case_cured_corner",
+    "ana_case_burst",
+    "ana_case_board_pressed",
+    "ana_case_floating",
+    "group:Analysis › FLOATING",
+    "ana_case_running_gap"
+   ],
+   "recipes": [
+    "static-study-with-a-mesh-check"
+   ],
+   "limits": [
+    "Static takes small motions and a material that does not yield; Nonlinear Static does not.",
+    "A stress that rises with every finer mesh is a sharp corner or a support, no result."
+   ],
+   "next": [
+    "life",
+    "vibration",
+    "best_size",
+    "shape"
+   ],
+   "sets": [
+    "analysis"
+   ]
+  },
+  {
+   "key": "vibration",
+   "title": "Vibration and rotation",
+   "line": "natural frequencies, shaking, shocks, rotors, bladed wheels, forces in mechanisms",
+   "words": "modal resonance eigenfrequency critical speed imbalance dynamic bearing gear drive torque superelement substructure flexible body housing",
+   "chapter": "analysis",
+   "when": [
+    "solid",
+    "product",
+    "analysis"
+   ],
+   "begin": "As strength: new_analysis, add the study to the map, connect it, hold the part, ana_compute.",
+   "commands": [
+    "ana_case_frequency",
+    "ana_case_harmonic",
+    "ana_case_random",
+    "ana_case_shock",
+    "ana_case_motion",
+    "ana_case_rotor",
+    "ana_case_unbalance",
+    "ana_case_squeal",
+    "group:Analysis › SQUEAL",
+    "ana_case_bladed_wheel",
+    "ana_case_wheel_response",
+    "ana_case_uneven_shaft",
+    "ana_case_mechanism",
+    "ana_case_condensed",
+    "ana_case_blocks",
+    "ana_case_vehicle",
+    "ana_case_rolling",
+    "ana_case_plain_bearing",
+    "ana_case_board_shaken",
+    "group:Analysis › ROTOR",
+    "group:Analysis › UNBALANCE",
+    "group:Analysis › CONDENSED PART",
+    "group:Analysis › BLADED WHEEL",
+    "group:Analysis › WHEEL RESPONSE",
+    "group:Analysis › MECHANISM",
+    "group:Analysis › Blocks",
+    "group:Analysis › BEARINGS"
+   ],
+   "recipes": [
+    "natural-frequencies"
+   ],
+   "limits": [
+    "A frequency says where it rings, not how far it swings: Harmonic Response tells that."
+   ],
+   "next": [
+    "strength",
+    "sound",
+    "life"
+   ],
+   "sets": [
+    "analysis"
+   ]
+  },
+  {
+   "key": "life",
+   "title": "Life and cracks",
+   "line": "fatigue, weld fatigue, crack growth, creep: how long it lasts",
+   "words": "fatigue cycles S-N durability fracture toughness creep lifetime",
+   "chapter": "analysis",
+   "when": [
+    "analysis"
+   ],
+   "begin": "Compute a static study first; the life study takes its stresses over a wire of the study map.",
+   "commands": [
+    "ana_case_fatigue",
+    "ana_case_weld_fatigue", "ana_case_random_life",
+    "ana_case_crack",
+    "ana_case_crack_growth",
+    "ana_case_creep_life",
+    "group:Analysis › CRACKS",
+    "group:Analysis › Weld Toes"
+   ],
+   "recipes": [],
+   "limits": [
+    "The material needs fatigue, crack or creep values; materials says which it has."
+   ],
+   "next": [
+    "strength",
+    "vibration"
+   ],
+   "sets": [
+    "analysis"
+   ]
+  },
+  {
+   "key": "flow_heat",
+   "title": "Flow and heat",
+   "line": "temperatures, cooling, flow through and around, pipe networks, flames, blades, sloshing tanks, cavitation",
+   "words": "CFD thermal temperature hot warm cooling convection radiation fluid air water pressure drop drag lift pump fan compressor turbine combustion battery cell pack grain powder splash",
+   "chapter": "analysis",
+   "when": [
+    "solid",
+    "product",
+    "analysis"
+   ],
+   "begin": "As strength: new_analysis and a study of the map; walls, inlets and heat sources take the place of loads.",
+   "commands": [
+    "ana_case_heat",
+    "ana_case_heat_time",
+    "ana_case_fast_warmth", "ana_case_fast_field",
+    "ana_case_who_warms_whom",
+    "ana_case_flow_through",
+    "ana_case_flow_around",
+    "ana_case_flow_structure",
+    "ana_case_network",
+    "ana_case_flame",
+    "ana_case_cylinder",
+    "ana_case_coated",
+    "ana_case_gas_cell",
+    "ana_case_passage",
+    "ana_case_bulk_flow",
+    "ana_case_splashing",
+    "ana_case_free_surface",
+    "ana_case_cavitation",
+    "ana_case_board",
+    "ana_case_battery_pack",
+    "ana_case_battery_safety",
+    "ana_case_cell_layers",
+    "ana_case_cell_ageing",
+    "group:Analysis › HEAT",
+    "group:Analysis › FLOW",
+    "group:Analysis › Battery",
+    "group:Analysis › Flow Network",
+    "group:Analysis › BLADE PASSAGE",
+    "group:Analysis › BULK FLOW",
+    "group:Analysis › SPLASHING",
+    "group:Analysis › FREE SURFACE",
+    "group:Analysis › Circuit board"
+   ],
+   "recipes": [
+    "steady-heat"
+   ],
+   "limits": [
+    "A wall thinner than the cells of a flow can leak: take cells no larger than the thinnest wall."
+   ],
+   "next": [
+    "strength",
+    "sound",
+    "best_size"
+   ],
+   "sets": [
+    "analysis"
+   ]
+  },
+  {
+   "key": "sound",
+   "title": "Sound",
+   "line": "resonances of rooms, silencers, noise of parts, fans and pipes",
+   "words": "acoustic noise loud decibel muffler silencer resonance loudness heard hear",
+   "chapter": "analysis",
+   "when": [
+    "solid",
+    "analysis"
+   ],
+   "begin": "As strength: new_analysis and a study of the map. Sent Sound takes the motion of a harmonic study.",
+   "commands": [
+    "ana_case_room_modes",
+    "ana_case_room_sound",
+    "ana_case_sent_sound",
+    "ana_case_filled_part",
+    "ana_case_flow_noise",
+    "ana_case_judged_sound",
+    "ana_case_sound_on_body",
+    "ana_case_sound_through",
+    "group:Analysis › SOUND",
+    "group:Analysis › SOUND IN A SPACE",
+    "group:Analysis › SOUND SENT OUT",
+    "ana_sound_file"
+   ],
+   "recipes": [],
+   "limits": [
+    "Flow Noise is an estimate by formulas, not a computed sound field.",
+    "Sound Through a Panel holds for endless flat panels, not for the shape of the part."
+   ],
+   "next": [
+    "vibration",
+    "flow_heat"
+   ],
+   "sets": [
+    "analysis"
+   ]
+  },
+  {
+   "key": "electric",
+   "title": "Fields and light",
+   "line": "electric and magnetic fields, waves, antennas; lenses and lamps",
+   "words": "electromagnetic capacitance inductance motor generator machine torque coil magnet microwave filter coupler touchstone optics lens lamp illumination daylight glare room lux mirror prism grating coating fibre piezo ceramic actuator ultrasonic magnetostriction conductor",
+   "chapter": "analysis",
+   "when": [
+    "solid",
+    "product",
+    "analysis"
+   ],
+   "begin": "As strength: new_analysis and a study of the map; voltages, coils, ports or lamps take the place of loads.",
+   "commands": [
+    "ana_case_electric",
+    "ana_case_magnetic",
+    "ana_case_alternating",
+    "ana_case_moving_field",
+    "ana_case_machine",
+    "ana_case_piezo",
+    "ana_iron_stretch",
+    "ana_case_cage",
+    "ana_case_resonator",
+    "ana_case_wave_ports",
+    "ana_case_antenna",
+    "ana_case_antenna_on_body",
+    "ana_case_wave_body",
+    "ana_case_wave_pattern",
+    "ana_case_conductors",
+    "ana_case_wave_pulse",
+    "ana_case_cables",
+    "ana_join_conductors",
+    "ana_line",
+    "ana_filter",
+    "ana_line_filter",
+    "ana_network",
+    "ana_case_light_path",
+    "ana_case_lighting",
+    "ana_case_light_bent",
+    "ana_case_light_layers",
+    "ana_case_light_guide",
+    "ana_case_light_grating",
+    "group:Analysis › ELECTRIC FIELD",
+    "group:Analysis › Magnetic field",
+    "group:Analysis › Alternating field",
+    "group:Analysis › Moving field",
+    "group:Analysis › Electric machine",
+    "group:Analysis › Waves",
+    "group:Analysis › Wave ports",
+    "group:Analysis › Conductors",
+    "group:Analysis › PIEZO PART",
+    "group:Analysis › LENS",
+    "group:Analysis › LAMPS",
+    "group:Analysis › BENT PATH",
+    "group:Analysis › LAYERS"
+   ],
+   "recipes": [],
+   "limits": [
+    "There is no circuit or board layout."
+   ],
+   "next": [
+    "flow_heat",
+    "strength"
+   ],
+   "sets": [
+    "analysis"
+   ]
+  },
+  {
+   "key": "shape",
+   "title": "Shape by computing",
+   "line": "where material must be: optimised shape, sensitivity, result to part",
+   "words": "topology optimisation lightweight remove material sensitivity gradient lattice stiffness honeycomb core homogenise",
+   "chapter": "analysis",
+   "when": [
+    "analysis"
+   ],
+   "begin": "From a computed static study: add Optimise Shape to the map and connect it; ana_shape_to_part makes a body of the result.",
+   "commands": [
+    "ana_case_shape",
+    "ana_case_heat_path",
+    "ana_case_adjoint",
+    "ana_case_weigh",
+    "ana_case_even",
+    "ana_case_improve",
+    "group:Analysis › SHAPE",
+    "group:Analysis › Moving Faces",
+    "ana_shape_to_part",
+    "ana_lattice_from_result",
+    "ana_case_cell",
+    "ana_case_mixture",
+    "group:Analysis › FIBRES IN RESIN",
+    "ana_cell_material"
+   ],
+   "recipes": [],
+   "limits": [
+    "The result is a proposal: draw it as a clean part and compute that."
+   ],
+   "next": [
+    "best_size",
+    "strength",
+    "lattice"
+   ],
+   "sets": [
+    "analysis"
+   ]
+  },
+  {
+   "key": "best_size",
+   "title": "Find the best size",
+   "line": "a loop that changes dimensions and keeps the best design within limits",
+   "words": "optimise minimum weight design loop parameter study variation search goal requirement trade-off",
+   "chapter": "design-graph",
+   "when": [
+    "analysis",
+    "graph"
+   ],
+   "begin": "Save the part and its computed analysis, then new_design_graph; graph_edit adds variable, results, requirement and search; run_command graph_run.",
+   "commands": [
+    "graph_*",
+    "new_design_graph"
+   ],
+   "recipes": [
+    "design-loop"
+   ],
+   "limits": [
+    "Compute the study once by hand first; each round costs a whole computation.",
+    "The part changes only with graph_apply.",
+    "For a plain table of a few values ana_vary (aim strength) is enough."
+   ],
+   "next": [
+    "strength",
+    "sizes",
+    "shape"
+   ],
+   "sets": [
+    "graphs",
+    "analysis"
+   ]
+  },
+  {
+   "key": "process",
+   "title": "Forming, moulding and printing computed",
+   "line": "deep drawing, blank size, filling of moulds, warping of printed parts",
+   "words": "injection moulding filling gate weld line stamping deep drawing springback additive warpage residual stress extrusion die screw melt viscosity rheology thermoforming blow moulding fibre spinning",
+   "chapter": "analysis",
+   "when": [
+    "solid",
+    "analysis"
+   ],
+   "begin": "As strength: new_analysis and a study of the map; blank, punch and die, the gate of the mould or the build plate take the place of loads.",
+   "commands": [
+    "ana_case_forming",
+    "ana_case_blank",
+    "ana_case_moulding",
+    "ana_case_gate_search",
+    "ana_case_dies",
+    "ana_case_blown_sheet",
+    "ana_case_printing",
+    "ana_case_melting",
+    "group:Analysis › MOULDING",
+    "group:Analysis › PLASTICS BY FORMULA",
+    "group:Analysis › GATE SEARCH",
+    "group:Analysis › SHEET FORMING",
+    "group:Analysis › BLANK ESTIMATE",
+    "group:Analysis › PRINTING",
+    "ana_against_warp",
+    "ana_test_strip"
+   ],
+   "recipes": [],
+   "limits": [
+    "Tools of a drawing are rigid.",
+    "Dies, screws, threads and blown sheets are by formula: swelling behind a die and melts that remember their stretching are left out.",
+    "Filling is for thin walls; runners and the direction of fibres are left out."
+   ],
+   "next": [
+    "manufacture",
+    "sheet_metal"
+   ],
+   "sets": [
+    "analysis"
+   ]
+  },
+  {
+   "key": "manufacture",
+   "title": "Manufacturing check",
+   "line": "can it be milled, printed, bent or moulded, how long and for how much",
+   "words": "machining milling turning 3D printing casting moulding cost price overhang draft undercut tube pipe bending nesting sheet stock CNC G-code tool path drilling pocket contour",
+   "chapter": "manufacturing",
+   "when": [
+    "solid"
+   ],
+   "begin": "With the part in front and a material given: make_check compares all ways; the single checks name the faces; make_nest lays flat parts on sheets of stock, make_bend_table says how to bend them, make_sheet_files writes a cut file for each; mould_halves makes the cavity and the core; make_drill_program, make_mill_program and, over curved faces, make_form_program write a program for a milling machine, make_turning_program one for a lathe, to be run in air first, and make_path_list tells which of those kept with the part are out of date and make_joined_program writes several of them as one program; make_touch_program lets the machine find a hole, an edge or a corner itself; make_follow_program reads a finished milling program back from its file and tells where tool or holder meet table, clamps or raw piece; make_way_up, make_supports and make_plate get a part ready for a printer; mould_holes drills the water and the ejector pins of a mould, make_mould_numbers gives their sizes.",
+   "commands": [
+    "make_*",
+    "mould_halves",
+    "mould_holes"
+   ],
+   "recipes": [
+    "how-can-it-be-made"
+   ],
+   "limits": [
+    "Times and costs are rough and rest on the shop values (make_shop)."
+   ],
+   "next": [
+    "part",
+    "sheet_metal",
+    "drawing",
+    "files"
+   ],
+   "sets": []
+  },
+  {
+   "key": "files",
+   "title": "Files and exchange",
+   "line": "open, save, STEP, IGES, STL, OBJ, 3MF, DXF; templates; recovery",
+   "words": "import export convert read write CAD format mesh",
+   "chapter": "files",
+   "when": [
+    "none",
+    "part",
+    "solid",
+    "product",
+    "drawing",
+    "analysis",
+    "graph"
+   ],
+   "begin": "open_file, save_file and export_file take a path; the ending chooses the format. A solid that was read has no features: found_features makes some of it again.",
+   "commands": [
+    "new",
+    "new_from",
+    "open",
+    "save*",
+    "close",
+    "import",
+    "open_parts",
+    "export",
+    "mesh_import",
+    "replace_solid",
+    "send_to_directory",
+    "desk",
+    "links",
+    "template_*",
+    "exit",
+    "report_problem",
+    "view_picture",
+    "picture_size",
+    "outline_dxf"
+   ],
+   "recipes": [
+    "export"
+   ],
+   "limits": [
+    "STL and 3MF are triangles; STEP keeps the exact shape."
+   ],
+   "next": [
+    "vault",
+    "part",
+    "drawing"
+   ],
+   "sets": [
+    "files"
+   ]
+  },
+  {
+   "key": "vault",
+   "title": "Versions and release",
+   "line": "check out, check in, revisions, states, baselines, where used",
+   "words": "PDM PLM revision history version control release approve change",
+   "chapter": "files",
+   "when": [
+    "part",
+    "solid",
+    "product",
+    "drawing"
+   ],
+   "begin": "vault_attach names the folder, vault_save puts a document in; then vault_check_out, change, vault_check_in.",
+   "commands": [
+    "vault_*"
+   ],
+   "recipes": [],
+   "limits": [
+    "Releasing is left to a person."
+   ],
+   "next": [
+    "files",
+    "assembly"
+   ],
+   "sets": [
+    "vault"
+   ]
+  },
+  {
+   "key": "automate",
+   "title": "Macros and plugins",
+   "line": "many steps in one call, asked values, commands of plugins",
+   "words": "script repeat batch automation journal record",
+   "chapter": "macros",
+   "when": [
+    "none",
+    "part",
+    "solid",
+    "product",
+    "drawing",
+    "analysis",
+    "graph"
+   ],
+   "begin": "run_macro runs a text and is one undo step; get_journal gives what was done as a text to learn from.",
+   "commands": [
+    "macro_*",
+    "user_macro_*",
+    "plugin_window",
+    "result_release",
+    "result_alone",
+    "journal_*"
+   ],
+   "recipes": [
+    "macro-with-values"
+   ],
+   "limits": [
+    "Turning plugins on and agreeing to a macro that came with a part are left to the person."
+   ],
+   "next": [
+    "sizes",
+    "blocks"
+   ],
+   "sets": [
+    "macros"
+   ]
+  },
+  {
+   "key": "window",
+   "title": "Look, select, arrange",
+   "line": "views, sections, show and hide, search, selection, undo, options",
+   "words": "picture view camera hide show section display colour settings",
+   "chapter": "window",
+   "when": [
+    "part",
+    "solid",
+    "product",
+    "drawing",
+    "analysis",
+    "graph"
+   ],
+   "begin": "render_shaded gives a picture from any side; find_subs finds faces by geometry; run_command hide_show with on puts away what covers a face.",
+   "commands": [
+    "view_*",
+    "theme_*",
+    "background_*",
+    "trap_*",
+    "select*",
+    "filter_*",
+    "scope_*",
+    "window_*",
+    "tree_*",
+    "zoom_area",
+    "fit_all",
+    "fit_graph",
+    "normal_view",
+    "hide_*",
+    "show_*",
+    "swap_*",
+    "isolate",
+    "options",
+    "shortcuts",
+    "customize",
+    "command_list",
+    "standard_layout",
+    "about",
+    "open_guide",
+    "undo",
+    "redo",
+    "repeat_last",
+    "search",
+    "group",
+    "ungroup",
+    "cut",
+    "copy",
+    "paste*",
+    "delete",
+    "object_properties",
+    "properties",
+    "center_graph",
+    "reframe_on",
+    "parents_children",
+    "rename",
+    "group:Every workbench › SELECT",
+    "group:Every workbench › FILTER"
+   ],
+   "recipes": [],
+   "limits": [
+    "Settings of the window are the person's: change them only when asked."
+   ],
+   "next": [
+    "measure",
+    "files"
+   ],
+   "sets": [
+    "select",
+    "window",
+    "settings"
+   ]
+  }
+ ]
+}

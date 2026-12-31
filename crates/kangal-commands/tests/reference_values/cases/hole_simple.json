@@ -1,0 +1,50 @@
+{
+  "description": "A flat-bottomed hole of diameter 8 and depth 6 in the top of the block.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "hole",
+      "at": [
+        20,
+        10,
+        10
+      ],
+      "diameter": 8,
+      "depth": 6
+    }
+  ],
+  "expected_mismatch": {
+    "CO-2": [
+      "counts"
+    ]
+  }
+}

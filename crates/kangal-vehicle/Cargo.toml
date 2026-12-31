@@ -1,0 +1,11 @@
+[package]
+name = "kangal-vehicle"
+description = "A road or rail vehicle over a course of speed: what it takes at the wheels, from a battery, an engine or both, and where that goes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+

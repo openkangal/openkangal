@@ -1,0 +1,1304 @@
+{
+  "$defs": {
+    "Answer": {
+      "description": "The answer to a question.",
+      "oneOf": [
+        {
+          "description": "The values.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Ok": {
+              "items": {
+                "$ref": "#/$defs/Value"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "Ok"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Why there are none.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Err": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Err"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ArtisanFlags": {
+      "description": "What an input does to its data before the node runs, in this order: simplify, flatten, graft, reverse. Each is written only when true.",
+      "properties": {
+        "flatten": {
+          "description": "All branches into one.",
+          "type": "boolean"
+        },
+        "graft": {
+          "description": "Every item into a branch of its own.",
+          "type": "boolean"
+        },
+        "reverse": {
+          "description": "Every branch reversed.",
+          "type": "boolean"
+        },
+        "simplify": {
+          "description": "The path indices every branch shares removed.",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "ArtisanGraph": {
+      "description": "The semantic layer of an Artisan graph. Wires go from an output port to an input port and make no cycle; an input takes at most one wire.",
+      "properties": {
+        "next_id": {
+          "description": "The id the next node or output gets; ids are never reused.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "nodes": {
+          "description": "The nodes, in the order they were added.",
+          "items": {
+            "$ref": "#/$defs/ArtisanNode"
+          },
+          "type": "array"
+        },
+        "outputs": {
+          "description": "The published outputs.",
+          "items": {
+            "$ref": "#/$defs/ArtisanOutput"
+          },
+          "type": "array"
+        },
+        "wires": {
+          "description": "The wires.",
+          "items": {
+            "$ref": "#/$defs/ArtisanWire"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "nodes",
+        "wires",
+        "outputs",
+        "next_id"
+      ],
+      "type": "object"
+    },
+    "ArtisanGroup": {
+      "description": "A group of nodes on the canvas.",
+      "properties": {
+        "colour": {
+          "description": "Its colour, `[r, g, b]`. Absent: the default.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Its title.",
+          "type": "string"
+        },
+        "nodes": {
+          "description": "The ids of its nodes.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "nodes"
+      ],
+      "type": "object"
+    },
+    "ArtisanLayout": {
+      "description": "The layout layer of an Artisan graph: nothing in it changes what the graph gives. Each member is written only when not empty.",
+      "properties": {
+        "colours": {
+          "additionalProperties": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "description": "A node's colour, `[r, g, b]`, by node id.",
+          "type": "object"
+        },
+        "groups": {
+          "description": "Groups of nodes.",
+          "items": {
+            "$ref": "#/$defs/ArtisanGroup"
+          },
+          "type": "array"
+        },
+        "hidden": {
+          "description": "The ids of the nodes whose geometry is not shown in the 3D view.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "names": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The names given to nodes, by node id, shown instead of their types' titles.",
+          "type": "object"
+        },
+        "notes": {
+          "description": "Texts on the canvas.",
+          "items": {
+            "$ref": "#/$defs/ArtisanNote"
+          },
+          "type": "array"
+        },
+        "positions": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "description": "Where each node is drawn, by node id.",
+          "type": "object"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "ArtisanNode": {
+      "description": "A node: an instance of a node type. A type this program does not know is kept as it is, with its data, and reported as missing; only what depends on it fails.",
+      "properties": {
+        "by_order": {
+          "description": "Branches pair up by their order rather than by their path. Default false.",
+          "type": "boolean"
+        },
+        "constants": {
+          "additionalProperties": {
+            "items": {},
+            "type": "array"
+          },
+          "description": "Values typed into inputs, by input name: a list of values such as `{\"Number\": 2.0}`, `{\"Integer\": 6}`, `{\"Bool\": true}`, `{\"Text\": \"a\"}`, `{\"Point\": [x, y, z]}`. A wired input does not use its constant. Default: none.",
+          "type": "object"
+        },
+        "flags": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ArtisanFlags"
+          },
+          "description": "The data modifiers of inputs, by input name. Default: none.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Its id in the graph.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "matching": {
+          "description": "How the items of paired lists pair up: `longest` (the default; shorter lists repeat their last item), `shortest` or `cross` (every combination).",
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": {},
+          "description": "The node's settings, by name, each one value as in `constants`. A part parameter node's `parameter` is the stored reference of the parameter it reads (`{u:1}`, `{f:5:FirstLimit\\Length}`). Default: none.",
+          "type": "object"
+        },
+        "type": {
+          "description": "The node type and its version, `namespace.name@version` (`math.add@1`).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object"
+    },
+    "ArtisanNote": {
+      "description": "A text on the canvas of an Artisan graph.",
+      "properties": {
+        "at": {
+          "description": "Where it is, in the units of `positions`.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "at"
+      ],
+      "type": "object"
+    },
+    "ArtisanOutput": {
+      "description": "A published output: values that leave the graph.",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/ArtisanPort",
+          "description": "The output port whose values it publishes."
+        },
+        "id": {
+          "description": "Its id, never reused: the names of the points it gives are made from it, so renaming it keeps their references.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "description": "`number` or `point`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name: a number output is the parameter `Artisan.N\\name` (`name.1`, `name.2`, ... for several values).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "from"
+      ],
+      "type": "object"
+    },
+    "ArtisanPort": {
+      "description": "A port of a node: the node's id and the port's name.",
+      "properties": {
+        "node": {
+          "description": "The node's id.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "port": {
+          "description": "The input or output name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node",
+        "port"
+      ],
+      "type": "object"
+    },
+    "ArtisanWire": {
+      "description": "A wire: data from an output to an input.",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/ArtisanPort",
+          "description": "The output."
+        },
+        "to": {
+          "$ref": "#/$defs/ArtisanPort",
+          "description": "The input."
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "Ask": {
+      "description": "What a block wants to know of a design.",
+      "properties": {
+        "block": {
+          "description": "The type of the block.",
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Value"
+          },
+          "description": "Its settings.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "block",
+        "options"
+      ],
+      "type": "object"
+    },
+    "Best": {
+      "description": "The best a search has found.",
+      "properties": {
+        "allowed": {
+          "description": "`false`: no round keeps all limits, and this one comes nearest.",
+          "type": "boolean"
+        },
+        "rounds": {
+          "description": "The round, counted from `first`; of two goals all rounds that no other one beats in both.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "rounds",
+        "allowed"
+      ],
+      "type": "object"
+    },
+    "Blocks": {
+      "description": "The blocks with their wires. Without the feedback wires the graph has no circle (section 2).",
+      "properties": {
+        "feedback": {
+          "description": "The feedback wires. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Feedback"
+          },
+          "type": "array"
+        },
+        "graph": {
+          "$ref": "#/$defs/ArtisanGraph",
+          "description": "The blocks (nodes) and wires. `outputs` is empty: a design graph publishes nothing."
+        },
+        "layout": {
+          "$ref": "#/$defs/ArtisanLayout",
+          "description": "Where the blocks are drawn, their groups, names and colours. Absent: nothing placed."
+        }
+      },
+      "required": [
+        "graph"
+      ],
+      "type": "object"
+    },
+    "Design": {
+      "description": "One design.",
+      "properties": {
+        "made": {
+          "$ref": "#/$defs/Made",
+          "description": "What it gave."
+        },
+        "settings": {
+          "description": "Its dimensions.",
+          "items": {
+            "$ref": "#/$defs/Setting"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "settings",
+        "made"
+      ],
+      "type": "object"
+    },
+    "DesignGraph": {
+      "description": "The design graph: the documents it names, its blocks and wires, and the rounds that were run.",
+      "properties": {
+        "description": {
+          "description": "A description.",
+          "type": "string"
+        },
+        "documents": {
+          "description": "The analyses its blocks name, each once. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Link"
+          },
+          "type": "array"
+        },
+        "graph": {
+          "$ref": "#/$defs/Blocks",
+          "description": "The blocks and wires."
+        },
+        "history": {
+          "$ref": "#/$defs/History",
+          "description": "The rounds that were run. Default: none; a reader may drop it, since it is computed again."
+        },
+        "name": {
+          "description": "The graph's name. A reader that opens the file names the graph after the file instead.",
+          "type": "string"
+        },
+        "part_number": {
+          "description": "The document's number, when it is not the name.",
+          "type": "string"
+        },
+        "properties": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "User properties (name to text). Default: none.",
+          "type": "object"
+        },
+        "same": {
+          "$ref": "#/$defs/Same",
+          "description": "Which states of the documents the rounds are of. Default: none known."
+        },
+        "units": {
+          "description": "The units the document is shown and typed in: `mm`, `m`, `cm`, `in` or `ft-in` (feet with inches). The numbers of the file do not follow it: lengths are always mm. Absent: a program shows it in the units its user has chosen.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "graph"
+      ],
+      "type": "object"
+    },
+    "Designs": {
+      "description": "Designs with what they gave, so that none is computed twice.",
+      "properties": {
+        "all": {
+          "description": "The designs.",
+          "items": {
+            "$ref": "#/$defs/Design"
+          },
+          "type": "array"
+        },
+        "stamp": {
+          "description": "The state of the documents they were computed from.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stamp",
+        "all"
+      ],
+      "type": "object"
+    },
+    "End": {
+      "description": "Why no further round was run.",
+      "oneOf": [
+        {
+          "const": "Once",
+          "description": "One round was asked for, or there is nothing to repeat."
+        },
+        {
+          "const": "Holds",
+          "description": "The conditions hold."
+        },
+        {
+          "description": "The values fed back stay as they are.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Settled": {
+              "description": "The values fed back stay as they are.",
+              "properties": {
+                "holds": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Whether the conditions hold in the last round; `null`: there are none, or one is unknown."
+                }
+              },
+              "required": [
+                "holds"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Settled"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The values are those of an earlier round: those between would come again and again.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Circles": {
+              "description": "The values are those of an earlier round: those between would come again and again.",
+              "properties": {
+                "with": {
+                  "description": "The earlier round, counted from 0.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "with"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "Circles"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "Searched",
+          "description": "The search has nothing better in sight."
+        },
+        {
+          "const": "Most",
+          "description": "The most rounds allowed were run."
+        },
+        {
+          "description": "A block gave nothing to hand back.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Failed": {
+              "$ref": "#/$defs/Trouble"
+            }
+          },
+          "required": [
+            "Failed"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "Stopped",
+          "description": "The user stopped it."
+        }
+      ]
+    },
+    "Feedback": {
+      "description": "A wire that carries the values of the round before.",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/ArtisanPort",
+          "description": "The output."
+        },
+        "start": {
+          "description": "The values of the first round.",
+          "items": {
+            "$ref": "#/$defs/Value"
+          },
+          "type": "array"
+        },
+        "to": {
+          "$ref": "#/$defs/ArtisanPort",
+          "description": "The input."
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "start"
+      ],
+      "type": "object"
+    },
+    "Handle": {
+      "description": "Stands for a whole result, such as the temperatures of a study at all its nodes. The result is computed again when the program no longer holds it.",
+      "properties": {
+        "of": {
+          "description": "What it came out of, in words.",
+          "type": "string"
+        },
+        "stamp": {
+          "description": "The same only for the same result (64 bits).",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "state": {
+          "description": "Which of the states computed under this stamp, counted from 0. Default: 0.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "what": {
+          "description": "Which of its results.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "of",
+        "what",
+        "stamp"
+      ],
+      "type": "object"
+    },
+    "History": {
+      "description": "The rounds that were run and what was computed for them.",
+      "properties": {
+        "best": {
+          "$ref": "#/$defs/Best",
+          "description": "The best a search has found. Absent: nothing was searched."
+        },
+        "designs": {
+          "$ref": "#/$defs/Designs",
+          "description": "The designs computed. Default: none."
+        },
+        "end": {
+          "$ref": "#/$defs/End",
+          "description": "Why no further round was run. Absent: none was run."
+        },
+        "first": {
+          "description": "The round where the ones that follow from each other begin, counted from 0: those before were run with other settings. Default: 0.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "next": {
+          "description": "What the feedback wires carry into the next round, in their order.",
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Value"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "rounds": {
+          "description": "The rounds, the oldest first. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Round"
+          },
+          "type": "array"
+        },
+        "stamps": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "What the blocks were when the last round was run, by block id: another number once a block or what it depends on is another. Default: none.",
+          "type": "object"
+        },
+        "tasks": {
+          "description": "What the study blocks gave, the oldest first. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "type": "array"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "Link": {
+      "description": "A document blocks name. Its identity is `id`; `path` only says where it was last found (the product file's link).",
+      "properties": {
+        "id": {
+          "description": "The permanent `id` of its file.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/LinkKind",
+          "description": "What the document is."
+        },
+        "name": {
+          "description": "Its name when the graph was last saved (its file name without the extension).",
+          "type": "string"
+        },
+        "part_number": {
+          "description": "Its part number when it is not `name`.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Where the file was when the graph was last saved: relative to the folder of the graph's file, with `/` between folders; absolute only when no relative path exists. Absent while the document was never saved.",
+          "type": "string"
+        },
+        "revision": {
+          "$ref": "#/$defs/LinkRevision",
+          "description": "The revision the graph was saved against, as in the product file's link. Written by a vault at check-in."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
+      "type": "object"
+    },
+    "LinkKind": {
+      "description": "What a document is.",
+      "enum": [
+        "analysis",
+        "part",
+        "product"
+      ]
+    },
+    "LinkRevision": {
+      "description": "The revision a link was saved against.",
+      "properties": {
+        "content_hash": {
+          "description": "The content hash of that document then, with its algorithm prefix.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The revision and iteration label of the document pointed to: `B.2`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "Made": {
+      "description": "What a design gave.",
+      "oneOf": [
+        {
+          "description": "The questions asked of it: pairs of a question and its answer.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Ok": {
+              "items": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Ask"
+                    },
+                    {
+                      "$ref": "#/$defs/Answer"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "Ok"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Why it cannot be made.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Err": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Err"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Outputs": {
+      "description": "The outputs of a study block.",
+      "oneOf": [
+        {
+          "description": "By the name of the output: lists of values, one for each branch.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Ok": {
+              "additionalProperties": {
+                "items": {
+                  "items": {
+                    "$ref": "#/$defs/Value"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          },
+          "required": [
+            "Ok"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Why there are none.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Err": {
+              "$ref": "#/$defs/Refusal"
+            }
+          },
+          "required": [
+            "Err"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Refusal": {
+      "description": "Why a study block has no outputs.",
+      "oneOf": [
+        {
+          "description": "There is no such design: every block of it fails.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Design": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Design"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The design is there; this block alone fails, and what it leads to.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Task": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Task"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Revision": {
+      "description": "Revision metadata, reserved for a data management system; every member is optional text, kept verbatim.",
+      "properties": {
+        "author": {
+          "description": "Who made the revision.",
+          "type": "string"
+        },
+        "comment": {
+          "description": "Change comment.",
+          "type": "string"
+        },
+        "content_hash": {
+          "description": "Hash of the document content. Reserved.",
+          "type": "string"
+        },
+        "date": {
+          "description": "When, RFC 3339.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Revision label.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "Round": {
+      "description": "One round.",
+      "properties": {
+        "design": {
+          "description": "The design variables: pairs of the block's id and its value.",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "fed": {
+          "description": "What the feedback wires carried into it, in their order. Default: nothing.",
+          "items": {
+            "items": {
+              "$ref": "#/$defs/Value"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "holds": {
+          "description": "Whether the conditions hold. Absent: there are none, or one is unknown.",
+          "type": "boolean"
+        },
+        "troubles": {
+          "description": "The blocks that gave nothing. Default: none.",
+          "items": {
+            "$ref": "#/$defs/Trouble"
+          },
+          "type": "array"
+        },
+        "values": {
+          "description": "The numbers, answers and texts the blocks gave: pairs of an output and its values. Long lists are left out.",
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ArtisanPort"
+                },
+                {
+                  "items": {
+                    "$ref": "#/$defs/Value"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "design",
+        "values"
+      ],
+      "type": "object"
+    },
+    "Same": {
+      "description": "Which states of the documents the rounds are of. The designs of one series differ in the values of the variables alone.",
+      "properties": {
+        "sources": {
+          "description": "The states that belong to it.",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "stamp": {
+          "description": "The state the series began with (64 bits).",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stamp",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "Setting": {
+      "description": "A dimension with a value.",
+      "properties": {
+        "of": {
+          "description": "The dimension, `<document id>|<parameter>`.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Its value: mm or degrees.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "of",
+        "value"
+      ],
+      "type": "object"
+    },
+    "Task": {
+      "description": "What a study block gave.",
+      "properties": {
+        "key": {
+          "description": "The same only for the same study with the same inputs (64 bits); results have it as the `stamp` of their `Handle`.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "made": {
+          "$ref": "#/$defs/Outputs",
+          "description": "What it gave."
+        }
+      },
+      "required": [
+        "key",
+        "made"
+      ],
+      "type": "object"
+    },
+    "Trouble": {
+      "description": "A block that gave nothing, and why.",
+      "properties": {
+        "node": {
+          "description": "The block's id. Absent: the design itself could not be made.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "why": {
+          "description": "Why, in words.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "why"
+      ],
+      "type": "object"
+    },
+    "Value": {
+      "description": "One value on a port. Lengths are mm; angles in the units the blocks state.",
+      "oneOf": [
+        {
+          "description": "A number.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Number": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "Number"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A whole number.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Integer": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "Integer"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An answer.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Bool": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "Bool"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A text.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Text"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A point.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Point": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "Point"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A vector.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Vector": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "Vector"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A plane.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Plane": {
+              "$ref": "#/$defs/ValuePlane"
+            }
+          },
+          "required": [
+            "Plane"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "An interval of numbers.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Domain": {
+              "$ref": "#/$defs/ValueDomain"
+            }
+          },
+          "required": [
+            "Domain"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A result that is not in the file.",
+          "maxProperties": 1,
+          "minProperties": 1,
+          "properties": {
+            "Handle": {
+              "$ref": "#/$defs/Handle"
+            }
+          },
+          "required": [
+            "Handle"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ValueDomain": {
+      "description": "An interval of numbers, either way round.",
+      "properties": {
+        "end": {
+          "description": "Where it ends.",
+          "type": "number"
+        },
+        "start": {
+          "description": "Where it begins.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "ValuePlane": {
+      "description": "A plane: its origin and two unit axes at right angles.",
+      "properties": {
+        "origin": {
+          "description": "Its origin.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "x": {
+          "description": "Its first axis.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "y": {
+          "description": "Its second axis.",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "origin",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "WrittenBy": {
+      "description": "The program that wrote the file.",
+      "properties": {
+        "application": {
+          "description": "Program name, `OpenKangal` for this program.",
+          "type": "string"
+        },
+        "version": {
+          "description": "Program version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "application",
+        "version"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:openkangal:schema:kgraph",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The whole file: a JSON object. `format` and `version` tell a reader what it holds; the rest is about the file; `document` is the design graph. The envelope members are those of a part file.",
+  "properties": {
+    "created": {
+      "description": "When the document was created: RFC 3339 UTC. Absent when the creating platform had no clock.",
+      "type": "string"
+    },
+    "document": {
+      "$ref": "#/$defs/DesignGraph",
+      "description": "The design graph."
+    },
+    "format": {
+      "const": "kgraph",
+      "description": "Always kgraph."
+    },
+    "id": {
+      "description": "The permanent id of the document: a UUID in text form, given when the graph is created and never changed by Save.",
+      "type": "string"
+    },
+    "modified": {
+      "description": "When the file was last written, in the same form.",
+      "type": "string"
+    },
+    "origin": {
+      "description": "The `id` of the document this one was copied from. Absent for a document that is not a copy.",
+      "type": "string"
+    },
+    "revision": {
+      "$ref": "#/$defs/Revision",
+      "description": "Reserved for a data management system. Readers keep it verbatim and never interpret it."
+    },
+    "version": {
+      "const": 1,
+      "description": "The format version; the schema describes this one."
+    },
+    "written_by": {
+      "$ref": "#/$defs/WrittenBy",
+      "description": "The program that wrote the file. Informational."
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "document"
+  ],
+  "title": "OpenKangal design graph file (.kgraph), format version 1",
+  "type": "object"
+}

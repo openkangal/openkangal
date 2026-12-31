@@ -1,0 +1,57 @@
+{
+  "description": "Two crossing walls trimmed by each other with the default sides, joined into one surface.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              15,
+              -10
+            ],
+            [
+              15,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "trim",
+      "elements": [
+        1,
+        3
+      ]
+    }
+  ],
+  "measure": "last"
+}

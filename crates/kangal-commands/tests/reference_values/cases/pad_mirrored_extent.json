@@ -1,0 +1,36 @@
+{
+  "description": "A rectangle on the yz plane padded 8 with a mirrored extent.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "yz",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              10
+            ],
+            [
+              0,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 8,
+      "mirrored": true
+    }
+  ]
+}

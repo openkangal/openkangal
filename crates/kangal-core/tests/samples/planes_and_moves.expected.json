@@ -1,0 +1,105 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Plane.1",
+      "RefPlane"
+    ],
+    [
+      "Plane.2",
+      "RefPlane"
+    ],
+    [
+      "Plane.3",
+      "RefPlane"
+    ],
+    [
+      "Plane.4",
+      "RefPlane"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Point.2",
+      "RefPoint"
+    ],
+    [
+      "Point.3",
+      "RefPoint"
+    ],
+    [
+      "Point.4",
+      "RefPoint"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Point.5",
+      "RefPoint"
+    ],
+    [
+      "Point.6",
+      "RefPoint"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Polyline.1",
+      "Polyline"
+    ],
+    [
+      "Extrude.1",
+      "SurfaceExtrude"
+    ],
+    [
+      "Translat.1",
+      "Moved"
+    ],
+    [
+      "Translat.2",
+      "Moved"
+    ]
+  ],
+  "name": "Part1",
+  "sheets": 3,
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 2
+  },
+  "solids": 1,
+  "volume": 24000.0,
+  "wires": 1
+}

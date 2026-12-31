@@ -1,0 +1,55 @@
+{
+  "area": 1300.0,
+  "case": "q8_pd_split_by_surface",
+  "cog": [
+    20.0,
+    2.5,
+    5.0
+  ],
+  "counts": {
+    "edges": 12,
+    "faces": 6,
+    "vertices": 8
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Sketch.2",
+      "op": "sketch",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Extrude.1",
+      "op": "surface_extrude",
+      "status": "ok",
+      "step": 3
+    },
+    {
+      "message": "",
+      "name": "Split.1",
+      "op": "split",
+      "status": "ok",
+      "step": 4
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 2000.0
+}

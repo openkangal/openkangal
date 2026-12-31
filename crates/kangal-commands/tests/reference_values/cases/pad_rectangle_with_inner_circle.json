@@ -1,0 +1,44 @@
+{
+  "description": "A square with a circle inside padded 10: a plate with a hole.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              0,
+              40
+            ]
+          ]
+        },
+        {
+          "circle": {
+            "center": [
+              20,
+              20
+            ],
+            "radius": 8
+          }
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    }
+  ]
+}

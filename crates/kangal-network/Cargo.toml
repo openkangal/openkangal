@@ -1,0 +1,22 @@
+[package]
+name = "kangal-network"
+description = "OpenKangal networks: liquids and gases through pipes, valves, seals, tanks and machines on shafts, steady and over time. Pure Rust, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The heat of gases and of what flames leave.
+kangal-burn = { path = "../kangal-burn" }
+# What is no number stays none in the largest of many.
+kangal-field = { path = "../kangal-field" }
+# Water with its steam and refrigerants.
+kangal-matdata = { path = "../kangal-matdata" }
+
+[dev-dependencies]
+# An engine whose maps come from its dimensions (tests/engine/).
+kangal-turbo = { path = "../kangal-turbo" }

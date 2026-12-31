@@ -1,0 +1,67 @@
+{
+  "description": "Q10a. A block 60 x 40 x 20 (mirrored pad) with a hole pocketed through and a vertical edge filleted, exported to STEP: planes and full and partial cylinders.",
+  "export_step": "block_hole.stp",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              60,
+              40
+            ],
+            [
+              0,
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10,
+      "mirrored": true
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              25,
+              20
+            ],
+            "radius": 8
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "through": true
+    },
+    {
+      "op": "fillet",
+      "edges": [
+        [
+          60,
+          0,
+          0
+        ]
+      ],
+      "radius": 6
+    }
+  ]
+}

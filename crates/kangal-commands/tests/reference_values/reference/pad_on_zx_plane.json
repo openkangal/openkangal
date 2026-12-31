@@ -1,0 +1,34 @@
+{
+  "area": 1250.0,
+  "case": "pad_on_zx_plane",
+  "cog": [
+    5.83333333333333,
+    4.0,
+    10.8333333333333
+  ],
+  "counts": {
+    "edges": 18,
+    "faces": 8,
+    "vertices": 12
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 1800.0
+}

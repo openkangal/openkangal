@@ -1,0 +1,89 @@
+name: Bug
+description: Something does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What you write here can be seen by everybody. If you would rather not write in public, or have no account here: Help > Report a Problem in the program sends a report to the project, and shows you everything that is in it first.
+
+        Look into the [known faults](https://github.com/openkangal/openkangal/blob/main/docs/KNOWN-FAULTS.md) first: yours may stand there with a way round it. If it does and you can add something, write all the same.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Help > About OpenKangal, copy the line with the version and the file format. Only the newest version is repaired; please try it there first.
+    validations:
+      required: true
+  - type: input
+    id: worked
+    attributes:
+      label: In which version did it last work?
+      description: "For example 0.1.1. Or: never, or: I do not know. What worked before and does not now comes before new work."
+    validations:
+      required: true
+  - type: dropdown
+    id: fresh
+    attributes:
+      label: Does it happen in the newest version with factory settings?
+      description: "Tools > Options: first Export... to keep your settings, then Reset to defaults and OK. Afterwards Import... brings them back."
+      options:
+        - Yes, in the newest version with factory settings
+        - Yes in the newest version, but only with my settings
+        - I have not tried
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you run it?
+      options:
+        - Desktop, Windows
+        - Desktop, Linux
+        - Desktop, macOS
+        - Web (browser)
+        - MCP server only
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: The commands in the order you used them. A saved journal (Tools > Save Journal) shows it exactly.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Error messages and screenshots of OpenKangal are welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: weight
+    attributes:
+      label: How bad is it?
+      description: The first that fits.
+      options:
+        - A wrong result, or work was lost
+        - The program closed or hung
+        - It refuses something that should be possible, or does something else
+        - It is slow
+        - Looks or wording
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: A part that shows it
+      description: Attach a small native file (such as `.kpart`) or a journal, if you can. Only files you made yourself. What you attach here can be seen by everybody. It does not go into the program: we build the case anew ourselves.
+  - type: markdown
+    attributes:
+      value: |
+        Reports are looked at in turn; wrong results, lost work, crashes and hangs at once. Please report a hole in security [privately](https://github.com/openkangal/openkangal/security/policy), not here.

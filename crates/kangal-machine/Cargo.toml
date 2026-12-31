@@ -1,0 +1,18 @@
+[package]
+name = "kangal-machine"
+description = "OpenKangal electric machines: the field in the section of a motor or generator while its rotor turns, torque, linkages, losses, and a first layout. Pure Rust, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-electro = { path = "../kangal-electro" }
+kangal-field = { path = "../kangal-field" }
+kangal-limits = { path = "../kangal-limits" }
+kangal-linsolve = { path = "../kangal-linsolve" }
+# The flat mesher.
+kangal-volmesh = { path = "../kangal-volmesh" }

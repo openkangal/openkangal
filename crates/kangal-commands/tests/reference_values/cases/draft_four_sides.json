@@ -1,0 +1,71 @@
+{
+  "description": "The four sides of the block drafted 5 degrees, neutral the bottom face, pulling +z.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "draft",
+      "faces": [
+        [
+          20,
+          0,
+          5
+        ],
+        [
+          40,
+          10,
+          5
+        ],
+        [
+          20,
+          20,
+          5
+        ],
+        [
+          0,
+          10,
+          5
+        ]
+      ],
+      "neutral": [
+        20,
+        10,
+        0
+      ],
+      "angle": 5,
+      "pull": [
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[package]
+name = "kangal-float"
+description = "Things that float: how they rest, how they turn back when they heel, their bending in still water, waves on piles and lines on the ground"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-field = { path = "../kangal-field" }

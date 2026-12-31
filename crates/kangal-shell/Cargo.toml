@@ -1,0 +1,16 @@
+[package]
+name = "kangal-shell"
+description = "OpenKangal thin parts: shell and beam elements, layered shells, and their joints with solids."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-fe = { path = "../kangal-fe" }
+kangal-field = { path = "../kangal-field" }
+kangal-linsolve = { path = "../kangal-linsolve" }

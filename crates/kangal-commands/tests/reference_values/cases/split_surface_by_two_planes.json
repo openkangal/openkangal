@@ -1,0 +1,46 @@
+{
+  "description": "Split of a wall 60 x 20 (x 0 to 60) by two planes across it, x = 20 and x = 40, each keeping the side of its normal (+x): the wall from x = 40 is left, area 400.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "plane",
+      "plane": "yz",
+      "offset": 20
+    },
+    {
+      "op": "plane",
+      "plane": "yz",
+      "offset": 40
+    },
+    {
+      "op": "surface_split",
+      "element": 1,
+      "cutters": [
+        2,
+        3
+      ]
+    }
+  ],
+  "measure": "last"
+}

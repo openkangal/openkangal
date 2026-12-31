@@ -1,0 +1,34 @@
+{
+  "description": "The same wall thickened with the direction reversed.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "thick_surface",
+      "surface": 1,
+      "first": 2,
+      "second": 1,
+      "flip": true
+    }
+  ]
+}

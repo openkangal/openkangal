@@ -1,0 +1,197 @@
+{
+  "document": {
+    "counters": {
+      "Cylinder": 2,
+      "Geometrical Set": 1,
+      "Point": 1,
+      "Sphere": 2
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 20.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "Sphere": {
+            "center": {
+              "Plane": 5
+            },
+            "meridian_end": 2.356194490192345,
+            "meridian_start": -2.356194490192345,
+            "parallel_end": 0.7853981633974483,
+            "parallel_start": -0.7853981633974483,
+            "radius": 20.0,
+            "whole": true
+          }
+        },
+        "name": "Sphere.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Sphere": {
+            "center": {
+              "Plane": 5
+            },
+            "meridian_end": 2.356194490192345,
+            "meridian_start": -2.356194490192345,
+            "parallel_end": 0.7853981633974483,
+            "parallel_start": -0.7853981633974483,
+            "radius": 30.0,
+            "whole": false
+          }
+        },
+        "name": "Sphere.2"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "Cylinder": {
+            "direction": {
+              "Plane": 1
+            },
+            "first": 25.0,
+            "mirrored": false,
+            "point": {
+              "Plane": 5
+            },
+            "radius": 12.0,
+            "second": 5.0
+          }
+        },
+        "name": "Cylinder.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "Cylinder": {
+            "direction": {
+              "Plane": 1
+            },
+            "first": 25.0,
+            "mirrored": true,
+            "point": {
+              "Plane": 5
+            },
+            "radius": 12.0,
+            "second": 5.0
+          }
+        },
+        "name": "Cylinder.2"
+      }
+    ],
+    "name": "spheres and cylinders",
+    "next_id": 11
+  },
+  "format": "kpart",
+  "id": "16f49ff5-f704-41bc-bc18-e35cade61d53",
+  "modified": "2026-12-10T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

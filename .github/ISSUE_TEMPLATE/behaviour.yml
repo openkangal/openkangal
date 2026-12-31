@@ -1,0 +1,56 @@
+name: Works otherwise than expected
+description: A command does something else than you are used to or expect.
+labels: ["behaviour"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OpenKangal is built clean room. **Do not attach screenshots, files or documentation text of other programs**, and do not paste text copied from them or their manuals. Describe what you did and saw in your own words.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Help > About OpenKangal. Please look in the newest version first.
+    validations:
+      required: true
+  - type: input
+    id: worked
+    attributes:
+      label: Did an earlier version do what you expect?
+      description: If so, which one?
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: For example Pad, Edge Fillet, Constraint.
+    validations:
+      required: true
+  - type: textarea
+    id: did
+    attributes:
+      label: What you did
+      description: The steps, in order.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: openkangal
+    attributes:
+      label: What OpenKangal did
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Clean room
+      options:
+        - label: I have not attached or pasted files, screenshots or documentation text of other programs.
+          required: true
+  - type: markdown
+    attributes:
+      value: Reports are looked at in turn.

@@ -1,0 +1,24 @@
+[package]
+name = "kangal-blocks"
+description = "Signals, controllers and machines as blocks over time: one time engine with events and two-way joints, the gain and phase of a loop, and the blocks a diagram is drawn with."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The graph a diagram is kept and drawn as.
+kangal-artisan = { path = "../kangal-artisan" }
+kangal-base = { path = "../kangal-base" }
+# Models written as equations, and models beside measured values.
+kangal-equations = { path = "../kangal-equations" }
+kangal-twin = { path = "../kangal-twin" }
+# Models from elsewhere as blocks.
+kangal-packed = { path = "../kangal-packed" }
+# Diagrams with them run in a process of their own.
+kangal-simjob = { path = "../kangal-simjob" }
+kangal-name = { path = "../kangal-name" }
+serde.workspace = true

@@ -1,0 +1,46 @@
+{
+  "description": "A 2 mm, 45 degree chamfer on a top edge.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "chamfer",
+      "edges": [
+        [
+          20,
+          0,
+          10
+        ]
+      ],
+      "length": 2
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+let points = [];
+let count = value("count");
+for i in 0..count {
+    let at = on_circle(value("radius"), count, i);
+    points.push([at[0], at[1], 0]);
+}
+give("points", points);

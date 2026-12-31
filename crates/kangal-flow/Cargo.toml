@@ -1,0 +1,19 @@
+[package]
+name = "kangal-flow"
+description = "OpenKangal flow: incompressible flow and heat on cut Cartesian cells."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-limits = { path = "../kangal-limits" }
+# The place beside the processor where the pressure may be solved.
+kangal-linsolve = { path = "../kangal-linsolve" }
+# The gases of a flame: their heat, light and rates (burning/).
+kangal-burn = { path = "../kangal-burn" }
+glam.workspace = true
+kangal-field = { path = "../kangal-field" }

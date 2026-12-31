@@ -1,0 +1,22 @@
+// openkangal macro 1
+// Table of all holes, as a file
+let lines = ["Hole,Type,Diameter mm,Extension,Depth mm,Screw,Threaded"];
+for f in features("Hole") {
+    if f.active {
+        click_empty();
+        activate(f);
+        let depth = "";
+        if row("f_hole_extension") == "Blind" { depth = fixed(row("f_hole_depth"), 3); }
+        let threaded = "no";
+        if row("f_hole_threaded") { threaded = "yes"; }
+        // A threaded and a tapered hole have no row for a screw.
+        let screw = "";
+        if threaded == "no" && row("f_hole_type") != "Tapered" { screw = row("f_hole_screw"); }
+        lines.push(join([replace(f.name, ",", " "), row("f_hole_type"), fixed(row("f_hole_diameter"), 3),
+                         row("f_hole_extension"), depth, screw, threaded], ","));
+        cancel();
+    }
+}
+if len(lines) == 1 { fail("the part has no feature of the kind Hole"); }
+for line in lines { print(line); }
+save_file("holes", "csv", join(lines, "\n"));

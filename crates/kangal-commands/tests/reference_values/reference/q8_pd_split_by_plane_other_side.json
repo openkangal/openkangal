@@ -1,0 +1,48 @@
+{
+  "area": 1300.0,
+  "case": "q8_pd_split_by_plane_other_side",
+  "cog": [
+    7.5,
+    10.0,
+    5.0
+  ],
+  "counts": {
+    "edges": 12,
+    "faces": 6,
+    "vertices": 8
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Plane.1",
+      "op": "plane",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Split.1",
+      "op": "split",
+      "status": "ok",
+      "step": 3
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 3000.0
+}

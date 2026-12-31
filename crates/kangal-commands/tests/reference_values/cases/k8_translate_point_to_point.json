@@ -1,0 +1,58 @@
+{
+  "description": "CF-68. Translation, Point to Point: the body moves by the vector from the start to the end.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "point",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "point",
+      "at": [
+        5,
+        7,
+        0
+      ]
+    },
+    {
+      "op": "translate",
+      "points": [
+        2,
+        3
+      ]
+    }
+  ]
+}

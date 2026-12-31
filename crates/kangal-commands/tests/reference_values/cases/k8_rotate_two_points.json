@@ -1,0 +1,83 @@
+{
+  "description": "CF-69. Rotation, Axis-Two Elements with points: the turn about the axis that takes the first to the second.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "point",
+      "at": [
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "point",
+      "at": [
+        5,
+        0,
+        10
+      ]
+    },
+    {
+      "op": "line",
+      "points": [
+        2,
+        3
+      ]
+    },
+    {
+      "op": "point",
+      "at": [
+        15,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "point",
+      "at": [
+        5,
+        10,
+        0
+      ]
+    },
+    {
+      "op": "rotate",
+      "mode": "two_elements",
+      "axis": 4,
+      "elements": [
+        5,
+        6
+      ]
+    }
+  ]
+}

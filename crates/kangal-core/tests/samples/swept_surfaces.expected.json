@@ -1,0 +1,52 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Revolute.1",
+      "SurfaceRevolve"
+    ],
+    [
+      "Extrude.1",
+      "SurfaceExtrude"
+    ]
+  ],
+  "name": "Part1",
+  "sheets": 2,
+  "sketch_elements": {
+    "Sketch.1": 6,
+    "Sketch.2": 2
+  },
+  "solids": 0,
+  "volume": -0.0
+}

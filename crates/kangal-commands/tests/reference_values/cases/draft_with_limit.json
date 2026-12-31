@@ -1,0 +1,62 @@
+{
+  "description": "Draft 5 degrees of the front face of a block 40 x 20 x 30, neutral the bottom, pulling +z, limited by a plane 15 above xy: one side of the limit is drafted, with a step at z = 15.",
+  "steps": [
+    {
+      "op": "plane",
+      "plane": "xy",
+      "offset": 15
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 30
+    },
+    {
+      "op": "draft",
+      "faces": [
+        [
+          20,
+          0,
+          5
+        ]
+      ],
+      "neutral": [
+        20,
+        10,
+        0
+      ],
+      "pull": [
+        0,
+        0,
+        1
+      ],
+      "angle": 5,
+      "limit": 0
+    }
+  ]
+}

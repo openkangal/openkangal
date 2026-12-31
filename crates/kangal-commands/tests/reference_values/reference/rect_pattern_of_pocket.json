@@ -1,0 +1,55 @@
+{
+  "area": 6165.48667764616,
+  "case": "rect_pattern_of_pocket",
+  "cog": [
+    30.1831890212007,
+    10.0,
+    0.183189021200678
+  ],
+  "counts": {
+    "edges": 18,
+    "faces": 12,
+    "vertices": 8
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Sketch.2",
+      "op": "sketch",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Pocket.1",
+      "op": "pocket",
+      "status": "ok",
+      "step": 3
+    },
+    {
+      "message": "",
+      "name": "RectPattern.1",
+      "op": "rect_pattern",
+      "status": "ok",
+      "step": 4
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 23151.7699835308
+}

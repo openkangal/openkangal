@@ -1,0 +1,73 @@
+{
+  "constraints": {
+    "Sketch.1": 9,
+    "Sketch.2": 0,
+    "Sketch.3": 0,
+    "Sketch.4": 9,
+    "Sketch.5": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Pad.2",
+      "Pad"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Pad.3",
+      "Pad"
+    ],
+    [
+      "Sketch.4",
+      "Sketch"
+    ],
+    [
+      "Sketch.5",
+      "Sketch"
+    ],
+    [
+      "Hole.1",
+      "Hole"
+    ]
+  ],
+  "name": "organised",
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 1,
+    "Sketch.3": 1,
+    "Sketch.4": 4,
+    "Sketch.5": 1
+  },
+  "solids": 1,
+  "volume": 10525.274638993526
+}

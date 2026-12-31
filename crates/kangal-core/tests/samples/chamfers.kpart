@@ -1,0 +1,276 @@
+{
+  "document": {
+    "counters": {
+      "Chamfer": 2,
+      "Pad": 1,
+      "Sketch": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      40.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      40.0,
+                      0.0
+                    ],
+                    "b": [
+                      40.0,
+                      20.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      40.0,
+                      20.0
+                    ],
+                    "b": [
+                      0.0,
+                      20.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      20.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 5,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 10.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "Chamfer": {
+            "angle": 0.7853981633974483,
+            "length1": 2.0,
+            "length2": 1.0,
+            "mode": "LengthAngle",
+            "objects": [
+              {
+                "Face": {
+                  "element": 1,
+                  "feature": 6,
+                  "role": "EndCap",
+                  "seen": {
+                    "alike": 1,
+                    "at": [
+                      20.0,
+                      10.0,
+                      10.0
+                    ],
+                    "dir": [
+                      0.0,
+                      0.0,
+                      1.0
+                    ],
+                    "kind": "Plane",
+                    "made": 1,
+                    "of": 1,
+                    "size": 120.0
+                  }
+                }
+              }
+            ],
+            "propagation": "Tangency",
+            "reversed": false
+          }
+        },
+        "name": "Chamfer.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Chamfer": {
+            "angle": 0.7853981633974483,
+            "length1": 1.0,
+            "length2": 3.0,
+            "mode": "TwoLengths",
+            "objects": [
+              {
+                "Edge": [
+                  {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "StartCap"
+                  },
+                  {
+                    "element": 1,
+                    "feature": 6,
+                    "role": "Side"
+                  }
+                ]
+              }
+            ],
+            "propagation": "Tangency",
+            "reversed": true
+          }
+        },
+        "name": "Chamfer.2"
+      }
+    ],
+    "name": "chamfered block",
+    "next_id": 9
+  },
+  "format": "kpart",
+  "id": "bcd97b5a-cdfc-463f-b6a9-ccc4a13ec2c6",
+  "modified": "2026-11-17T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

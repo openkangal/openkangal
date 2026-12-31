@@ -1,0 +1,145 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! Help of the template commands (docs/design/feature-templates.md).
+
+use super::{en, Dev, ToolHelp};
+
+pub const ENTRIES: &[ToolHelp] = &[
+    ToolHelp {
+        id: "template_save",
+        summary: en("Keeps the selected features as a template, to be made again on other elements, with other values, in this or another part."),
+        when: en("When a shape drawn once (a boss with its ribs and holes) is wanted again on another face."),
+        steps: &[
+            en("Select the features, or their group, and choose Edit > Save as Template..."),
+            en("Give the template a name. The table shows what its features stand on; give each a name that says what to pick. Two elements of one name are picked once."),
+            en("In the table of values answer 'no' for those that should not be asked for."),
+            en("Press OK. Save to File... writes a part with only the template, for other parts and other users."),
+        ],
+        inputs: &[
+            en("Name, Comment: shown in the list of Insert Template."),
+            en("Search words: what else it is to be found by, such as the screw it is for."),
+            en("Features: sketches, reference elements, solid features and bodies; a sketch comes with the feature made from it."),
+            en("Stands on: the planes, faces, edges and sketches outside the features that they refer to."),
+            en("Values: lengths, angles and counts of the features. One that a formula among the features gives is not listed."),
+        ],
+        creates: en("The template, kept in the part. The geometry is not changed. One undo step."),
+        shortcuts: en("Enter is OK, Esc cancels."),
+        tips: en("Draw the example with a positioned sketch: its origin is then picked too, and the shape lands where you click. Select the same features again to change the template: when it means something else than before it gets the next version, which the places it was inserted at then tell."),
+        dev: Dev {
+            code: "commands::template::save::SaveTemplate; Document::new_template, template_inputs",
+            files: &[
+                "crates/kangal-model/src/template/mod.rs",
+                "crates/kangal-model/src/template/insert.rs",
+                "crates/kangal-cmd-general/src/commands/template/save.rs",
+            ],
+            events: "run; click; set_field_text f_tpl_name, f_tpl_inputs[#0, #0], f_tpl_values[#0, #2]; press f_tpl_save_file; ok / cancel",
+            data: "DocState::organisation (templates)",
+            kernel: "",
+            tests: &["crates/kangal-commands/tests/general/session_template_tests.rs::a_boss_is_made_again_on_another_face_with_another_size"],
+            notes: &["docs/design/feature-templates.md"],
+        },
+    },
+    ToolHelp {
+        id: "template_insert",
+        summary: en("Makes the features of a template again on the elements you pick."),
+        when: en("To use a shape that was saved as a template here, in another open part or in a file."),
+        steps: &[
+            en("Choose Edit > Insert Template... and a template of the list, or From File..."),
+            en("Click an element for each row of Stands on; the next empty row follows by itself."),
+            en("Change the values if needed: the part shows the result."),
+            en("Press OK, or check Insert again after OK to go on with the next place."),
+        ],
+        inputs: &[
+            en("Find: words of the name, the search words and the comment. All of them must be there; the best comes first."),
+            en("Template: with a picture; those of this part, of the other open parts, of the folder of own parts (Tools > Options) and of the files opened here."),
+            en("Stands on: what each input needs. An origin plane is there already and can be changed."),
+            en("Values: typed over in the table."),
+            en("At all points of its sketch: offered when a point of a sketch is picked, for a template drawn in a positioned sketch with its origin on a point. The template is made at every point (construction points left out), as one group and one undo step. Points drawn later get none."),
+            en("Cannot be made there, or beside the face: the features that fail on these elements, with why, and the points that lie beside the picked face. OK inserts them all the same, to be corrected."),
+        ],
+        creates: en("Ordinary features in the body in work, as a group with the name of the template. They do not follow the template afterwards; the group remembers where it came from, so that a newer version can be taken over. One undo step."),
+        shortcuts: en("Enter is OK, Esc cancels."),
+        tips: en("A sketch lies on the picked face by that face's own axes: on the underside of a plate its V axis runs the other way, so the shape lands mirrored to its place on top. An element that does not fit is refused at the click: a fillet needs an edge, a shell a face, a profile a sketch."),
+        dev: Dev {
+            code: "commands::template::insert::InsertTemplate; Document::insert_template; links::Swap",
+            files: &[
+                "crates/kangal-model/src/template/mod.rs",
+                "crates/kangal-model/src/template/insert.rs",
+                "crates/kangal-cmd-general/src/commands/template/insert.rs",
+                "crates/kangal-cmd-general/src/commands/template/points.rs",
+            ],
+            events: "run; click / click_sub; set_field_text f_tpl_find; set_field f_tpl_list, f_tpl_places, f_tpl_all_points, f_tpl_again; set_field_text f_tpl_values[#0, #1]; press f_tpl_open_file; ok / cancel",
+            data: "ordinary features; Organisation::groups",
+            kernel: "",
+            tests: &[
+                "crates/kangal-commands/tests/general/session_template_tests.rs::a_boss_is_made_again_on_another_face_with_another_size",
+                "crates/kangal-commands/tests/general/session_template_tests.rs::a_template_goes_through_a_file_into_another_part",
+                "crates/kangal-commands/tests/general/session_template_tests.rs::a_boss_at_all_points_of_a_sketch",
+            ],
+            notes: &["docs/design/feature-templates.md"],
+        },
+    },
+    ToolHelp {
+        id: "template_renew",
+        summary: en("Brings the changes of a newer template to the places it was inserted at, and keeps what was changed there."),
+        when: en("When a template was corrected after it was used. A dot behind the name of a group in the tree says there is a newer version."),
+        steps: &[
+            en("Select the group and choose Edit > Take Over Newer Template..., or choose a place in the list."),
+            en("The part shows the result. What was changed on both sides is listed: choose the side to take, row by row."),
+            en("Check All places of this template to do it everywhere in the part, then press OK."),
+        ],
+        inputs: &[
+            en("Places in this part: every inserted template with how it stands to the template at hand. It is at hand when its part was open since the program started or lies in the folder of own parts."),
+            en("New in the template: an element the older version did not need."),
+            en("Changed on both sides: the setting here and in the template. Without an answer the one here stays."),
+            en("Change of volume: of all solids of the part."),
+            en("Stay as they are: the places where a feature could not be made; each place is done by itself."),
+        ],
+        creates: en("The features keep their identity, so what refers to them holds. A feature new in the template is added, one it no longer has goes unless it is in use elsewhere. The values the template asks for always stay as they are here. One undo step."),
+        shortcuts: en("Enter is OK, Esc cancels."),
+        tips: en("Templates inserted before this was remembered are not listed. In a sketch moved by hand here and changed in the template, the points come from the template and the dimensions as listed."),
+        dev: Dev {
+            code: "commands::template::renew::RenewTemplate; Document::renew_template; template::{Origin, Standing, Question}",
+            files: &[
+                "crates/kangal-model/src/template/origin.rs",
+                "crates/kangal-model/src/template/renew.rs",
+                "crates/kangal-model/src/template/mark.rs",
+                "crates/kangal-cmd-general/src/commands/template/renew.rs",
+            ],
+            events: "run; set_field f_ren_places, f_ren_all; click for f_ren_element; set_field_text f_ren_asked[#0, #4]; ok / cancel",
+            data: "Organisation::groups (origins)",
+            kernel: "",
+            tests: &["crates/kangal-commands/tests/general/session_template_shelf_tests.rs::a_newer_template_is_taken_over_and_own_values_stay"],
+            notes: &["docs/design/feature-templates.md"],
+        },
+    },
+    ToolHelp {
+        id: "template_block",
+        summary: en("Shows a group as one row of the tree, with a window of only the values and elements of its template."),
+        when: en("When an inserted shape is to be used by its few values, without its features filling the tree."),
+        steps: &[
+            en("Select the group and choose Edit > Block..., check One row in the tree and press OK."),
+            en("Double-click the row to change its values or what it stands on; the part shows the result."),
+            en("Uncheck One row in the tree to get at the features again."),
+        ],
+        inputs: &[
+            en("Values: those the template asks for, as they are here."),
+            en("Stands on: choose a row and click another element for it."),
+            en("Cannot be made: the features inside that fail, by name."),
+        ],
+        creates: en("Nothing new: the same features, shown as one row. One undo step."),
+        shortcuts: en("Enter is OK, Esc cancels."),
+        tips: en("Closed is tidiness, not secrecy: the file holds all features as before. The faces of a block can be picked like any others. A group made by hand can be closed too; it has no values."),
+        dev: Dev {
+            code: "commands::template::block::Block; Document::{block_values, block_stands_on}; Organisation::close_group",
+            files: &[
+                "crates/kangal-model/src/template/origin.rs",
+                "crates/kangal-cmd-general/src/commands/template/block.rs",
+            ],
+            events: "run; set_field f_blk_closed, f_blk_inputs; set_field_text f_blk_values[#0, #1]; click for f_blk_element; ok / cancel",
+            data: "Organisation::groups (closed, origins)",
+            kernel: "",
+            tests: &["crates/kangal-commands/tests/general/session_template_shelf_tests.rs::a_closed_block_is_one_row_with_its_values"],
+            notes: &["docs/design/feature-templates.md"],
+        },
+    },
+];

@@ -1,0 +1,462 @@
+{
+  "document": {
+    "description": "The plate as thin as its stress allows",
+    "documents": [
+      {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "kind": "analysis",
+        "name": "Plate check",
+        "path": "Plate check.kanalysis"
+      }
+    ],
+    "graph": {
+      "feedback": [
+        {
+          "from": {
+            "node": 4,
+            "port": "result"
+          },
+          "start": [
+            {
+              "Number": 4.0
+            }
+          ],
+          "to": {
+            "node": 1,
+            "port": "value"
+          }
+        }
+      ],
+      "graph": {
+        "next_id": 7,
+        "nodes": [
+          {
+            "id": 1,
+            "options": {
+              "high": {
+                "Number": 10.0
+              },
+              "low": {
+                "Number": 2.0
+              },
+              "of": {
+                "Text": "33333333-3333-4333-8333-333333333333|{f:12:FirstLimit\\Length}"
+              }
+            },
+            "type": "loop.variable@1"
+          },
+          {
+            "id": 2,
+            "options": {
+              "number": {
+                "Text": "max_von_mises"
+              },
+              "study": {
+                "Text": "22222222-2222-4222-8222-222222222222|3"
+              }
+            },
+            "type": "design.study_result@1"
+          },
+          {
+            "constants": {
+              "b": [
+                {
+                  "Number": 100.0
+                }
+              ]
+            },
+            "id": 3,
+            "type": "math.divide@1"
+          },
+          {
+            "id": 4,
+            "type": "math.multiply@1"
+          },
+          {
+            "constants": {
+              "b": [
+                {
+                  "Number": 100.0
+                }
+              ]
+            },
+            "id": 5,
+            "options": {
+              "operator": {
+                "Text": "<"
+              }
+            },
+            "type": "math.compare@1"
+          },
+          {
+            "id": 6,
+            "options": {
+              "most": {
+                "Integer": 12
+              }
+            },
+            "type": "loop.repeat@1"
+          }
+        ],
+        "outputs": [],
+        "wires": [
+          {
+            "from": {
+              "node": 2,
+              "port": "value"
+            },
+            "to": {
+              "node": 3,
+              "port": "a"
+            }
+          },
+          {
+            "from": {
+              "node": 1,
+              "port": "value"
+            },
+            "to": {
+              "node": 4,
+              "port": "a"
+            }
+          },
+          {
+            "from": {
+              "node": 3,
+              "port": "result"
+            },
+            "to": {
+              "node": 4,
+              "port": "b"
+            }
+          },
+          {
+            "from": {
+              "node": 2,
+              "port": "value"
+            },
+            "to": {
+              "node": 5,
+              "port": "a"
+            }
+          },
+          {
+            "from": {
+              "node": 5,
+              "port": "result"
+            },
+            "to": {
+              "node": 6,
+              "port": "until"
+            }
+          }
+        ]
+      },
+      "layout": {
+        "names": {
+          "1": "Plate thickness"
+        },
+        "positions": {
+          "1": [
+            0.0,
+            0.0
+          ],
+          "2": [
+            180.0,
+            0.0
+          ],
+          "3": [
+            360.0,
+            0.0
+          ],
+          "4": [
+            0.0,
+            120.0
+          ],
+          "5": [
+            180.0,
+            120.0
+          ],
+          "6": [
+            360.0,
+            120.0
+          ]
+        }
+      }
+    },
+    "history": {
+      "designs": {
+        "all": [
+          {
+            "made": {
+              "Ok": [
+                [
+                  {
+                    "block": "design.study_result@1",
+                    "options": {
+                      "number": {
+                        "Text": "max_von_mises"
+                      },
+                      "study": {
+                        "Text": "22222222-2222-4222-8222-222222222222|3"
+                      }
+                    }
+                  },
+                  {
+                    "Ok": [
+                      {
+                        "Number": 125.0
+                      }
+                    ]
+                  }
+                ]
+              ]
+            },
+            "settings": [
+              {
+                "of": "33333333-3333-4333-8333-333333333333|{f:12:FirstLimit\\Length}",
+                "value": 4.0
+              }
+            ]
+          },
+          {
+            "made": {
+              "Ok": [
+                [
+                  {
+                    "block": "design.study_result@1",
+                    "options": {
+                      "number": {
+                        "Text": "max_von_mises"
+                      },
+                      "study": {
+                        "Text": "22222222-2222-4222-8222-222222222222|3"
+                      }
+                    }
+                  },
+                  {
+                    "Ok": [
+                      {
+                        "Number": 80.0
+                      }
+                    ]
+                  }
+                ]
+              ]
+            },
+            "settings": [
+              {
+                "of": "33333333-3333-4333-8333-333333333333|{f:12:FirstLimit\\Length}",
+                "value": 5.0
+              }
+            ]
+          }
+        ],
+        "stamp": 77
+      },
+      "end": "Holds",
+      "first": 0,
+      "next": [
+        [
+          {
+            "Number": 4.0
+          }
+        ]
+      ],
+      "rounds": [
+        {
+          "design": [
+            [
+              1,
+              4.0
+            ]
+          ],
+          "fed": [
+            [
+              {
+                "Number": 4.0
+              }
+            ]
+          ],
+          "holds": false,
+          "values": [
+            [
+              {
+                "node": 1,
+                "port": "value"
+              },
+              [
+                {
+                  "Number": 4.0
+                }
+              ]
+            ],
+            [
+              {
+                "node": 2,
+                "port": "value"
+              },
+              [
+                {
+                  "Number": 125.0
+                }
+              ]
+            ],
+            [
+              {
+                "node": 3,
+                "port": "result"
+              },
+              [
+                {
+                  "Number": 1.25
+                }
+              ]
+            ],
+            [
+              {
+                "node": 4,
+                "port": "result"
+              },
+              [
+                {
+                  "Number": 5.0
+                }
+              ]
+            ],
+            [
+              {
+                "node": 5,
+                "port": "result"
+              },
+              [
+                {
+                  "Bool": false
+                }
+              ]
+            ],
+            [
+              {
+                "node": 6,
+                "port": "holds"
+              },
+              [
+                {
+                  "Bool": false
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "design": [
+            [
+              1,
+              5.0
+            ]
+          ],
+          "fed": [
+            [
+              {
+                "Number": 5.0
+              }
+            ]
+          ],
+          "holds": true,
+          "values": [
+            [
+              {
+                "node": 1,
+                "port": "value"
+              },
+              [
+                {
+                  "Number": 5.0
+                }
+              ]
+            ],
+            [
+              {
+                "node": 2,
+                "port": "value"
+              },
+              [
+                {
+                  "Number": 80.0
+                }
+              ]
+            ],
+            [
+              {
+                "node": 3,
+                "port": "result"
+              },
+              [
+                {
+                  "Number": 0.8
+                }
+              ]
+            ],
+            [
+              {
+                "node": 4,
+                "port": "result"
+              },
+              [
+                {
+                  "Number": 4.0
+                }
+              ]
+            ],
+            [
+              {
+                "node": 5,
+                "port": "result"
+              },
+              [
+                {
+                  "Bool": true
+                }
+              ]
+            ],
+            [
+              {
+                "node": 6,
+                "port": "holds"
+              },
+              [
+                {
+                  "Bool": true
+                }
+              ]
+            ]
+          ]
+        }
+      ],
+      "stamps": {
+        "1": 1001,
+        "2": 1002,
+        "3": 1003,
+        "4": 1004,
+        "5": 1005,
+        "6": 1006
+      }
+    },
+    "name": "Thickness",
+    "same": {
+      "sources": [
+        70,
+        77
+      ],
+      "stamp": 77
+    }
+  },
+  "format": "kgraph",
+  "id": "5b0f7c52-1c1d-4b3e-9a35-6e0d3a1c7f05",
+  "modified": "2026-12-26T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

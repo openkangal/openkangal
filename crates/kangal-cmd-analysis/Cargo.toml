@@ -1,0 +1,103 @@
+[package]
+name = "kangal-cmd-analysis"
+description = "OpenKangal commands: structural analysis: studies, supports, loads, results and reports."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-base = { path = "../kangal-base" }
+kangal-field = { path = "../kangal-field" }
+kangal-vehicle = { path = "../kangal-vehicle" }
+kangal-core = { path = "../kangal-core" }
+kangal-cmd-base = { path = "../kangal-cmd-base" }
+kangal-kernel = { path = "../kangal-kernel" }
+# Structural analysis: a static case on a solid (analysis_run.rs).
+kangal-analysis = { path = "../kangal-analysis" }
+kangal-composite = { path = "../kangal-composite" }
+# A part built in layers (forms/printing/).
+kangal-additive = { path = "../kangal-additive" }
+# Fibres, balls and grains as one material, by formula (forms/mixture/).
+kangal-mixture = { path = "../kangal-mixture" }
+kangal-mould = { path = "../kangal-mould" }
+kangal-matdata = { path = "../kangal-matdata" }
+# Laws of special materials at a point (engines/special.rs).
+kangal-laws = { path = "../kangal-laws" }
+kangal-rotor = { path = "../kangal-rotor" }
+# Grains and liquids of particles (forms/bulk, forms/splash).
+kangal-particles = { path = "../kangal-particles" }
+# Sheets between tools, on meshes of the faces picked (forms/forming/).
+kangal-forming = { path = "../kangal-forming" }
+# Things that float
+kangal-float = { path = "../kangal-float" }
+kangal-volmesh = { path = "../kangal-volmesh" }
+# Bearings by calculation, also those of the parts library (forms/bearing/).
+kangal-bearing = { path = "../kangal-bearing" }
+kangal-standard = { path = "../kangal-standard" }
+# A mechanism in motion (forms/mechanism/).
+kangal-motion = { path = "../kangal-motion" }
+# A part brought down to its joints (forms/condensed/).
+kangal-condensed = { path = "../kangal-condensed" }
+# A study in a process of its own (apart/).
+kangal-simjob = { path = "../kangal-simjob" }
+# Models from elsewhere, run in the same worker.
+kangal-packed = { path = "../kangal-packed" }
+# Block diagrams over time (forms/blocks).
+kangal-blocks = { path = "../kangal-blocks" }
+# Studies that answer each other (analysis_rounds.rs).
+kangal-loop = { path = "../kangal-loop" }
+serde.workspace = true
+# Flames from fuel and air alone (forms/flame/).
+kangal-burn = { path = "../kangal-burn" }
+# Pipes, tanks and machines on shafts, with the maps of drawn wheels
+# (forms/network/).
+kangal-network = { path = "../kangal-network" }
+kangal-turbo = { path = "../kangal-turbo" }
+# Sound in and around parts (forms/sound/).
+kangal-sound = { path = "../kangal-sound" }
+# Stress through a wall against tables of limits (wall_limits/).
+kangal-walls = { path = "../kangal-walls" }
+# Waves: formulas of lines and filters, files of ports (forms/waves/).
+kangal-surface-waves = { path = "../kangal-surface-waves" }
+kangal-waves = { path = "../kangal-waves" }
+# Light through lenses and from lamps (forms/light/).
+kangal-optics = { path = "../kangal-optics" }
+# A part that is shaken (engines/response/).
+kangal-response = { path = "../kangal-response" }
+# Principal directions; the report as a file.
+kangal-post = { path = "../kangal-post" }
+kangal-report = { path = "../kangal-report" }
+# Circuit boards (forms/boards/).
+kangal-battery = { path = "../kangal-battery" }
+kangal-boards = { path = "../kangal-boards" }
+# Textbook formulas a study is held against (hand_check/).
+kangal-crack = { path = "../kangal-crack" }
+kangal-handcalc = { path = "../kangal-handcalc" }
+# What the designs of a parameter study say of their inputs.
+kangal-optimize = { path = "../kangal-optimize" }
+# Answers at once from finished runs (forms/fast_warmth/, forms/fast_field/).
+kangal-fast = { path = "../kangal-fast" }
+kangal-cooling = { path = "../kangal-cooling" }
+kangal-dies = { path = "../kangal-dies" }
+# The faces of an assembly that touch, and its bolts (analysis_connect.rs).
+kangal-connect = { path = "../kangal-connect" }
+# The shape a body needs, on voxels, and its surface (forms/shape/).
+kangal-generate = { path = "../kangal-generate" }
+kangal-implicit = { path = "../kangal-implicit" }
+# What went wrong with the waves of a cell (forms/cell/running.rs).
+kangal-linsolve = { path = "../kangal-linsolve" }
+kangal-topology = { path = "../kangal-topology" }
+kangal-voxel = { path = "../kangal-voxel" }
+# Wound layers and resin that cures (forms/wound/, forms/thin/wound.rs).
+kangal-wound = { path = "../kangal-wound" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+glam.workspace = true
+log = { version = "0.4", features = ["kv"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# A study on another computer of the house (apart/computers.rs).
+kangal-remote = { path = "../kangal-remote" }

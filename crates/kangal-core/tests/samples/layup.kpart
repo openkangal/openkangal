@@ -1,0 +1,224 @@
+{
+  "document": {
+    "counters": {
+      "Extrude": 1,
+      "Geometrical Set": 1,
+      "Layup": 1,
+      "Sketch": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      40.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Layup": {
+            "direction": {
+              "Plane": 2
+            },
+            "flip": false,
+            "materials": [
+              {
+                "density": 1.6e-06,
+                "kind": "one_direction",
+                "lamina": {
+                  "e1": 181000.0,
+                  "e2": 10300.0,
+                  "g12": 7170.0,
+                  "g13": 7170.0,
+                  "g23": 3678.5714285714284,
+                  "heat": [
+                    2e-08,
+                    2.25e-05
+                  ],
+                  "moisture": [
+                    0.0,
+                    0.0
+                  ],
+                  "nu12": 0.28
+                },
+                "name": "Carbon epoxy, one direction",
+                "shear_limits": [
+                  15.0,
+                  30.0
+                ],
+                "strength": {
+                  "between": [
+                    68.0,
+                    40.0
+                  ],
+                  "pull1": 1500.0,
+                  "pull2": 40.0,
+                  "push1": 1500.0,
+                  "push2": 246.0,
+                  "shear12": 68.0
+                },
+                "thickness": 0.125
+              }
+            ],
+            "plies": [
+              {
+                "angle": 45.0,
+                "material": 0,
+                "name": "Ply.1"
+              },
+              {
+                "angle": -45.0,
+                "material": 0,
+                "name": "Ply.2"
+              }
+            ],
+            "slope": 20.0,
+            "solid": true,
+            "surface": {
+              "Plane": 7
+            }
+          }
+        },
+        "name": "Layup.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "SurfaceExtrude": {
+            "first": 20.0,
+            "mirrored": false,
+            "reversed": false,
+            "second": 0.0,
+            "sketch": 5
+          }
+        },
+        "name": "Extrude.1"
+      }
+    ],
+    "name": "plies",
+    "next_id": 9
+  },
+  "format": "kpart",
+  "id": "5b0f7c52-1c1d-4b3e-9a35-6e0d3a1c7f01",
+  "modified": "2026-12-26T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

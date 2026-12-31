@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Additional permission under section 7 of the GNU AGPL, version 3:
+# If you convey this file, unmodified and in source or compiled form, as
+# part of a model exported by OpenKangal, the rest of that exported model
+# (its data, equations, parameters and any code of your own) is not covered
+# by the GNU AGPL because of this file, and you may convey the whole under
+# terms of your choice. Keep this notice and the address of the source of
+# this file with it. Modified versions of this file remain under the AGPL.
+# This permission holds for files that carry this notice only.
+[package]
+name = "kangal-given-out"
+description = "The library inside a model that is given out by the open standard for the exchange of models (FMI 2.0 and 3.0). It stands alone: no other crate of ours, none from elsewhere."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# As a library of its own it goes into the package; the program takes from the
+# same code the form of the data and the notice.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# Nothing stands here on purpose: whatever this crate draws in goes out with
+# every model. src/alone_tests.rs says what else would have to be done.
+[dependencies]

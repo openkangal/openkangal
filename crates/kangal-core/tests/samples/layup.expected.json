@@ -1,0 +1,45 @@
+{
+  "constraints": {
+    "Sketch.1": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Layup.1",
+      "Layup"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Extrude.1",
+      "SurfaceExtrude"
+    ]
+  ],
+  "name": "plies",
+  "sketch_elements": {
+    "Sketch.1": 1
+  },
+  "solids": 1,
+  "volume": 200.0
+}

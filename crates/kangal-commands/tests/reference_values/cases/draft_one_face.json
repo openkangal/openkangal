@@ -1,0 +1,56 @@
+{
+  "description": "The front face drafted 10 degrees, neutral the top face, pulling +z.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "draft",
+      "faces": [
+        [
+          20,
+          0,
+          5
+        ]
+      ],
+      "neutral": [
+        20,
+        10,
+        10
+      ],
+      "angle": 10,
+      "pull": [
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

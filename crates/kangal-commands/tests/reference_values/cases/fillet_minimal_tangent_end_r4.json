@@ -1,0 +1,99 @@
+{
+  "description": "As fillet_minimal_tangent_end with radius 4.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        },
+        {
+          "arc": {
+            "center": [
+              40,
+              10
+            ],
+            "start": [
+              40,
+              0
+            ],
+            "end": [
+              50,
+              10
+            ]
+          }
+        },
+        {
+          "line": [
+            [
+              50,
+              10
+            ],
+            [
+              50,
+              30
+            ]
+          ]
+        },
+        {
+          "line": [
+            [
+              50,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        {
+          "line": [
+            [
+              0,
+              30
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "fillet",
+      "edges": [
+        [
+          20,
+          0,
+          10
+        ]
+      ],
+      "radius": 4,
+      "propagation": "minimal"
+    }
+  ],
+  "expected_mismatch": {
+    "CO-11": [
+      "volume",
+      "area",
+      "cog",
+      "counts"
+    ]
+  }
+}

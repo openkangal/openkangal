@@ -1,0 +1,53 @@
+{
+  "description": "Multi-sections Surface between a circle of radius 20 on xy and a concentric circle of radius 10 on a plane 40 above: a frustum's side, pi 30 sqrt(1700).",
+  "steps": [
+    {
+      "op": "plane",
+      "plane": "xy",
+      "offset": 40
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 20
+          }
+        }
+      ]
+    },
+    {
+      "op": "sketch",
+      "on": 0,
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 10
+          }
+        }
+      ]
+    },
+    {
+      "op": "multi_sections",
+      "sections": [
+        1,
+        2
+      ]
+    }
+  ],
+  "measure": "last",
+  "expected_mismatch": {
+    "CO-12": [
+      "counts"
+    ]
+  }
+}

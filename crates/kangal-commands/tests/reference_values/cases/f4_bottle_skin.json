@@ -1,0 +1,166 @@
+{
+  "description": "The G1 bottle's skin (app_harness_bottle_and_stand_tests.rs): a guided multi-sections body, a swept neck with a spine, a tangent fill on top and a flat fill below, joined with Simplify.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "zx",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 30
+          }
+        }
+      ]
+    },
+    {
+      "op": "plane",
+      "plane": "zx",
+      "offset": 60
+    },
+    {
+      "op": "sketch",
+      "on": 1,
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 20
+          }
+        }
+      ]
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              30,
+              0
+            ],
+            [
+              20,
+              60
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              20,
+              60
+            ],
+            [
+              20,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              0,
+              60
+            ],
+            [
+              0,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "multi_sections",
+      "sections": [
+        0,
+        2
+      ],
+      "guides": [
+        3
+      ]
+    },
+    {
+      "op": "sweep",
+      "profile": 2,
+      "guide": 4,
+      "spine": 5
+    },
+    {
+      "op": "plane",
+      "plane": "zx",
+      "offset": 90
+    },
+    {
+      "op": "sketch",
+      "on": 8,
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 20
+          }
+        }
+      ]
+    },
+    {
+      "op": "fill",
+      "boundary": [
+        9
+      ],
+      "supports": [
+        7
+      ],
+      "continuity": "tangent"
+    },
+    {
+      "op": "fill",
+      "boundary": [
+        0
+      ]
+    },
+    {
+      "op": "join",
+      "elements": [
+        6,
+        7,
+        10,
+        11
+      ],
+      "simplify": true
+    }
+  ],
+  "measure": "last",
+  "expected_mismatch": {
+    "CO-12": [
+      "counts"
+    ],
+    "CO-13": [
+      "area",
+      "cog"
+    ]
+  }
+}

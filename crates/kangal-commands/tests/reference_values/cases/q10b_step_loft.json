@@ -1,0 +1,48 @@
+{
+  "description": "Q10b. A multi-sections solid from a circle of radius 20 on xy to a circle of radius 10 off the axis on a plane 40 above, exported to STEP: a B-spline side face between planar ends.",
+  "export_step": "loft.stp",
+  "steps": [
+    {
+      "op": "plane",
+      "plane": "xy",
+      "offset": 40
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 20
+          }
+        }
+      ]
+    },
+    {
+      "op": "sketch",
+      "on": 0,
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              8,
+              5
+            ],
+            "radius": 10
+          }
+        }
+      ]
+    },
+    {
+      "op": "loft",
+      "sections": [
+        1,
+        2
+      ]
+    }
+  ]
+}

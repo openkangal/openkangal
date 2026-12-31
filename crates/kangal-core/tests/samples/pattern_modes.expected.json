@@ -1,0 +1,79 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Pocket.1",
+      "Pocket"
+    ],
+    [
+      "CircPattern.1",
+      "CircPattern"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Point.2",
+      "RefPoint"
+    ],
+    [
+      "Point.3",
+      "RefPoint"
+    ],
+    [
+      "Point.4",
+      "RefPoint"
+    ],
+    [
+      "Translate.1",
+      "Translation"
+    ],
+    [
+      "Rotate.1",
+      "Rotation"
+    ],
+    [
+      "Rotate.2",
+      "Rotation"
+    ]
+  ],
+  "name": "Part1",
+  "sketch_elements": {
+    "Sketch.1": 1,
+    "Sketch.2": 1
+  },
+  "solids": 1,
+  "volume": 111222.00947475887
+}

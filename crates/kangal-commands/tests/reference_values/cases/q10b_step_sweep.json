@@ -1,0 +1,51 @@
+{
+  "description": "Q10b. A rib of a circle of radius 4 along a spline through four points, exported to STEP: a swept B-spline tube with planar ends.",
+  "export_step": "sweep.stp",
+  "steps": [
+    {
+      "op": "spline",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          10,
+          30
+        ],
+        [
+          25,
+          15,
+          55
+        ],
+        [
+          50,
+          10,
+          70
+        ]
+      ]
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 4
+          }
+        }
+      ]
+    },
+    {
+      "op": "rib",
+      "profile": 1,
+      "center": 0
+    }
+  ]
+}

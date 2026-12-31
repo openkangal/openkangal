@@ -1,0 +1,50 @@
+{
+  "constraints": {},
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Sphere.1",
+      "Sphere"
+    ],
+    [
+      "Sphere.2",
+      "Sphere"
+    ],
+    [
+      "Cylinder.1",
+      "Cylinder"
+    ],
+    [
+      "Cylinder.2",
+      "Cylinder"
+    ]
+  ],
+  "name": "spheres and cylinders",
+  "sheets": 4,
+  "sketch_elements": {},
+  "solids": 0,
+  "volume": -0.0
+}

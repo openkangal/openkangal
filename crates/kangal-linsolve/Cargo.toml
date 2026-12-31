@@ -1,0 +1,14 @@
+[package]
+name = "kangal-linsolve"
+description = "OpenKangal sparse linear algebra: COO to CSR, direct sparse Cholesky and Jacobi conjugate gradient."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-limits = { path = "../kangal-limits" }
+faer = { version = "0.24", default-features = false, features = ["std", "linalg", "sparse"] }

@@ -1,0 +1,70 @@
+{
+  "description": "CF-33. An open U whose ends touch the block's side, padded: the block's face closes it.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polyline": [
+            [
+              10,
+              20
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    }
+  ],
+  "expected_mismatch": {
+    "CO-6": [
+      "counts"
+    ]
+  }
+}

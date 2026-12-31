@@ -1,0 +1,68 @@
+{
+  "description": "CF-69. Rotation, Three Points: about the axis through the second point, by the angle from the first to the third.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "point",
+      "at": [
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "point",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "point",
+      "at": [
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "op": "rotate",
+      "mode": "three_points",
+      "points": [
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

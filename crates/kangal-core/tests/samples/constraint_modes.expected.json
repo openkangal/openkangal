@@ -1,0 +1,39 @@
+{
+  "constraints": {
+    "Sketch.1": 4,
+    "Sketch.2": 3
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ]
+  ],
+  "name": "numbered constraints",
+  "sketch_elements": {
+    "Sketch.1": 2,
+    "Sketch.2": 2
+  },
+  "solids": 0,
+  "volume": -0.0
+}

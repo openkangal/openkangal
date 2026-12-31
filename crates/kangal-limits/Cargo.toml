@@ -1,0 +1,10 @@
+[package]
+name = "kangal-limits"
+description = "How many threads and how much memory the computations may use"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true

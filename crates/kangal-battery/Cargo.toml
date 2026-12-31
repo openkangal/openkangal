@@ -1,0 +1,14 @@
+[package]
+name = "kangal-battery"
+description = "Batteries: cells as equivalent circuits, packs, cooling, cells from their layers, ageing, runaway. Pure Rust, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-calibrate = { path = "../kangal-calibrate" }
+kangal-field = { path = "../kangal-field" }

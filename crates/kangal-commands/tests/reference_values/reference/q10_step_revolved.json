@@ -1,0 +1,41 @@
+{
+  "area": 8560.90650873865,
+  "case": "q10_step_revolved",
+  "cog": [
+    7.75280330728812e-11,
+    26.2557412218796,
+    -2.08559949534747e-11
+  ],
+  "counts": {
+    "edges": 5,
+    "faces": 6,
+    "vertices": 0
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Shaft.1",
+      "op": "shaft",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "EdgeFillet.1",
+      "op": "fillet",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 58341.4652943037
+}

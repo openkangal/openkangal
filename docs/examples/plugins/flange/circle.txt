@@ -1,0 +1,5 @@
+// The place of point i of count at even angles on a circle round the origin.
+fn on_circle(radius, count, i) {
+    let a = 360 / count * i;
+    [radius * cos(a), radius * sin(a)]
+}

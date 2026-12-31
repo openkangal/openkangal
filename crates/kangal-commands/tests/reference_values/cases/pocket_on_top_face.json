@@ -1,0 +1,58 @@
+{
+  "description": "A circle sketched on the top face of the block, pocketed 4 (sketch axes on a face).",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "sketch",
+      "face": [
+        20,
+        10,
+        10
+      ],
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              20,
+              10
+            ],
+            "radius": 5
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 4
+    }
+  ]
+}

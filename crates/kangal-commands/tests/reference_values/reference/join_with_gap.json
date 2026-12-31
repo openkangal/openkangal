@@ -1,0 +1,53 @@
+{
+  "area": null,
+  "case": "join_with_gap",
+  "cog": null,
+  "counts": {
+    "edges": 0,
+    "faces": 0,
+    "vertices": 0
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Extrude.1",
+      "op": "surface_extrude",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Sketch.2",
+      "op": "sketch",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Extrude.2",
+      "op": "surface_extrude",
+      "status": "ok",
+      "step": 3
+    },
+    {
+      "message": "The method Update failed",
+      "name": "Join.1",
+      "op": "join",
+      "status": "refused",
+      "step": 4
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [
+    "measure: The method GetCOG failed"
+  ],
+  "source": "recorded reference measurement",
+  "volume": null
+}

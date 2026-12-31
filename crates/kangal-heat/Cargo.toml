@@ -1,0 +1,15 @@
+[package]
+name = "kangal-heat"
+description = "OpenKangal heat conduction in solids: steady and over time, on Tet4 and Tet10 meshes of one or several bodies."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-limits = { path = "../kangal-limits" }
+kangal-field = { path = "../kangal-field" }
+kangal-linsolve = { path = "../kangal-linsolve" }

@@ -1,0 +1,51 @@
+{
+  "description": "The block shelled 1.5 mm with the top and front faces removed.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "shell",
+      "faces": [
+        [
+          20,
+          10,
+          10
+        ],
+        [
+          20,
+          0,
+          5
+        ]
+      ],
+      "inside": 1.5
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "kangal-laws"
+description = "Laws of special materials at a point: metal whose yield drifts or goes by direction, creep in stages, solder, alloys that return, seal sheets, foam, honeycomb, ground, concrete, cast iron, glass, wood"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# What a law of material is, and what it answers.
+kangal-fe = { path = "../kangal-fe" }
+kangal-field = { path = "../kangal-field" }

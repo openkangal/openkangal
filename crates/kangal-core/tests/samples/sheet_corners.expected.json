@@ -1,0 +1,49 @@
+{
+  "constraints": {
+    "Sketch.1": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "Sheet Metal Parameter.1",
+      "SheetMetalParameters"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Wall.1",
+      "SmWall"
+    ],
+    [
+      "Wall On Edge.1",
+      "SmWallOnEdge"
+    ],
+    [
+      "Wall On Edge.2",
+      "SmWallOnEdge"
+    ]
+  ],
+  "name": "Part1",
+  "sketch_elements": {
+    "Sketch.1": 4
+  },
+  "solids": 1,
+  "volume": 28854.198049762734
+}

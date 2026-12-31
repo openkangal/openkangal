@@ -1,0 +1,52 @@
+{
+  "description": "CF-32. An open profile whose ends lie on the axis revolves as closed by the axis.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polyline": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              -5
+            ],
+            [
+              0,
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "shaft",
+      "angle": 360
+    }
+  ],
+  "expected_mismatch": {
+    "CO-5": [
+      "counts"
+    ]
+  }
+}

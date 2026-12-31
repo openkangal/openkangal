@@ -1,0 +1,20 @@
+[package]
+name = "kangal-handcalc"
+description = "Simple calculations from textbooks, to hold a computed result against"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Bent sheet, and the force of a cut (workshop).
+kangal-base = { path = "../kangal-base" }
+kangal-boards = { path = "../kangal-boards" }
+kangal-field = { path = "../kangal-field" }
+kangal-crack = { path = "../kangal-crack" }
+kangal-electro = { path = "../kangal-electro" }
+kangal-float = { path = "../kangal-float" }
+kangal-heat = { path = "../kangal-heat" }

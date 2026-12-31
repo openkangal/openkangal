@@ -1,0 +1,48 @@
+{
+  "description": "Q10b. A block 60 x 40 x 20 with a vertical edge filleted from radius 3 at one end to 8 at the other, exported to STEP: a B-spline fillet face.",
+  "export_step": "variable_fillet.stp",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              60,
+              40
+            ],
+            [
+              0,
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 20
+    },
+    {
+      "op": "variable_fillet",
+      "edge": [
+        60,
+        0,
+        10
+      ],
+      "radii": [
+        3,
+        8
+      ]
+    }
+  ]
+}

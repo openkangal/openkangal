@@ -1,0 +1,94 @@
+{
+  "description": "CF-32. A groove of an open profile whose ends lie on the axis.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "shaft",
+      "angle": 360
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polyline": [
+            [
+              0,
+              10
+            ],
+            [
+              25,
+              10
+            ],
+            [
+              25,
+              15
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "groove",
+      "angle": 360
+    }
+  ],
+  "expected_mismatch": {
+    "CO-5": [
+      "counts"
+    ]
+  }
+}

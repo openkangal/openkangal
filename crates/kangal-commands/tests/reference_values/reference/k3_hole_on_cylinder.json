@@ -1,0 +1,41 @@
+{
+  "area": 6431.77214833003,
+  "case": "k3_hole_on_cylinder",
+  "cog": [
+    -0.0957265454002306,
+    15.0,
+    -7.20885563946658e-16
+  ],
+  "counts": {
+    "edges": 4,
+    "faces": 5,
+    "vertices": 1
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Shaft.1",
+      "op": "shaft",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Hole.1",
+      "op": "hole",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 37474.5121343531
+}

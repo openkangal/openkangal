@@ -1,0 +1,32 @@
+{
+  "area": null,
+  "case": "pad_zero_length",
+  "cog": null,
+  "counts": {
+    "edges": 0,
+    "faces": 0,
+    "vertices": 0
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "The method Update failed",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "refused",
+      "step": 1
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [
+    "measure: The method GetCOG failed"
+  ],
+  "source": "recorded reference measurement",
+  "volume": null
+}

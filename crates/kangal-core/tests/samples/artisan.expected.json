@@ -1,0 +1,41 @@
+{
+  "constraints": {},
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Artisan.1",
+      "Artisan"
+    ]
+  ],
+  "name": "artisan graph",
+  "parameters": {
+    "relations": 0,
+    "user": [
+      "n",
+      "pcd"
+    ]
+  },
+  "points": 1,
+  "sketch_elements": {},
+  "solids": 0,
+  "volume": -0.0
+}

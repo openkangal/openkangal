@@ -1,0 +1,270 @@
+{
+  "document": {
+    "counters": {
+      "Geometrical Set": 1,
+      "Mesh Conversion": 1,
+      "Pad": 1,
+      "Sketch": 1,
+      "TPMS Fill": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      0.0
+                    ],
+                    "b": [
+                      60.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      60.0,
+                      0.0
+                    ],
+                    "b": [
+                      60.0,
+                      30.0
+                    ]
+                  }
+                },
+                "id": 2,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      60.0,
+                      30.0
+                    ],
+                    "b": [
+                      0.0,
+                      30.0
+                    ]
+                  }
+                },
+                "id": 3,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Line": {
+                    "a": [
+                      0.0,
+                      30.0
+                    ],
+                    "b": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                },
+                "id": 4,
+                "role": "Standard"
+              },
+              {
+                "curve": {
+                  "Circle": {
+                    "center": [
+                      15.0,
+                      15.0
+                    ],
+                    "radius": 5.0
+                  }
+                },
+                "id": 5,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 6,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 20.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Implicit": {
+            "cell": 0.0,
+            "generator": {
+              "TpmsFill": "Gyroid"
+            },
+            "graph": "{\"format\":\"kangal-implicit\",\"nodes\":[{\"name\":\"in0\",\"op\":\"leaf@1\"},{\"cell\":{\"param\":\"Cell\"},\"op\":\"gyroid@1\",\"thickness\":{\"param\":\"Wall\"}},{\"a\":1,\"b\":0,\"op\":\"intersection@1\"},{\"a\":0,\"op\":\"shell@1\",\"thickness\":{\"param\":\"Skin\"}},{\"a\":2,\"b\":3,\"op\":\"union@1\"}],\"root\":4,\"version\":1}",
+            "inputs": [
+              4
+            ],
+            "params": [
+              {
+                "name": "Cell",
+                "value": 10.0
+              },
+              {
+                "name": "Wall",
+                "value": 1.0
+              },
+              {
+                "name": "Skin",
+                "value": 2.0
+              }
+            ]
+          }
+        },
+        "name": "TPMS Fill.1"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "MeshConversion": {
+            "method": "DualContouring",
+            "source": 8,
+            "tolerance": 0.25
+          }
+        },
+        "name": "Mesh Conversion.1"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 10
+  },
+  "format": "kpart",
+  "id": "7f3c2a51-9e64-4b0d-8a1e-3d5c6b7a8f90",
+  "modified": "2026-12-15T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

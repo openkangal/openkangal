@@ -1,0 +1,29 @@
+[package]
+name = "kangal-run"
+description = "openkangal-run: opens an analysis, changes named inputs, computes, writes what came out and ends with a code. A front end like the window; no modelling logic."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "openkangal-run"
+path = "src/main.rs"
+
+[dependencies]
+kangal-core = { path = "../kangal-core" }
+# The commands: installed once at start (ADR-0009).
+kangal-commands = { path = "../kangal-commands" }
+# Its file work: opening a document with those it is made of, saving.
+kangal-mcp = { path = "../kangal-mcp" }
+# Tables for a spreadsheet.
+kangal-base = { path = "../kangal-base" }
+# Models packed by the open exchange standard, and the worker they run in.
+kangal-packed = { path = "../kangal-packed" }
+# Which packed models a block diagram may run.
+kangal-blocks = { path = "../kangal-blocks" }
+kangal-simjob = { path = "../kangal-simjob" }
+serde_json.workspace = true

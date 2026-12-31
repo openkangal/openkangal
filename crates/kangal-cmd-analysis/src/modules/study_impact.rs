@@ -1,0 +1,171 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! Drop Test and Impact study (docs/design/impact-cases.md). A part of
+//! module `analysis`.
+
+use crate::analysis::{Fall, Hit, StudyKind};
+use crate::commands::analysis_studies::{StudySetup, CONTAINMENT};
+use crate::registry::{Cmd, Factory, Registrar};
+use crate::workbench::WorkbenchId::Analysis as ANA;
+
+pub(super) fn register(r: &mut Registrar) {
+    let made: &[(&'static str, Factory)] = &[
+        ("ana_case_drop", |_| {
+            Box::new(StudySetup::new(StudyKind::Drop(Fall::USUAL)))
+        }),
+        ("ana_case_impact", |_| {
+            Box::new(StudySetup::new(StudyKind::Impact(Hit::USUAL)))
+        }),
+        (CONTAINMENT, |_| Box::new(StudySetup::containment())),
+    ];
+    for (n, (id, create)) in made.iter().enumerate() {
+        r.command(Cmd::new(id).on(ANA).create(*create));
+        r.item("tb_ana_cases", 126 + n as u32, id);
+    }
+    r.help(crate::help::study_impact::ENTRIES);
+    r.strings(TEXT);
+    r.strings(super::study_containment_text::TEXT);
+}
+
+/// `(key, English, Turkish)`; English only for now.
+const TEXT: &[(&str, &str, &str)] = &[
+    ("ana_case_drop", "Drop Test", ""),
+    ("ana_case_impact", "Impact", ""),
+    (
+        "prompt_ana_case_drop",
+        "Say from how high it falls and which way, then OK",
+        "",
+    ),
+    (
+        "prompt_ana_case_impact",
+        "Say what flies, how fast and which way, then OK",
+        "",
+    ),
+    ("map_ask_drop", "What happens when it falls down?", ""),
+    ("map_ask_impact", "What happens when something hits it?", ""),
+    ("ana_tree_impact_solution", "Moments of the Blow.{}", ""),
+    ("f_ana_fall_height", "Height of the fall", ""),
+    ("f_ana_hit_speed", "Speed, m/s", ""),
+    ("f_ana_flies", "Flies", ""),
+    ("ana_all_fly", "Everything, against a hard wall", ""),
+    ("ana_rest_flies", "Everything but the shields", ""),
+    ("f_ana_shield", "Should hold it", ""),
+    ("ana_is_shield", "{}: holds", ""),
+    ("f_ana_rigid", "Does not bend", ""),
+    ("ana_is_rigid", "{}: rigid", ""),
+    ("f_ana_floor_slanted", "The floor is slanted", ""),
+    ("f_ana_floor_x", "Out of the floor, x", ""),
+    ("f_ana_floor_y", "Out of the floor, y", ""),
+    ("f_ana_floor_z", "Out of the floor, z", ""),
+    ("f_ana_blow_added", "Mass added to small elements, up to % (0 to 5)", ""),
+    ("f_ana_blow_filter", "Force also filtered", ""),
+    ("ana_class_none", "No", ""),
+    ("ana_class_60", "Class 60: a whole vehicle or box", ""),
+    ("ana_class_180", "Class 180", ""),
+    ("ana_class_600", "Class 600: a part of it", ""),
+    ("ana_class_1000", "Class 1000: a point of a part", ""),
+    ("f_ana_table_factor", "Over time (s, times the value; empty: from the start)", ""),
+    ("f_ana_table_moved", "Moves over time (s, times the displacement)", ""),
+    ("f_ana_blow_filtered", "Largest force, filtered", ""),
+    ("f_ana_blow_forces", "Force over the time", ""),
+    ("ana_force_raw", "As computed", ""),
+    ("ana_force_filtered", "Filtered", ""),
+    ("f_ana_feed_started", "Starts from the state of", ""),
+    ("ana_feed_left", "Unbalance", ""),
+    ("f_ana_thrown_on", "Axis: edge or round face", ""),
+    ("f_ana_thrown_datum", "Axis: of the part", ""),
+    ("ana_thrown_typed", "As typed below", ""),
+    ("prompt_ana_thrown", "Click a straight or round edge or a round face for the axis, or type it", ""),
+    ("f_ana_shields", "Shields", ""),
+    ("ana_col_shield", "Shield", ""),
+    ("ana_col_shield_verdict", "Verdict", ""),
+    ("ana_col_shield_bulge", "Moved", ""),
+    ("ana_col_shield_strain", "Plastic strain, %", ""),
+    ("ana_col_shield_broken", "Broken, %", ""),
+    ("ana_col_shield_passed", "Of what flew behind it, %", ""),
+    ("f_ana_thrown", "Let go by a body that turned", ""),
+    ("f_ana_thrown_turns", "It turned with", ""),
+    ("f_ana_thrown_about", "About an axis along", ""),
+    ("f_ana_thrown_along_x", "Axis along X", ""),
+    ("f_ana_thrown_along_y", "Axis along Y", ""),
+    ("f_ana_thrown_along_z", "Axis along Z", ""),
+    ("f_ana_thrown_x", "Axis through X", ""),
+    ("f_ana_thrown_y", "Axis through Y", ""),
+    ("f_ana_thrown_z", "Axis through Z", ""),
+    ("ana_shield_state", "Shield: 0 held, 1 bulged, 2 torn, 3 through", ""),
+    ("ana_shield_bulge", "Largest way of a shield", ""),
+    ("ana_unbalance_left", "Unbalance left behind, g·mm", ""),
+    ("ana_shield_held", "Held", ""),
+    ("ana_shield_bulged", "Bulged: whole, with a lasting dent", ""),
+    ("ana_shield_torn", "Torn, but nothing is through", ""),
+    ("ana_shield_through", "Through", ""),
+    ("ana_shield_so_far", "{} so far: the blow was not over at the end", ""),
+    ("f_ana_shield_verdict", "What should hold it", ""),
+    ("f_ana_shield_left", "Fastest that flew, at the end", ""),
+    ("f_ana_left_mass", "Let go: mass, distance from the axis", ""),
+    ("f_ana_left_unbalance", "Unbalance left behind", ""),
+    ("f_ana_left_force", "It pulls at the axis with", ""),
+    ("f_ana_toward", "Toward", ""),
+    ("ana_toward_x", "X", ""),
+    ("ana_toward_y", "Y", ""),
+    ("ana_toward_z", "Z", ""),
+    ("ana_toward_neg_x", "-X", ""),
+    ("ana_toward_neg_y", "-Y", ""),
+    ("ana_toward_neg_z", "-Z", ""),
+    ("ana_toward_own", "A way of its own", ""),
+    ("f_ana_along_x", "Along X", ""),
+    ("f_ana_along_y", "Along Y", ""),
+    ("f_ana_along_z", "Along Z", ""),
+    ("f_ana_blow_turns", "Turns with", ""),
+    ("f_ana_blow_about", "About", ""),
+    ("f_ana_blow_friction", "Friction of all that touches", ""),
+    ("f_ana_blow_sliding", "Less friction while it slides", ""),
+    ("f_ana_blow_moving", "Friction of fast sliding", ""),
+    ("f_ana_blow_falls", "It falls with the speed by, s/mm", ""),
+    ("f_ana_blow_itself", "Bodies touch themselves", ""),
+    ("f_ana_breaks_at", "Breaks at a plastic strain of, % (0: never; a material's own comes first)", ""),
+    ("f_ana_breaks_pull", "Breaks where it is pulled with (0: never)", ""),
+    ("f_ana_breaks_step", "Take out elements that shrink the step below, % of the first (0: never)", ""),
+    ("f_ana_follow", "Follow for, ms (0: until it is over)", ""),
+    ("f_ana_blow_kept", "Moments kept", ""),
+    (
+        "ana_note_broken_inside",
+        "Elements broke: only the outside of what is left is shown",
+        "",
+    ),
+    ("ana_moment_ms", "Time, ms", ""),
+    ("ana_floor_force", "Largest force of the blow", ""),
+    ("ana_floor_forces", "Force over the time", ""),
+    ("ana_rebound", "Rebound", ""),
+    ("ana_broken", "Part that broke", ""),
+    ("f_ana_hit_with", "Hits with", ""),
+    ("f_ana_blow_stress", "Largest von Mises stress", ""),
+    ("f_ana_blow_force", "Largest force", ""),
+    ("f_ana_touches", "Is pushed from - to", ""),
+    ("f_ana_energy_taken", "Of its energy taken for good", ""),
+    ("f_ana_rebound", "Of its speed after the rebound", ""),
+    ("f_ana_broken", "Of its elements broken", ""),
+    ("f_ana_blow_trust", "The computation is", ""),
+    ("ana_blow_good", "Good", ""),
+    ("ana_blow_fair", "Usable with care", ""),
+    ("ana_blow_poor", "Not to be used", ""),
+    ("f_ana_blow_balance", "Energy off by at most", ""),
+    ("ana_blow_off", "{}, {} % of what was given (at {} ms)", ""),
+    ("ana_blow_none_given", "{} though none was given (at {} ms)", ""),
+    ("ana_blow_no_bound", "It grew without bound (at {} ms)", ""),
+    ("f_ana_blow_moments", "Moments", ""),
+    ("f_ana_energies", "Energy over the time", ""),
+    ("ana_axis_energy", "Energy", ""),
+    ("ana_energy_motion", "Of the motion", ""),
+    ("ana_energy_elastic", "Of elastic strain", ""),
+    ("ana_energy_taken", "Taken for good", ""),
+    (
+        "ana_rep_blow",
+        "It hits with {} m/s. The largest force is {}, the largest von Mises stress {}, the largest plastic strain {} %.",
+        "",
+    ),
+    (
+        "ana_rep_blow_breaks",
+        "{} % of its elements break. How many depends on their size: compare with a finer mesh.",
+        "",
+    ),
+];

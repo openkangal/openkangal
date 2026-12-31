@@ -1,0 +1,23 @@
+[package]
+name = "kangal-plugin"
+description = "Plugins of OpenKangal: commands, blocks and tables described in a folder, done by scripts."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-core = { path = "../kangal-core" }
+kangal-macro = { path = "../kangal-macro" }
+kangal-script = { path = "../kangal-script" }
+kangal-artisan = { path = "../kangal-artisan" }
+log = { version = "0.4", features = ["kv"] }
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+kangal-commands = { path = "../kangal-commands" }

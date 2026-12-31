@@ -1,0 +1,66 @@
+{
+  "description": "CF-33. An open line nearer the low edge: which side the pocket removes.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "sketch",
+      "face": [
+        20,
+        10,
+        10
+      ],
+      "elements": [
+        {
+          "line": [
+            [
+              -5,
+              6
+            ],
+            [
+              45,
+              6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "depth": 4
+    }
+  ],
+  "expected_mismatch": {
+    "CO-6": [
+      "counts"
+    ]
+  }
+}

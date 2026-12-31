@@ -1,0 +1,12 @@
+[package]
+name = "kangal-cooling"
+description = "OpenKangal cooling items by their numbers: fans, heat sinks, the foot a small chip stands on, heat pipes, Peltier coolers, exchanger faces, parts as two resistances."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]

@@ -1,0 +1,186 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! Engine Cylinder in the window: its command, words, help and icon.
+
+use super::CylinderEngine;
+use crate::analysis::CYLINDER;
+use crate::engines::Engine;
+use crate::forms::{study, Window};
+use crate::help::analysis::dev;
+use crate::help::{en, ToolHelp, NONE};
+use crate::registry::icon::{Ink::*, Stroke};
+
+pub(in crate::forms) static WINDOW: Window = Window {
+    form: &CYLINDER,
+    engine: Engine::Own(&CylinderEngine),
+    entries: None,
+    create: |_| study(&CYLINDER),
+    loads: &[],
+    group: "",
+    texts: TEXT,
+    help: HELP,
+    icons: &[("ana_case_cylinder", CASE)],
+};
+
+/// A piston in its sleeve, its rod and crank, and a fire over it.
+const CASE: &[Stroke] = &[
+    Stroke::Line(
+        Plain,
+        &[(0.24, 0.62), (0.24, 0.08), (0.76, 0.08), (0.76, 0.62)],
+    ),
+    Stroke::Closed(
+        Plain,
+        &[(0.28, 0.34), (0.72, 0.34), (0.72, 0.52), (0.28, 0.52)],
+    ),
+    Stroke::Line(Plain, &[(0.5, 0.44), (0.64, 0.8)]),
+    Stroke::Circle(Plain, (0.5, 0.8), 0.14),
+    Stroke::Line(
+        Accent,
+        &[
+            (0.4, 0.28),
+            (0.46, 0.16),
+            (0.5, 0.26),
+            (0.55, 0.14),
+            (0.6, 0.28),
+        ],
+    ),
+];
+
+const TEXT: &[(&str, &str, &str)] = &[
+    ("ana_case_cylinder", "Engine Cylinder", ""),
+    (
+        "prompt_ana_case_cylinder",
+        "Give the piston, the gas and its fire, then OK",
+        "",
+    ),
+    (
+        "map_ask_cylinder",
+        "What pressure, power and heat does the cylinder of a piston engine have, and does it knock?",
+        "",
+    ),
+    ("f_ana_cyl_bore", "Bore", ""),
+    ("f_ana_cyl_stroke", "Stroke", ""),
+    ("f_ana_cyl_rod", "Rod, from pin to pin", ""),
+    ("f_ana_cyl_squeeze", "Largest over smallest volume", ""),
+    ("f_ana_cyl_count", "Cylinders", ""),
+    ("f_ana_cyl_speed", "Speed", ""),
+    ("f_ana_cyl_over", "Computed over", ""),
+    ("ana_cyl_shut", "The part with both valves shut", ""),
+    ("ana_cyl_whole", "Whole cycles with their valves", ""),
+    (
+        "f_ana_cyl_pressure",
+        "Gas comes in at (pressure, absolute)",
+        "",
+    ),
+    ("f_ana_cyl_temperature", "Gas comes in at (warmth)", ""),
+    ("f_ana_cyl_left", "Burnt gas left from before, %", ""),
+    ("f_ana_cyl_shuts", "Intake is shut from", ""),
+    ("f_ana_cyl_ends", "Exhaust opens at", ""),
+    ("f_ana_cyl_behind", "Pressure behind the exhaust", ""),
+    ("f_ana_cyl_in_across", "Intake: seat across", ""),
+    ("f_ana_cyl_in_lift", "Intake: largest lift", ""),
+    ("f_ana_cyl_in_counts", "Intake: part of the gap that counts", ""),
+    ("f_ana_cyl_in_opens", "Intake opens at", ""),
+    ("f_ana_cyl_in_closes", "Intake closes at", ""),
+    ("f_ana_cyl_out_across", "Exhaust: seat across", ""),
+    ("f_ana_cyl_out_lift", "Exhaust: largest lift", ""),
+    (
+        "f_ana_cyl_out_counts",
+        "Exhaust: part of the gap that counts",
+        "",
+    ),
+    ("f_ana_cyl_out_opens", "Exhaust valve opens at", ""),
+    ("f_ana_cyl_out_closes", "Exhaust valve closes at", ""),
+    ("f_ana_cyl_burns", "The fuel burns", ""),
+    ("f_ana_cyl_fire_from", "Fire begins at", ""),
+    ("f_ana_cyl_fire_lasts", "Fire lasts", ""),
+    ("f_ana_cyl_fire_a", "Its curve: a", ""),
+    ("f_ana_cyl_fire_m", "Its curve: m", ""),
+    ("f_ana_cyl_second", "A second fire", ""),
+    ("f_ana_cyl_second_share", "Its part of the fuel, %", ""),
+    ("f_ana_cyl_second_from", "It begins at", ""),
+    ("f_ana_cyl_second_lasts", "It lasts", ""),
+    ("f_ana_cyl_zones", "Gas while it burns", ""),
+    ("ana_cyl_two_zones", "Two zones, burnt and not", ""),
+    ("ana_cyl_one_zone", "One zone", ""),
+    ("f_ana_cyl_walls", "Heat to the walls", ""),
+    ("f_ana_cyl_head", "Head is at", ""),
+    ("f_ana_cyl_piston", "Piston is at", ""),
+    ("f_ana_cyl_sleeve", "Sleeve is at", ""),
+    ("f_ana_cyl_times", "Times the usual law", ""),
+    ("f_ana_cyl_knock", "Does it knock", ""),
+    ("ana_cyl_knock_not", "Not asked", ""),
+    ("ana_cyl_knock_law", "By a law of waiting", ""),
+    ("ana_cyl_knock_scheme", "By reactions from a file", ""),
+    ("f_ana_cyl_wait", "Wait: time at 1 bar", ""),
+    ("f_ana_cyl_wait_n", "Wait: power of the pressure", ""),
+    ("f_ana_cyl_wait_b", "Wait: B of exp(B/T), K", ""),
+    ("f_ana_cyl_nitric", "Nitric oxide", ""),
+    ("ana_cyl_power", "Power on the piston, all cylinders", ""),
+    ("ana_cyl_moment", "Mean moment from the gas", ""),
+    ("ana_cyl_work", "Work of a cycle", ""),
+    ("ana_cyl_mean_pressure", "Mean pressure", ""),
+    ("ana_cyl_efficiency", "Work over the heat of the fuel, %", ""),
+    ("ana_cyl_top_pressure", "Largest pressure", ""),
+    ("ana_cyl_top_angle", "Angle of the largest pressure", ""),
+    ("ana_cyl_hottest", "Hottest gas", ""),
+    ("ana_cyl_fuel", "Fuel in an hour, all cylinders", ""),
+    ("ana_cyl_filled", "Fresh gas over what the stroke holds, %", ""),
+    ("ana_cyl_left", "Burnt gas left from before, %", ""),
+    ("ana_cyl_passed", "Fresh gas lost by the exhaust, %", ""),
+    ("ana_cyl_smoke", "Smoke leaves at", ""),
+    ("ana_cyl_film_mean", "Heat transfer to the walls, mean", ""),
+    ("ana_cyl_gas_mean", "Gas temperature that goes with it", ""),
+    ("ana_cyl_knock_sum", "Sum of waiting (ignites at 1)", ""),
+    ("ana_cyl_knock_at", "It knocks at", ""),
+    ("ana_cyl_knock_left", "Not burnt then, %", ""),
+    ("ana_cyl_nitric", "Nitric oxide in dry smoke, ppm", ""),
+    ("ana_cyl_table_goes", "Where the heat goes", ""),
+    ("ana_cyl_col_energy", "In a cycle", ""),
+    ("ana_cyl_table_walls", "If the walls take more or less", ""),
+    ("ana_cyl_col_times", "Times the law", ""),
+    ("ana_cyl_col_to_walls", "To the walls", ""),
+    ("ana_axis_cyl_angle", "Angle", ""),
+    ("ana_axis_cyl_pressure", "Pressure", ""),
+    ("ana_axis_cyl_volume", "Volume", ""),
+    ("ana_axis_cyl_warmth", "Temperature", ""),
+    ("ana_axis_cyl_burnt", "Burnt, %", ""),
+    ("ana_axis_cyl_film", "Heat transfer", ""),
+    ("ana_cyl_chart_pressure", "Pressure over the angle", ""),
+    ("ana_cyl_chart_round", "Pressure over the volume", ""),
+    ("ana_cyl_chart_warmth", "Temperatures of the gas", ""),
+    ("ana_cyl_chart_burnt", "Fuel burnt", ""),
+    ("ana_cyl_chart_film", "Heat transfer to the walls", ""),
+];
+
+const FILES: &[&str] = &[
+    "crates/kangal-model/src/analysis/forms/cylinder.rs",
+    "crates/kangal-cmd-analysis/src/forms/cylinder/mod.rs",
+    "crates/kangal-burn/src/cylinder/mod.rs",
+    "crates/kangal-burn/src/cylinder/shut.rs",
+    "docs/design/cylinder.md",
+];
+
+const HELP: &[ToolHelp] = &[ToolHelp {
+    id: "ana_case_cylinder",
+    summary: en("Adds a study of a piston engine's cylinder: pressure over the angle, work, power, heat to the walls, and a sign of knock."),
+    when: en("To size bore, stroke, valves and rod before anything is drawn, to get the pressure that loads piston, rod and crank, and the heat that head and piston have to stand. It needs no mesh and takes seconds."),
+    steps: &[
+        en("Click Engine Cylinder and type bore, stroke, rod and the ratio of the volumes, the speed and the fuel."),
+        en("Leave it at the part with both valves shut, or choose whole cycles and type the valves."),
+        en("Say when the fire begins and how long it lasts, switch on what else you want to know, and click OK."),
+        en("Click Compute, then look at the verdict, where the heat goes and the curves in Results."),
+    ],
+    inputs: &[
+        en("All angles count from the top at which it burns: before it they are below 0. The gas is changed around the next top, at 360 degrees: an intake that opens 10 degrees before it opens at 350, and one that closes 40 degrees after the bottom closes at 580."),
+        en("Gas comes in at: with both valves shut the state when the intake closes, with whole cycles that before the intake valve. Fuel and air are mixed before."),
+        en("Its curve: a 5 and m 2 are usual for gas lit by a spark. A second fire of the same curve stands for a slow end or a second injection."),
+        en("Two zones: the gas not yet burnt and the burnt gas have temperatures of their own. Knock and nitric oxide need them."),
+        en("Times the usual law: the first number to fit to a measured pressure. A table says what 0.7 and 1.3 times as much heat to the walls would do."),
+        en("Does it knock: the waiting of the gas not yet burnt is summed up. The law is time x (pressure in bar)^-power x exp(B/T) and belongs to your fuel: there is no usual one. With reactions from a file, which must hold for gas that ignites by itself, the wait is computed at the states the gas goes through."),
+        en("Part of the gap that counts: 0.6 to 0.8 from a flow bench or a flow study of the port."),
+    ],
+    creates: en("Engine Cylinder.n with its solution and sensors; one undo step."),
+    shortcuts: NONE,
+    tips: en("Heat Transfer to the walls and the gas temperature that goes with it are what a study of heat needs on piston and head; bring their temperatures back here, two or three rounds are enough. Not computed: how the flame runs through a chamber, spray, waves in pipes, soot, two strokes, rubbing. The angle of a measured pressure is often off by a degree, which shifts the work by some percent: fit it first with a run without fire."),
+    dev: dev("commands::analysis_studies::StudySetup (StudyKind::Form, CYLINDER); forms::cylinder -> kangal_burn::cylinder::run", FILES, "Analysis::studies (analysis::Study)"),
+}];

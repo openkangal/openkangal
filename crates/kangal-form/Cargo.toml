@@ -1,0 +1,15 @@
+[package]
+name = "kangal-form"
+description = "OpenKangal form finding: soap films, tensile membranes and hanging shells between curves."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-field = { path = "../kangal-field" }
+kangal-linsolve = { path = "../kangal-linsolve" }

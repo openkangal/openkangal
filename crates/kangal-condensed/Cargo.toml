@@ -1,0 +1,20 @@
+[package]
+name = "kangal-condensed"
+description = "OpenKangal condensed parts: a large part brought down to the places it is joined at and a few motions, its bending for mechanisms, state form and matrix files."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-field = { path = "../kangal-field" }
+kangal-linsolve = { path = "../kangal-linsolve" }
+faer = { version = "0.24", default-features = false, features = ["std", "linalg"] }
+
+[dev-dependencies]
+# The arm that is spun up is followed by the engine of mechanisms.
+kangal-motion = { path = "../kangal-motion" }
+glam.workspace = true

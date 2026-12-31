@@ -1,0 +1,18 @@
+[package]
+name = "kangal-impact"
+description = "OpenKangal explicit dynamics: impacts, drops and other short events with large displacement, plastic flow, contact and failure."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-limits = { path = "../kangal-limits" }
+kangal-fe = { path = "../kangal-fe" }
+kangal-field = { path = "../kangal-field" }
+kangal-response = { path = "../kangal-response" }
+kangal-sheet = { path = "../kangal-sheet" }
+glam.workspace = true

@@ -1,0 +1,28 @@
+{
+  "description": "An extruded circle of radius 5, 20 long, closed into a cylinder (its two openings capped).",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 5
+          }
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 20
+    },
+    {
+      "op": "close_surface",
+      "surface": 1
+    }
+  ]
+}

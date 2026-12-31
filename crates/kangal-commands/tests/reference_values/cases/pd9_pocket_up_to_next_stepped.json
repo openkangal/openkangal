@@ -1,0 +1,11 @@
+{
+  "description": "PD9. A pocket up to next from the top of a block with a stepped underside, its profile across the step: each part goes through to its own underside.",
+  "steps": [
+    {"op": "sketch", "plane": "xy", "elements": [{"polygon": [[0, 0], [60, 0], [60, 40], [0, 40]]}]},
+    {"op": "pad", "length": 10},
+    {"op": "sketch", "plane": "xy", "elements": [{"polygon": [[0, 0], [30, 0], [30, 40], [0, 40]]}]},
+    {"op": "pad", "length": 10, "reverse": true},
+    {"op": "sketch", "face": [50, 20, 10], "elements": [{"polygon": [[20, 15], [40, 15], [40, 25], [20, 25]]}]},
+    {"op": "pocket", "up_to_next": true}
+  ]
+}

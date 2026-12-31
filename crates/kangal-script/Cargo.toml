@@ -1,0 +1,10 @@
+[package]
+name = "kangal-script"
+description = "OpenKangal script language: parser, compiler and a virtual machine that can pause at a line, wait for its host and stop at limits of work and memory. No dependency, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true

@@ -1,0 +1,115 @@
+{
+  "description": "Minimal propagation on a plate whose front line goes on tangentially into a quarter circle at both ends: radius 2 on the front top edge only.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "line": [
+            [
+              10,
+              0
+            ],
+            [
+              40,
+              0
+            ]
+          ]
+        },
+        {
+          "arc": {
+            "center": [
+              40,
+              10
+            ],
+            "start": [
+              40,
+              0
+            ],
+            "end": [
+              50,
+              10
+            ]
+          }
+        },
+        {
+          "line": [
+            [
+              50,
+              10
+            ],
+            [
+              50,
+              30
+            ]
+          ]
+        },
+        {
+          "line": [
+            [
+              50,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        {
+          "line": [
+            [
+              0,
+              30
+            ],
+            [
+              0,
+              10
+            ]
+          ]
+        },
+        {
+          "arc": {
+            "center": [
+              10,
+              10
+            ],
+            "start": [
+              0,
+              10
+            ],
+            "end": [
+              10,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "fillet",
+      "edges": [
+        [
+          25,
+          0,
+          10
+        ]
+      ],
+      "radius": 2,
+      "propagation": "minimal"
+    }
+  ],
+  "expected_mismatch": {
+    "CO-11": [
+      "volume",
+      "area",
+      "cog",
+      "counts"
+    ]
+  }
+}

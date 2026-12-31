@@ -1,0 +1,21 @@
+{
+  "name": "Example, all numbers made up: put your own in their place",
+  "edition": "",
+  "number": "mises",
+  "bending": "strict",
+  "S": {
+    "Name of the material": { "T": [20, 100, 200, 300], "S": [100, 95, 88, 80] }
+  },
+  "cases": [
+    { "name": "design", "k": 1.0 },
+    { "name": "test", "k": 1.2 }
+  ],
+  "checks": [
+    { "take": "Pm", "limit": "k*S" },
+    { "take": "PL", "limit": "1.5*k*S" },
+    { "take": "PL+Pb", "limit": "1.5*k*S" },
+    { "take": "P+Q", "limit": "3*S", "range": true }
+  ],
+  "sums": [],
+  "own": []
+}

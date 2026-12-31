@@ -1,0 +1,7 @@
+# Clearance holes in mm.
+size,hole
+M4,4.5
+M5,5.5
+M6,6.6
+M8,9
+M10,11

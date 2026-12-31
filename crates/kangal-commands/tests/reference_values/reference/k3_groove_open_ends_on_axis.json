@@ -1,0 +1,48 @@
+{
+  "area": 8168.14089933346,
+  "case": "k3_groove_open_ends_on_axis",
+  "cog": [
+    -9.26403696019525e-16,
+    15.5,
+    6.94802772014644e-16
+  ],
+  "counts": {
+    "edges": 4,
+    "faces": 6,
+    "vertices": 2
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Shaft.1",
+      "op": "shaft",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Sketch.2",
+      "op": "sketch",
+      "status": "ok",
+      "step": 2
+    },
+    {
+      "message": "",
+      "name": "Groove.1",
+      "op": "groove",
+      "status": "ok",
+      "step": 3
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 31415.9265358979
+}

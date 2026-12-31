@@ -1,0 +1,53 @@
+{
+  "description": "Sweep, explicit: a circle of radius 5 on xy swept along a quarter arc of radius 50 on yz that leaves the circle's centre along z: a quarter torus, area 2 pi 5 (pi / 2) 50.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 5
+          }
+        }
+      ]
+    },
+    {
+      "op": "sketch",
+      "plane": "yz",
+      "elements": [
+        {
+          "arc": {
+            "center": [
+              50,
+              0
+            ],
+            "start": [
+              50,
+              50
+            ],
+            "end": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "op": "sweep",
+      "profile": 0,
+      "guide": 1
+    }
+  ],
+  "measure": "last",
+  "expected_mismatch": {
+    "CO-12": [
+      "counts"
+    ]
+  }
+}

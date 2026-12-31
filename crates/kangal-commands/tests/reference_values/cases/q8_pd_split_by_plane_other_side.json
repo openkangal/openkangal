@@ -1,0 +1,45 @@
+{
+  "description": "The same block split by the same plane, the other side kept.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10
+    },
+    {
+      "op": "plane",
+      "plane": "yz",
+      "offset": 15
+    },
+    {
+      "op": "split",
+      "cutter": 2,
+      "other_side": true
+    }
+  ]
+}

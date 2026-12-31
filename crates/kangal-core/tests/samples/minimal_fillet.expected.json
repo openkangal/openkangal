@@ -1,0 +1,41 @@
+{
+  "constraints": {
+    "Sketch.1": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "EdgeFillet.1",
+      "EdgeFillet"
+    ]
+  ],
+  "name": "minimal fillet",
+  "sketch_elements": {
+    "Sketch.1": 5
+  },
+  "solids": 1,
+  "volume": 14749.599062258318
+}

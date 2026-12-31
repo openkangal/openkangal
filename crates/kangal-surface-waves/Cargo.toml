@@ -1,0 +1,16 @@
+[package]
+name = "kangal-surface-waves"
+description = "OpenKangal waves on bodies that are large against the wave: currents on their skins without a mesh of the air, waves past edges, dishes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+faer = { version = "0.24", default-features = false, features = ["std", "linalg"] }
+kangal-field = { path = "../kangal-field" }
+kangal-linsolve = { path = "../kangal-linsolve" }
+kangal-waves = { path = "../kangal-waves" }

@@ -1,0 +1,47 @@
+{
+  "description": "The same rectangle turned 90 degrees.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              10,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              10,
+              30
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "shaft",
+      "angle": 90
+    }
+  ]
+}

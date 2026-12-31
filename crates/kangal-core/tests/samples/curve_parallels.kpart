@@ -1,0 +1,425 @@
+{
+  "document": {
+    "counters": {
+      "Axis System": 1,
+      "Geometrical Set": 1,
+      "Helix": 3,
+      "Line": 1,
+      "Parallel": 2,
+      "Point": 6,
+      "Polyline": 1,
+      "Sphere": 1,
+      "Spline": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 20,
+        "kind": "AxisSystems",
+        "name": "Axis Systems"
+      },
+      {
+        "hidden": false,
+        "id": 21,
+        "kind": {
+          "AxisSystem": {
+            "Standard": {
+              "reversed": [
+                false,
+                false,
+                false
+              ],
+              "x": {
+                "Plane": 7
+              }
+            }
+          }
+        },
+        "name": "Axis System.1"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": false,
+        "id": 5,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 10.0
+            }
+          }
+        },
+        "name": "Point.2"
+      },
+      {
+        "hidden": false,
+        "id": 7,
+        "kind": {
+          "RefLine": {
+            "PointPoint": {
+              "end": 0.0,
+              "first": {
+                "Plane": 5
+              },
+              "second": {
+                "Plane": 6
+              },
+              "start": 0.0
+            }
+          }
+        },
+        "name": "Line.1"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 6.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.3"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 20.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.4"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 15.0,
+              "y": 30.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.5"
+      },
+      {
+        "hidden": false,
+        "id": 15,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 30.0,
+              "y": 20.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.6"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "GeometricalSet": {}
+        },
+        "name": "Geometrical Set.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "Helix": {
+            "axis": {
+              "Plane": 7
+            },
+            "clockwise": false,
+            "height": 15.0,
+            "inward": false,
+            "kind": "PitchRevolutions",
+            "pitch": 2.5,
+            "revolutions": 4.0,
+            "start": {
+              "Plane": 8
+            },
+            "start_angle": 0.0,
+            "taper": 0.0
+          }
+        },
+        "name": "Helix.1"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "Helix": {
+            "axis": {
+              "Plane": 7
+            },
+            "clockwise": false,
+            "height": 15.0,
+            "inward": false,
+            "kind": "HeightRevolutions",
+            "pitch": 2.5,
+            "revolutions": 4.0,
+            "start": {
+              "Plane": 8
+            },
+            "start_angle": 0.0,
+            "taper": 0.0
+          }
+        },
+        "name": "Helix.2"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "Helix": {
+            "axis": {
+              "Plane": 7
+            },
+            "clockwise": false,
+            "end_pitch": 5.0,
+            "height": 15.0,
+            "inward": false,
+            "kind": "HeightPitch",
+            "pitch": 2.5,
+            "revolutions": 4.0,
+            "start": {
+              "Plane": 8
+            },
+            "start_angle": 0.0,
+            "taper": 0.0
+          }
+        },
+        "name": "Helix.3"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "Spline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 13
+              },
+              {
+                "Plane": 14
+              },
+              {
+                "Plane": 15
+              }
+            ],
+            "tangents": [
+              {
+                "direction": {
+                  "Plane": 7
+                },
+                "point": 1
+              }
+            ]
+          }
+        },
+        "name": "Spline.1"
+      },
+      {
+        "hidden": false,
+        "id": 17,
+        "kind": {
+          "Polyline": {
+            "closed": false,
+            "points": [
+              {
+                "Plane": 13
+              },
+              {
+                "Plane": 14
+              },
+              {
+                "Plane": 15
+              }
+            ],
+            "radius": 0.0
+          }
+        },
+        "name": "Polyline.1"
+      },
+      {
+        "hidden": false,
+        "id": 18,
+        "kind": {
+          "Parallel": {
+            "curve": {
+              "Plane": 17
+            },
+            "distance": 3.0,
+            "geodesic": false,
+            "reversed": false,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Parallel.1"
+      },
+      {
+        "hidden": false,
+        "id": 19,
+        "kind": {
+          "Parallel": {
+            "curve": {
+              "Plane": 17
+            },
+            "distance": 3.0,
+            "geodesic": false,
+            "reversed": true,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Parallel.2"
+      },
+      {
+        "hidden": false,
+        "id": 22,
+        "kind": {
+          "Sphere": {
+            "axis_system": {
+              "Plane": 21
+            },
+            "center": {
+              "Plane": 8
+            },
+            "meridian_end": 2.356194490192345,
+            "meridian_start": -2.356194490192345,
+            "parallel_end": 0.7853981633974483,
+            "parallel_start": -0.7853981633974483,
+            "radius": 20.0,
+            "whole": false
+          }
+        },
+        "name": "Sphere.1"
+      }
+    ],
+    "name": "curve leftovers",
+    "next_id": 23
+  },
+  "format": "kpart",
+  "id": "a40210b9-3484-40d2-80ed-9ae839d4274e",
+  "modified": "2026-12-10T18:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

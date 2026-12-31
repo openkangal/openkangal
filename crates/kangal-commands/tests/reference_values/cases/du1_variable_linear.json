@@ -1,0 +1,53 @@
+{
+  "description": "DU1: a vertical edge of a 60 x 40 x 20 block filleted from radius 3 at the bottom to 8 at the top, linear variation.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              60,
+              40
+            ],
+            [
+              0,
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 20
+    },
+    {
+      "op": "variable_fillet",
+      "edge": [
+        60,
+        0,
+        10
+      ],
+      "radii": [
+        3,
+        8
+      ],
+      "law": "linear"
+    }
+  ],
+  "expected_mismatch": {
+    "CO-15": [
+      "area"
+    ]
+  }
+}

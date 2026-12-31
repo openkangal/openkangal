@@ -1,0 +1,41 @@
+{
+  "area": 785.398163397448,
+  "case": "q8_close_surface_tube",
+  "cog": [
+    -1.3491310016214e-16,
+    -3.93499093636422e-17,
+    10.0
+  ],
+  "counts": {
+    "edges": 2,
+    "faces": 3,
+    "vertices": 0
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Extrude.1",
+      "op": "surface_extrude",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "CloseSurface.1",
+      "op": "close_surface",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 1570.7963267949
+}

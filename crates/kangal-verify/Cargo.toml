@@ -1,0 +1,31 @@
+[package]
+name = "kangal-verify"
+description = "Reference problems with known answers, and the table that compares them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-analysis = { path = "../kangal-analysis" }
+kangal-crack = { path = "../kangal-crack" }
+kangal-field = { path = "../kangal-field" }
+kangal-response = { path = "../kangal-response" }
+kangal-sound = { path = "../kangal-sound" }
+kangal-fe = { path = "../kangal-fe" }
+kangal-burn = { path = "../kangal-burn" }
+kangal-flow = { path = "../kangal-flow" }
+kangal-volmesh = { path = "../kangal-volmesh" }
+kangal-kernel = { path = "../kangal-kernel" }
+kangal-form = { path = "../kangal-form" }
+kangal-shell = { path = "../kangal-shell" }
+kangal-impact = { path = "../kangal-impact" }
+kangal-motion = { path = "../kangal-motion" }
+kangal-network = { path = "../kangal-network" }
+kangal-topology = { path = "../kangal-topology" }
+kangal-voxel = { path = "../kangal-voxel" }
+kangal-layup = { path = "../kangal-layup" }

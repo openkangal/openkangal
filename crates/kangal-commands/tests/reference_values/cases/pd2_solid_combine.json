@@ -1,0 +1,8 @@
+{
+  "description": "PD2. Solid Combine of a rectangle on xy and a triangle on zx: a wedge both views agree on.",
+  "steps": [
+    {"op": "sketch", "plane": "xy", "elements": [{"polygon": [[0, 0], [40, 0], [40, 20], [0, 20]]}]},
+    {"op": "sketch", "plane": "zx", "elements": [{"polygon": [[0, 0], [0, 40], [15, 0]]}]},
+    {"op": "solid_combine", "first": 0, "second": 1}
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "constraints": {
+    "Sketch.1": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Point.2",
+      "RefPoint"
+    ],
+    [
+      "Point.3",
+      "RefPoint"
+    ],
+    [
+      "Point.4",
+      "RefPoint"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Plane.1",
+      "RefPlane"
+    ],
+    [
+      "Point.5",
+      "RefPoint"
+    ],
+    [
+      "Point.6",
+      "RefPoint"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Polyline.1",
+      "Polyline"
+    ],
+    [
+      "Circle.1",
+      "Circle"
+    ],
+    [
+      "Revolute.1",
+      "SurfaceRevolve"
+    ],
+    [
+      "Intersect.1",
+      "Intersection"
+    ],
+    [
+      "Polyline.2",
+      "Polyline"
+    ],
+    [
+      "Project.1",
+      "Projection"
+    ],
+    [
+      "Boundary.1",
+      "Boundary"
+    ],
+    [
+      "Extract.1",
+      "Extract"
+    ]
+  ],
+  "name": "Part1",
+  "sheets": 2,
+  "sketch_elements": {
+    "Sketch.1": 6
+  },
+  "solids": 0,
+  "volume": -0.0,
+  "wires": 6
+}

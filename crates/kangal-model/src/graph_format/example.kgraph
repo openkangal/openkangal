@@ -1,0 +1,102 @@
+{
+  "format": "kgraph",
+  "version": 1,
+  "id": "8d7f7f0c-6f0e-4a52-9d2c-0a5a4a0d5a11",
+  "origin": "1b2c3d4e-0000-4000-8000-000000000001",
+  "created": "2026-12-26T10:00:00Z",
+  "modified": "2026-12-26T11:00:00Z",
+  "revision": { "label": "A.1", "author": "a", "date": "2026-12-26T10:00:00Z", "comment": "c", "content_hash": "sha256:00" },
+  "document": {
+    "name": "Graph1",
+    "part_number": "G-1",
+    "description": "A bracket made lighter.",
+    "properties": { "Project": "Bracket" },
+    "units": "in",
+    "documents": [
+      { "id": "a-1", "kind": "analysis", "name": "Bracket", "part_number": "B-1", "path": "Bracket.kanalysis", "revision": { "label": "B.2", "content_hash": "sha256:01" } },
+      { "id": "a-2", "kind": "part", "name": "Plate" },
+      { "id": "a-3", "kind": "product", "name": "Pump" }
+    ],
+    "graph": {
+      "graph": {
+        "nodes": [
+          {
+            "id": 1,
+            "type": "design.variable@1",
+            "constants": { "value": [{ "Number": 4.0 }] },
+            "options": { "of": { "Text": "a-1|{u:3}" } },
+            "flags": { "value": { "graft": true, "flatten": true, "simplify": true, "reverse": true } },
+            "matching": "cross",
+            "by_order": true
+          },
+          { "id": 2, "type": "study.static@1", "options": { "study": { "Text": "a-1|4" } } }
+        ],
+        "wires": [{ "from": { "node": 1, "port": "value" }, "to": { "node": 2, "port": "scale" } }],
+        "outputs": [{ "id": 3, "name": "mass", "kind": "number", "from": { "node": 2, "port": "mass" } }],
+        "next_id": 4
+      },
+      "layout": {
+        "positions": { "1": [10.0, 20.0] },
+        "groups": [{ "name": "Design", "nodes": [1], "colour": [200, 210, 220] }],
+        "colours": { "1": [1, 2, 3] },
+        "names": { "1": "Thickness" },
+        "notes": [{ "text": "Begin here", "at": [0.0, 5.0] }],
+        "hidden": [2]
+      },
+      "feedback": [
+        {
+          "from": { "node": 2, "port": "mass" },
+          "to": { "node": 1, "port": "value" },
+          "start": [
+            { "Number": 4.5 },
+            { "Integer": -2 },
+            { "Bool": true },
+            { "Text": "steel" },
+            { "Point": [1.0, 2.0, 3.0] },
+            { "Vector": [0.0, 0.0, 1.0] },
+            { "Plane": { "origin": [0.0, 0.0, 0.0], "x": [1.0, 0.0, 0.0], "y": [0.0, 1.0, 0.0] } },
+            { "Domain": { "start": 0.5, "end": 2.5 } },
+            { "Handle": { "of": "Heat", "what": "temperature", "stamp": 18446744073709551615, "state": 2 } }
+          ]
+        }
+      ]
+    },
+    "history": {
+      "rounds": [
+        {
+          "design": [[1, 4.5]],
+          "fed": [[{ "Number": 4.5 }]],
+          "values": [[{ "node": 2, "port": "mass" }, [{ "Number": 0.8 }]]],
+          "holds": true,
+          "troubles": [{ "node": 2, "why": "no mesh" }]
+        }
+      ],
+      "first": 0,
+      "end": { "Settled": { "holds": null } },
+      "best": { "rounds": [0], "allowed": true },
+      "next": [[{ "Number": 0.8 }]],
+      "stamps": { "1": 11, "2": 12 },
+      "designs": {
+        "stamp": 7,
+        "all": [
+          {
+            "settings": [{ "of": "a-1|{u:3}", "value": 4.5 }],
+            "made": {
+              "Ok": [
+                [{ "block": "design.study_result@1", "options": { "study": { "Text": "a-1|4" } } }, { "Ok": [{ "Number": 0.8 }] }],
+                [{ "block": "design.study_result@1", "options": {} }, { "Err": "no study chosen" }]
+              ]
+            }
+          },
+          { "settings": [], "made": { "Err": "Pad.1 fails" } }
+        ]
+      },
+      "tasks": [
+        { "key": 21, "made": { "Ok": { "mass": [[{ "Number": 0.8 }]] } } },
+        { "key": 22, "made": { "Err": { "Task": "no load" } } },
+        { "key": 23, "made": { "Err": { "Design": "Pad.1 fails" } } }
+      ]
+    },
+    "same": { "stamp": 7, "sources": [7, 8] }
+  }
+}

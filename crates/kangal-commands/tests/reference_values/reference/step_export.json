@@ -1,0 +1,60 @@
+{
+  "about": "STEP files written by OpenKangal (tests/step_export.rs with KANGAL_STEP_OUT), opened in another CAD program and measured there: the main body, volume mm3, area mm2, centre of gravity mm.",
+  "parts": [
+    {
+      "part": "flange",
+      "file": "flange_step.stp",
+      "volume": 172055.06330708,
+      "area": 35275.6614228406,
+      "cog": [
+        -2.25217245241544e-14,
+        11.1576621046619,
+        6.84165162003822e-13
+      ]
+    },
+    {
+      "part": "flanged_tee",
+      "file": "flanged_tee_step_ap242.stp",
+      "volume": 433094.49714929,
+      "area": 151828.483083953,
+      "cog": [
+        2.88694873277203e-06,
+        -1.32779453567148e-06,
+        23.1536836090308
+      ]
+    },
+    {
+      "part": "gearbox_housing",
+      "file": "gearbox_housing_step.stp",
+      "volume": 495783.438380086,
+      "area": 151976.011810806,
+      "cog": [
+        0.365605868612172,
+        -2.26923485822275e-07,
+        26.6655706129602
+      ]
+    },
+    {
+      "part": "faucet_body",
+      "file": "faucet_body_step_ap242.stp",
+      "volume": 71082.6755486331,
+      "area": 63826.0072233941,
+      "cog": [
+        22.0733737872937,
+        6.62714814253169e-07,
+        70.2565027932306
+      ]
+    },
+    {
+      "part": "impeller",
+      "file": "impeller_step.stp",
+      "volume": 89719.0701758682,
+      "area": 17674.143180443,
+      "cog": [
+        -1.21646587110442e-06,
+        -0.0175045098322237,
+        10.8714409810268
+      ]
+    }
+  ]
+}

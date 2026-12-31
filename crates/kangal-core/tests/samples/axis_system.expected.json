@@ -1,0 +1,84 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0,
+    "Sketch.3": 0,
+    "Sketch.4": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Axis System.1",
+      "AxisSystem"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Pocket.1",
+      "Pocket"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "UserPattern.1",
+      "UserPattern"
+    ],
+    [
+      "CircPattern.1",
+      "CircPattern"
+    ],
+    [
+      "Scaling.1",
+      "Scaling"
+    ],
+    [
+      "Sketch.4",
+      "Sketch"
+    ]
+  ],
+  "name": "axis systems",
+  "sketch_elements": {
+    "Sketch.1": 4,
+    "Sketch.2": 1,
+    "Sketch.3": 3,
+    "Sketch.4": 4
+  },
+  "solids": 1,
+  "volume": 27000.0,
+  "warnings": [
+    ["Pocket.1", "warn_removes_nothing"],
+    ["UserPattern.1", "warn_copies_nothing"],
+    ["CircPattern.1", "warn_copies_nothing"]
+  ]
+}

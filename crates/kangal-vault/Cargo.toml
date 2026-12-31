@@ -1,0 +1,16 @@
+[package]
+name = "kangal-vault"
+description = "OpenKangal vault core: content-addressed object store, items with revisions and iterations, locks, lifecycle, where-used and a semantic diff. No I/O: stores are traits."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-base = { path = "../kangal-base" }
+kangal-name = { path = "../kangal-name" }
+serde.workspace = true
+serde_json.workspace = true

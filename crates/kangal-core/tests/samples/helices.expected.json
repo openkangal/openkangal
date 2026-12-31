@@ -1,0 +1,74 @@
+{
+  "constraints": {},
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Point.2",
+      "RefPoint"
+    ],
+    [
+      "Line.1",
+      "RefLine"
+    ],
+    [
+      "Point.3",
+      "RefPoint"
+    ],
+    [
+      "Point.4",
+      "RefPoint"
+    ],
+    [
+      "Point.5",
+      "RefPoint"
+    ],
+    [
+      "Point.6",
+      "RefPoint"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Helix.1",
+      "Helix"
+    ],
+    [
+      "Helix.2",
+      "Helix"
+    ],
+    [
+      "Spline.1",
+      "Spline"
+    ],
+    [
+      "Spline.2",
+      "Spline"
+    ]
+  ],
+  "name": "helices and splines",
+  "sketch_elements": {},
+  "solids": 0,
+  "volume": -0.0,
+  "wires": 4
+}

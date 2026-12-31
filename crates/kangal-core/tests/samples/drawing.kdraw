@@ -1,0 +1,1025 @@
+{
+  "document": {
+    "active_sheet": 1,
+    "callouts": 2,
+    "description": "Bracket",
+    "documents": [
+      {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "kind": "part",
+        "name": "Bracket",
+        "part_number": "BRK-001",
+        "path": "Bracket.kpart"
+      }
+    ],
+    "name": "Bracket drawing",
+    "next_id": 25,
+    "part_number": "DRW-001",
+    "properties": {
+      "Created by": "A. Designer"
+    },
+    "sheets": [
+      {
+        "annotations": [
+          {
+            "at": [
+              30.0,
+              40.0
+            ],
+            "id": 14,
+            "kind": {
+              "Text": {
+                "frame": "Rectangle",
+                "text": "Unless stated: ISO 2768-m"
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "id": 6,
+            "name": "logo.dxf",
+            "position": [
+              20.0,
+              20.0
+            ],
+            "size": [
+              30.0,
+              10.0
+            ],
+            "strokes": [
+              {
+                "pen": {
+                  "width": 0.35
+                },
+                "prim": {
+                  "Polyline": {
+                    "closed": true,
+                    "points": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        30.0,
+                        0.0
+                      ],
+                      [
+                        30.0,
+                        10.0
+                      ],
+                      [
+                        0.0,
+                        10.0
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "id": 1,
+        "name": "Sheet.1",
+        "orientation": "Landscape",
+        "paper": "A0",
+        "projection": "FirstAngle",
+        "scale": 1.0,
+        "tables": [
+          {
+            "at": [
+              30.0,
+              280.0
+            ],
+            "content": {
+              "Cells": {
+                "file": "C:/tables/revisions.csv",
+                "header": true,
+                "rows": [
+                  [
+                    "Rev",
+                    "Change"
+                  ],
+                  [
+                    "A",
+                    "First issue"
+                  ]
+                ]
+              }
+            },
+            "id": 15
+          },
+          {
+            "at": [
+              230.0,
+              46.0
+            ],
+            "content": {
+              "Bom": {
+                "cells": {
+                  "BRK-001": [
+                    "S235"
+                  ]
+                },
+                "columns": [
+                  "Material"
+                ],
+                "look": {
+                  "columns": [
+                    {
+                      "source": "Number"
+                    },
+                    {
+                      "source": "Part Number",
+                      "title": "Name",
+                      "width": 40.0
+                    }
+                  ],
+                  "down": true,
+                  "levels": true,
+                  "order": "Number",
+                  "split": 20
+                },
+                "recap": [
+                  {
+                    "part_number": "BRK-001",
+                    "quantity": 1
+                  }
+                ],
+                "rows": [
+                  {
+                    "key": "brk-001",
+                    "level": 1,
+                    "number": "P-101",
+                    "part_number": "BRK-001",
+                    "quantity": 1,
+                    "texts": {
+                      "Material": "S235"
+                    }
+                  }
+                ],
+                "view": 2
+              }
+            },
+            "id": 16
+          },
+          {
+            "at": [
+              30.0,
+              200.0
+            ],
+            "content": {
+              "Holes": {
+                "origin": [
+                  -40.0,
+                  -20.0
+                ],
+                "rows": [
+                  {
+                    "center": [
+                      -20.0,
+                      0.0
+                    ],
+                    "diameter": 8.0,
+                    "label": "A1"
+                  },
+                  {
+                    "center": [
+                      20.0,
+                      0.0
+                    ],
+                    "diameter": 8.0,
+                    "label": "A2"
+                  }
+                ],
+                "view": 2
+              }
+            },
+            "id": 22
+          },
+          {
+            "at": [
+              30.0,
+              150.0
+            ],
+            "content": {
+              "Points": {
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "rows": [
+                  {
+                    "label": "P1",
+                    "lost": true,
+                    "point": {
+                      "among": 12,
+                      "edge": [
+                        0,
+                        3
+                      ],
+                      "last": {
+                        "Line": {
+                          "a": [
+                            -50.0,
+                            -20.0
+                          ],
+                          "b": [
+                            50.0,
+                            -20.0
+                          ]
+                        }
+                      },
+                      "point": "Start"
+                    }
+                  }
+                ],
+                "view": 2
+              }
+            },
+            "id": 23
+          }
+        ],
+        "views": [
+          {
+            "annotations": [
+              {
+                "at": [
+                  30.0,
+                  -30.0
+                ],
+                "id": 10,
+                "kind": {
+                  "Text": {
+                    "height": 5.0,
+                    "leader": {
+                      "Edge": {
+                        "edge": {
+                          "among": 12,
+                          "edge": [
+                            0,
+                            3
+                          ],
+                          "last": {
+                            "Line": {
+                              "a": [
+                                -50.0,
+                                -20.0
+                              ],
+                              "b": [
+                                50.0,
+                                -20.0
+                              ]
+                            }
+                          }
+                        },
+                        "near": [
+                          10.0,
+                          -20.0
+                        ]
+                      }
+                    },
+                    "text": "Break the edges"
+                  }
+                }
+              },
+              {
+                "at": [
+                  40.0,
+                  30.0
+                ],
+                "id": 11,
+                "kind": {
+                  "Balloon": {
+                    "part": "brk-001",
+                    "target": {
+                      "Edge": {
+                        "edge": {
+                          "among": 12,
+                          "edge": [
+                            0,
+                            3
+                          ],
+                          "last": {
+                            "Line": {
+                              "a": [
+                                -50.0,
+                                -20.0
+                              ],
+                              "b": [
+                                50.0,
+                                -20.0
+                              ]
+                            }
+                          }
+                        },
+                        "near": [
+                          10.0,
+                          -20.0
+                        ]
+                      }
+                    },
+                    "text": "1"
+                  }
+                }
+              },
+              {
+                "at": [
+                  0.0,
+                  -30.0
+                ],
+                "id": 12,
+                "kind": {
+                  "Roughness": {
+                    "a": "Ra 1.6",
+                    "leader": true,
+                    "process": "Removal",
+                    "target": {
+                      "Edge": {
+                        "edge": {
+                          "among": 12,
+                          "edge": [
+                            0,
+                            3
+                          ],
+                          "last": {
+                            "Line": {
+                              "a": [
+                                -50.0,
+                                -20.0
+                              ],
+                              "b": [
+                                50.0,
+                                -20.0
+                              ]
+                            }
+                          }
+                        },
+                        "near": [
+                          10.0,
+                          -20.0
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "at": [
+                  -30.0,
+                  -30.0
+                ],
+                "id": 17,
+                "kind": {
+                  "Text": {
+                    "frame": "Flag",
+                    "leader": {
+                      "Edge": {
+                        "edge": {
+                          "among": 12,
+                          "edge": [
+                            0,
+                            3
+                          ],
+                          "last": {
+                            "Line": {
+                              "a": [
+                                -50.0,
+                                -20.0
+                              ],
+                              "b": [
+                                50.0,
+                                -20.0
+                              ]
+                            }
+                          }
+                        },
+                        "near": [
+                          10.0,
+                          -20.0
+                        ]
+                      }
+                    },
+                    "links": {
+                      "PartNumber": "BRK-001"
+                    },
+                    "text": "<PartNumber>"
+                  }
+                }
+              },
+              {
+                "at": [
+                  -25.0,
+                  10.0
+                ],
+                "id": 18,
+                "kind": {
+                  "Arrow": {
+                    "from": [
+                      -40.0,
+                      20.0
+                    ]
+                  }
+                }
+              },
+              {
+                "at": [
+                  20.0,
+                  -35.0
+                ],
+                "id": 19,
+                "kind": {
+                  "DatumTarget": {
+                    "area": "Ø6",
+                    "label": "A1",
+                    "radius": 3.0,
+                    "target": {
+                      "Edge": {
+                        "edge": {
+                          "among": 12,
+                          "edge": [
+                            0,
+                            3
+                          ],
+                          "last": {
+                            "Line": {
+                              "a": [
+                                -50.0,
+                                -20.0
+                              ],
+                              "b": [
+                                50.0,
+                                -20.0
+                              ]
+                            }
+                          }
+                        },
+                        "near": [
+                          10.0,
+                          -20.0
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "at": [
+                  50.0,
+                  -40.0
+                ],
+                "id": 20,
+                "kind": {
+                  "Weld": {
+                    "all_around": true,
+                    "field": true,
+                    "finish": "Concave",
+                    "length": "100",
+                    "seam": 3,
+                    "side": "Both",
+                    "size": "a5",
+                    "tail": "111",
+                    "target": {
+                      "Edge": {
+                        "edge": {
+                          "among": 12,
+                          "edge": [
+                            0,
+                            3
+                          ],
+                          "last": {
+                            "Line": {
+                              "a": [
+                                -50.0,
+                                -20.0
+                              ],
+                              "b": [
+                                50.0,
+                                -20.0
+                              ]
+                            }
+                          }
+                        },
+                        "near": [
+                          10.0,
+                          -20.0
+                        ]
+                      }
+                    },
+                    "weld": "Fillet"
+                  }
+                }
+              },
+              {
+                "at": [
+                  25.0,
+                  -45.0
+                ],
+                "id": 21,
+                "kind": {
+                  "Coordinate": {
+                    "target": {
+                      "Point": [
+                        10.0,
+                        -20.0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "at": [
+                  -10.0,
+                  -20.0
+                ],
+                "id": 13,
+                "kind": {
+                  "AreaFill": {
+                    "holes": [
+                      [
+                        [
+                          -2.0,
+                          -18.0
+                        ],
+                        [
+                          0.0,
+                          -14.0
+                        ],
+                        [
+                          2.0,
+                          -18.0
+                        ]
+                      ]
+                    ],
+                    "pattern": [
+                      45.0,
+                      2.5
+                    ],
+                    "points": [
+                      [
+                        -10.0,
+                        -20.0
+                      ],
+                      [
+                        10.0,
+                        -20.0
+                      ],
+                      [
+                        0.0,
+                        -10.0
+                      ]
+                    ]
+                  }
+                }
+              }
+            ],
+            "axes": true,
+            "cache": {
+              "edges": [
+                {
+                  "prim": {
+                    "Line": {
+                      "a": [
+                        -50.0,
+                        -20.0
+                      ],
+                      "b": [
+                        50.0,
+                        -20.0
+                      ]
+                    }
+                  },
+                  "source": [
+                    0,
+                    3
+                  ]
+                },
+                {
+                  "kind": "Silhouette",
+                  "prim": {
+                    "Circle": {
+                      "center": [
+                        0.0,
+                        0.0
+                      ],
+                      "radius": 8.0
+                    }
+                  },
+                  "visible": false
+                }
+              ],
+              "fingerprint": "0123456789abcdef",
+              "marks": [
+                {
+                  "center": [
+                    0.0,
+                    0.0
+                  ],
+                  "kind": "Center",
+                  "lines": [
+                    {
+                      "Line": {
+                        "a": [
+                          -11.0,
+                          0.0
+                        ],
+                        "b": [
+                          11.0,
+                          0.0
+                        ]
+                      }
+                    },
+                    {
+                      "Line": {
+                        "a": [
+                          0.0,
+                          -11.0
+                        ],
+                        "b": [
+                          0.0,
+                          11.0
+                        ]
+                      }
+                    }
+                  ],
+                  "radius": 8.0
+                },
+                {
+                  "bend": {
+                    "angle": 90.0,
+                    "radius": 2.0,
+                    "up": true
+                  },
+                  "center": [
+                    0.0,
+                    20.0
+                  ],
+                  "kind": "Bend",
+                  "lines": [
+                    {
+                      "Line": {
+                        "a": [
+                          -11.0,
+                          20.0
+                        ],
+                        "b": [
+                          11.0,
+                          20.0
+                        ]
+                      }
+                    }
+                  ],
+                  "radius": 2.0
+                }
+              ]
+            },
+            "center_marks": true,
+            "dimensions": [
+              {
+                "arrow": "Filled",
+                "at": [
+                  0.0,
+                  -35.0
+                ],
+                "gaps": [
+                  {
+                    "from": 3.0,
+                    "line": 1,
+                    "to": 5.0
+                  }
+                ],
+                "generated": "Pad.1\\FirstLimit",
+                "id": 7,
+                "kind": {
+                  "Linear": {
+                    "orientation": "Horizontal"
+                  }
+                },
+                "look": {
+                  "arrows": "Outside",
+                  "chamfer": "Length",
+                  "decimals": 1,
+                  "frame": "Reference",
+                  "inches": 3,
+                  "keep_zeros": true,
+                  "spacing": 9.0
+                },
+                "prefix": "2x",
+                "refs": [
+                  {
+                    "among": 12,
+                    "edge": [
+                      0,
+                      3
+                    ],
+                    "last": {
+                      "Line": {
+                        "a": [
+                          -50.0,
+                          -20.0
+                        ],
+                        "b": [
+                          50.0,
+                          -20.0
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "text_shift": 4.0,
+                "tolerance": {
+                  "Class": {
+                    "class": "h7",
+                    "values": true
+                  }
+                }
+              }
+            ],
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "gdt": [
+              {
+                "at": [
+                  20.0,
+                  -50.0
+                ],
+                "attach": {
+                  "Dimension": 7
+                },
+                "id": 8,
+                "kind": {
+                  "Frame": {
+                    "all_around": true,
+                    "characteristic": "Parallelism",
+                    "datums": [
+                      "A",
+                      "B(M)"
+                    ],
+                    "modifier": "M",
+                    "second": {
+                      "characteristic": "Flatness",
+                      "value": "0.02"
+                    },
+                    "value": "0.05"
+                  }
+                }
+              },
+              {
+                "at": [
+                  -30.0,
+                  -32.0
+                ],
+                "attach": {
+                  "Edge": {
+                    "edge": {
+                      "among": 12,
+                      "edge": [
+                        0,
+                        3
+                      ],
+                      "last": {
+                        "Line": {
+                          "a": [
+                            -50.0,
+                            -20.0
+                          ],
+                          "b": [
+                            50.0,
+                            -20.0
+                          ]
+                        }
+                      }
+                    },
+                    "near": [
+                      -30.0,
+                      -20.0
+                    ]
+                  }
+                },
+                "id": 9,
+                "kind": {
+                  "Datum": {
+                    "letter": "A"
+                  }
+                },
+                "lost": true
+              }
+            ],
+            "hidden_lines": true,
+            "id": 2,
+            "kind": "Front",
+            "name": "Front view",
+            "position": [
+              400.0,
+              500.0
+            ],
+            "scale": 1.0,
+            "source": "11111111-1111-4111-8111-111111111111"
+          },
+          {
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "id": 3,
+            "kind": {
+              "Projection": {
+                "direction": "Left",
+                "parent": 2
+              }
+            },
+            "look": {
+              "free": true,
+              "tangent": "Thin"
+            },
+            "name": "Left view",
+            "position": [
+              400.0,
+              500.0
+            ],
+            "scale": 1.0,
+            "source": "11111111-1111-4111-8111-111111111111"
+          },
+          {
+            "cache": {
+              "hatch": [
+                [
+                  [
+                    [
+                      -50.0,
+                      0.0
+                    ],
+                    [
+                      50.0,
+                      0.0
+                    ],
+                    [
+                      50.0,
+                      40.0
+                    ]
+                  ]
+                ]
+              ],
+              "hatch_parts": [
+                1
+              ]
+            },
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "id": 4,
+            "ident": "A",
+            "kind": {
+              "Section": {
+                "flip": true,
+                "from": [
+                  -60.0,
+                  0.0
+                ],
+                "parent": 2,
+                "steps": [
+                  [
+                    80.0,
+                    12.0
+                  ]
+                ],
+                "to": [
+                  60.0,
+                  0.0
+                ]
+              }
+            },
+            "look": {
+              "cut_only": true,
+              "depth": 25.0,
+              "hatch": {
+                "angle": 30.0,
+                "per_part": true,
+                "spacing": 2.0
+              },
+              "no_label": true,
+              "uncut": [
+                "BOLT-M8"
+              ],
+              "unfolded": true
+            },
+            "name": "Section view A-A",
+            "position": [
+              400.0,
+              500.0
+            ],
+            "scale": 1.0,
+            "source": "11111111-1111-4111-8111-111111111111"
+          },
+          {
+            "frame": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "id": 5,
+            "ident": "B",
+            "kind": {
+              "Detail": {
+                "center": [
+                  40.0,
+                  10.0
+                ],
+                "half": [
+                  20.0,
+                  10.0
+                ],
+                "parent": 2,
+                "radius": 15.0
+              }
+            },
+            "name": "Detail B",
+            "position": [
+              400.0,
+              500.0
+            ],
+            "scale": 1.0,
+            "source": "11111111-1111-4111-8111-111111111111"
+          }
+        ]
+      },
+      {
+        "custom": [
+          700.0,
+          300.0
+        ],
+        "id": 24,
+        "name": "Sheet.2",
+        "no_frame": true,
+        "no_title_block": true,
+        "orientation": "Landscape",
+        "paper": "A3",
+        "projection": "FirstAngle",
+        "scale": 1.0
+      }
+    ],
+    "standard": "Iso"
+  },
+  "format": "kdraw",
+  "id": "ce17013b-3218-4895-99f9-239ddfc301af",
+  "modified": "2026-12-26T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

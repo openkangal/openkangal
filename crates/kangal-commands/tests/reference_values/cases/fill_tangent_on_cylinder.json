@@ -1,0 +1,61 @@
+{
+  "description": "Fill of the top circle of a cylinder surface (radius 20, 30 long) with the cylinder as support and Tangent continuity: a dome tangent to the cylinder along the circle.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 20
+          }
+        }
+      ]
+    },
+    {
+      "op": "surface_extrude",
+      "length": 30
+    },
+    {
+      "op": "plane",
+      "plane": "xy",
+      "offset": 30
+    },
+    {
+      "op": "sketch",
+      "on": 2,
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              0,
+              0
+            ],
+            "radius": 20
+          }
+        }
+      ]
+    },
+    {
+      "op": "fill",
+      "boundary": [
+        3
+      ],
+      "supports": [
+        1
+      ],
+      "continuity": "tangent"
+    }
+  ],
+  "measure": "last",
+  "expected_mismatch": {
+    "CO-13": [
+      "area",
+      "cog"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "description": "CF-42. A pad along a direction 45 degrees from the sketch normal.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10,
+      "direction": [
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

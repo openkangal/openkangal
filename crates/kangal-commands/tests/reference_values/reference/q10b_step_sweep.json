@@ -1,0 +1,41 @@
+{
+  "area": 2413.06811959916,
+  "case": "q10b_step_sweep",
+  "cog": [
+    16.8692558074824,
+    10.5486418045912,
+    39.9453650120161
+  ],
+  "counts": {
+    "edges": 2,
+    "faces": 3,
+    "vertices": 0
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Spline.1",
+      "op": "spline",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "Rib.1",
+      "op": "rib",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 4470.96321246715
+}

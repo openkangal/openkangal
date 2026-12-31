@@ -1,0 +1,12 @@
+[package]
+name = "kangal-solve"
+description = "OpenKangal numerical constraint solver: unknowns, equations, decomposition, damped Newton with minimum-norm steps, rank-based diagnosis. Knows nothing about sketches."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]

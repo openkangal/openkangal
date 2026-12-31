@@ -1,0 +1,66 @@
+{
+  "description": "The patterned pockets mirrored in the yz plane.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              60,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 10,
+      "mirrored": true
+    },
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "circle": {
+            "center": [
+              10,
+              10
+            ],
+            "radius": 3
+          }
+        }
+      ]
+    },
+    {
+      "op": "pocket",
+      "through": true
+    },
+    {
+      "op": "rect_pattern",
+      "feature": 3,
+      "direction": "x",
+      "count": 3,
+      "spacing": 15
+    },
+    {
+      "op": "mirror",
+      "plane": "yz"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[package]
+name = "kangal-motion"
+description = "OpenKangal motion of mechanisms: bodies with joints, rigid or bending a little, the forces that drive them and those in their joints over time. Pure Rust, no platform code."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-field = { path = "../kangal-field" }

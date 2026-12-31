@@ -1,0 +1,48 @@
+[package]
+name = "kangal-analysis"
+description = "OpenKangal structural analysis: joins a B-rep solid, the volume mesher and the finite element solver into a linear static case."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kangal-limits = { path = "../kangal-limits" }
+glam.workspace = true
+# Where a long mesh stands, for the progress.
+kangal-base = { path = "../kangal-base" }
+kangal-electro = { path = "../kangal-electro" }
+kangal-fasten = { path = "../kangal-fasten" }
+kangal-composite = { path = "../kangal-composite" }
+kangal-condensed = { path = "../kangal-condensed" }
+kangal-coupled = { path = "../kangal-coupled" }
+kangal-crack = { path = "../kangal-crack" }
+kangal-fatigue = { path = "../kangal-fatigue" }
+kangal-fe = { path = "../kangal-fe" }
+kangal-field = { path = "../kangal-field" }
+kangal-burn = { path = "../kangal-burn" }
+kangal-float = { path = "../kangal-float" }
+kangal-flow = { path = "../kangal-flow" }
+kangal-geom = { path = "../kangal-geom" }
+kangal-heat = { path = "../kangal-heat" }
+kangal-ice = { path = "../kangal-ice" }
+kangal-impact = { path = "../kangal-impact" }
+kangal-linsolve = { path = "../kangal-linsolve" }
+kangal-machine = { path = "../kangal-machine" }
+kangal-midsurface = { path = "../kangal-midsurface" }
+kangal-post = { path = "../kangal-post" }
+kangal-pulse = { path = "../kangal-pulse" }
+kangal-response = { path = "../kangal-response" }
+kangal-sound = { path = "../kangal-sound" }
+kangal-rotor = { path = "../kangal-rotor" }
+kangal-shell = { path = "../kangal-shell" }
+kangal-volmesh = { path = "../kangal-volmesh" }
+kangal-waves = { path = "../kangal-waves" }
+
+[dev-dependencies]
+# Parts for the tests are built with its operations.
+kangal-kernel = { path = "../kangal-kernel" }
+kangal-handcalc = { path = "../kangal-handcalc" }

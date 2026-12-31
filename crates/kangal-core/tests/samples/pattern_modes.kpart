@@ -1,0 +1,373 @@
+{
+  "document": {
+    "counters": {
+      "CircPattern": 1,
+      "Pad": 1,
+      "Pocket": 1,
+      "Point": 4,
+      "Rotate": 2,
+      "Sketch": 2,
+      "Translate": 1
+    },
+    "features": [
+      {
+        "hidden": false,
+        "id": 1,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "name": "xy plane"
+      },
+      {
+        "hidden": false,
+        "id": 2,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "name": "yz plane"
+      },
+      {
+        "hidden": false,
+        "id": 3,
+        "kind": {
+          "Plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "zx plane"
+      },
+      {
+        "hidden": false,
+        "id": 4,
+        "kind": "Body",
+        "name": "PartBody"
+      },
+      {
+        "hidden": true,
+        "id": 5,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Circle": {
+                    "center": [
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 60.0
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.1"
+      },
+      {
+        "hidden": false,
+        "id": 6,
+        "kind": {
+          "Pad": {
+            "first": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 10.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 5
+          }
+        },
+        "name": "Pad.1"
+      },
+      {
+        "hidden": true,
+        "id": 7,
+        "kind": {
+          "Sketch": {
+            "constraints": [],
+            "elements": [
+              {
+                "curve": {
+                  "Circle": {
+                    "center": [
+                      20.0,
+                      0.0
+                    ],
+                    "radius": 3.0
+                  }
+                },
+                "id": 1,
+                "role": "Standard"
+              }
+            ],
+            "next_constraint": 1,
+            "next_element": 2,
+            "support": {
+              "Plane": 1
+            }
+          }
+        },
+        "name": "Sketch.2"
+      },
+      {
+        "hidden": false,
+        "id": 8,
+        "kind": {
+          "Pocket": {
+            "first": {
+              "kind": "Dimension",
+              "length": 5.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "mirrored": false,
+            "reversed": false,
+            "second": {
+              "kind": "Dimension",
+              "length": 0.0,
+              "offset": 0.0,
+              "target": null
+            },
+            "sketch": 7
+          }
+        },
+        "name": "Pocket.1"
+      },
+      {
+        "hidden": false,
+        "id": 9,
+        "kind": {
+          "CircPattern": {
+            "angle": 0.7853981633974483,
+            "axis": {
+              "Frame": {
+                "part": "Z"
+              }
+            },
+            "crown": {
+              "circles": 1,
+              "mode": "SpacingThickness",
+              "radial_alignment": true,
+              "spacing": 15.0,
+              "thickness": 31.0
+            },
+            "instances": 4,
+            "mode": "CompleteCrown",
+            "objects": [
+              8
+            ],
+            "reversed": false,
+            "skipped": [],
+            "total": 2.356194490192345
+          }
+        },
+        "name": "CircPattern.1"
+      },
+      {
+        "hidden": false,
+        "id": 10,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.1"
+      },
+      {
+        "hidden": false,
+        "id": 11,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 5.0,
+              "y": 7.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.2"
+      },
+      {
+        "hidden": false,
+        "id": 12,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 10.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.3"
+      },
+      {
+        "hidden": false,
+        "id": 13,
+        "kind": {
+          "RefPoint": {
+            "Coordinates": {
+              "reference": null,
+              "x": 0.0,
+              "y": 10.0,
+              "z": 0.0
+            }
+          }
+        },
+        "name": "Point.4"
+      },
+      {
+        "hidden": false,
+        "id": 14,
+        "kind": {
+          "Translation": {
+            "direction": null,
+            "distance": 10.0,
+            "mode": "PointToPoint",
+            "points": [
+              {
+                "Plane": 10
+              },
+              {
+                "Plane": 11
+              }
+            ],
+            "vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "name": "Translate.1"
+      },
+      {
+        "hidden": false,
+        "id": 15,
+        "kind": {
+          "Rotation": {
+            "angle": 1.5707963267948966,
+            "axis": null,
+            "elements": [
+              {
+                "Plane": 12
+              },
+              {
+                "Plane": 10
+              },
+              {
+                "Plane": 13
+              }
+            ],
+            "mode": "ThreePoints"
+          }
+        },
+        "name": "Rotate.1"
+      },
+      {
+        "hidden": false,
+        "id": 16,
+        "kind": {
+          "Rotation": {
+            "angle": 1.5707963267948966,
+            "axis": {
+              "Frame": {
+                "part": "Z"
+              }
+            },
+            "elements": [
+              {
+                "Plane": 3
+              },
+              {
+                "Plane": 2
+              }
+            ],
+            "mode": "AxisTwoElements"
+          }
+        },
+        "name": "Rotate.2"
+      }
+    ],
+    "name": "Part1",
+    "next_id": 17
+  },
+  "format": "kpart",
+  "id": "b2c88b61-5042-43c3-b977-28f9a1746e8d",
+  "modified": "2026-12-09T12:00:00Z",
+  "version": 1,
+  "written_by": {
+    "application": "OpenKangal",
+    "version": "0.1.1"
+  }
+}

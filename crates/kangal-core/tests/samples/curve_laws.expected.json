@@ -1,0 +1,114 @@
+{
+  "constraints": {
+    "Sketch.1": 1,
+    "Sketch.2": 0,
+    "Sketch.3": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Pad.1",
+      "Pad"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Pocket.1",
+      "Pocket"
+    ],
+    [
+      "Law.1",
+      "Law"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Point.2",
+      "RefPoint"
+    ],
+    [
+      "Line.1",
+      "RefLine"
+    ],
+    [
+      "Point.3",
+      "RefPoint"
+    ],
+    [
+      "Point.4",
+      "RefPoint"
+    ],
+    [
+      "Line.2",
+      "RefLine"
+    ],
+    [
+      "Plane.1",
+      "RefPlane"
+    ],
+    [
+      "Sketch.3",
+      "Sketch"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Points Repetition.1",
+      "PointRepetition"
+    ],
+    [
+      "Spline.1",
+      "Spline"
+    ],
+    [
+      "Parallel.1",
+      "Parallel"
+    ],
+    [
+      "Connect.1",
+      "ConnectCurve"
+    ]
+  ],
+  "name": "Part1",
+  "parameters": {
+    "relations": 1,
+    "user": [
+      "R",
+      "e"
+    ]
+  },
+  "points": 1,
+  "sketch_elements": {
+    "Sketch.1": 1,
+    "Sketch.2": 1,
+    "Sketch.3": 1
+  },
+  "solids": 1,
+  "volume": 1731781.048876464,
+  "wires": 3
+}

@@ -1,0 +1,89 @@
+{
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0
+  },
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Point.1",
+      "RefPoint"
+    ],
+    [
+      "Point.2",
+      "RefPoint"
+    ],
+    [
+      "Point.3",
+      "RefPoint"
+    ],
+    [
+      "Point.4",
+      "RefPoint"
+    ],
+    [
+      "Point.5",
+      "RefPoint"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Geometrical Set.1",
+      "GeometricalSet"
+    ],
+    [
+      "Extrude.1",
+      "SurfaceExtrude"
+    ],
+    [
+      "Deform.1",
+      "Deform"
+    ],
+    [
+      "Spline.1",
+      "Spline"
+    ],
+    [
+      "Extrude.2",
+      "SurfaceExtrude"
+    ],
+    [
+      "Untrim.1",
+      "Untrim"
+    ],
+    [
+      "Corner.1",
+      "Corner"
+    ]
+  ],
+  "name": "Part1",
+  "sheets": 4,
+  "sketch_elements": {
+    "Sketch.1": 1,
+    "Sketch.2": 2
+  },
+  "solids": 0,
+  "volume": -0.0,
+  "wires": 2
+}

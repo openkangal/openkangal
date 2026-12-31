@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuse commits that the format check would reject. It looks at the files of
+# the commit only: the whole tree takes minutes while a build runs. The whole
+# tree is checked before a push to main (cargo xtask fmt --check).
+# Enable once per clone: git config core.hooksPath .githooks
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.rs')
+[ -z "$files" ] && exit 0
+if ! echo "$files" | tr '\n' '\0' | xargs -0 rustfmt --edition 2021 --check >/dev/null 2>&1; then
+    echo "pre-commit: code is not formatted; run 'cargo xtask fmt' and commit again." >&2
+    exit 1
+fi

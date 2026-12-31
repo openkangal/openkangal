@@ -1,0 +1,47 @@
+{
+  "name": "spindle",
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Sketch.1",
+      "Sketch"
+    ],
+    [
+      "Shaft.1",
+      "Shaft"
+    ],
+    [
+      "Sketch.2",
+      "Sketch"
+    ],
+    [
+      "Groove.1",
+      "Groove"
+    ]
+  ],
+  "sketch_elements": {
+    "Sketch.1": 5,
+    "Sketch.2": 5
+  },
+  "constraints": {
+    "Sketch.1": 0,
+    "Sketch.2": 0
+  },
+  "solids": 1,
+  "volume": 35580.22193963024
+}

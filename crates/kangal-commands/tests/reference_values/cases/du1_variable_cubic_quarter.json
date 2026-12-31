@@ -1,0 +1,62 @@
+{
+  "description": "DU1: the same edge, cubic variation, 3 at the bottom, 8 at the top and 6 imposed at a quarter of the height.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              60,
+              40
+            ],
+            [
+              0,
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "pad",
+      "length": 20
+    },
+    {
+      "op": "variable_fillet",
+      "edge": [
+        60,
+        0,
+        10
+      ],
+      "radii": [
+        3,
+        8
+      ],
+      "points": [
+        [
+          60,
+          0,
+          5,
+          6
+        ]
+      ]
+    }
+  ],
+  "expected_mismatch": {
+    "CO-15": [
+      "volume",
+      "area",
+      "cog"
+    ]
+  }
+}

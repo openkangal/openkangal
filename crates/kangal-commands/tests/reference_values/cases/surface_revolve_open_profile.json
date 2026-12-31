@@ -1,0 +1,49 @@
+{
+  "description": "An open two-line profile revolved 360 degrees about a sketch axis.",
+  "steps": [
+    {
+      "op": "sketch",
+      "plane": "xy",
+      "elements": [
+        {
+          "polyline": [
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              5,
+              30
+            ]
+          ]
+        },
+        {
+          "axis": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "surface_revolve",
+      "angle": 360
+    }
+  ],
+  "measure": "last",
+  "expected_mismatch": {
+    "CO-4": [
+      "counts"
+    ]
+  }
+}

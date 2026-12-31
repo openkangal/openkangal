@@ -1,0 +1,45 @@
+{
+  "area": 3660.26123077699,
+  "case": "du1_variable_boss_rim",
+  "cog": [
+    -2.74980750904546e-09,
+    -1.67967917504691e-15,
+    4.96149989681539
+  ],
+  "counts": {
+    "edges": 3,
+    "faces": 4,
+    "vertices": 0
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "EdgeFillet.1",
+      "op": "variable_fillet",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-16",
+  "notes": [
+    "imposed point: The method AddImposedVertex failed",
+    "parameter Part1\\PartBody\\EdgeFillet.1\\VariableFillet.1\\Radius.1 = 2mm",
+    "parameter Part1\\PartBody\\EdgeFillet.1\\Activity = true"
+  ],
+  "source": "recorded reference measurement",
+  "volume": 12460.9094538342
+}

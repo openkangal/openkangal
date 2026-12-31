@@ -1,0 +1,41 @@
+{
+  "area": 8737.76621945318,
+  "case": "q10b_step_variable_fillet",
+  "cog": [
+    29.9135748334328,
+    20.0561149925157,
+    9.98942938142748
+  ],
+  "counts": {
+    "edges": 15,
+    "faces": 7,
+    "vertices": 10
+  },
+  "features": [
+    {
+      "message": "",
+      "name": "Sketch.1",
+      "op": "sketch",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "message": "",
+      "name": "Pad.1",
+      "op": "pad",
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "message": "",
+      "name": "EdgeFillet.1",
+      "op": "variable_fillet",
+      "status": "ok",
+      "step": 2
+    }
+  ],
+  "measured": "2026-12-09",
+  "notes": [],
+  "source": "recorded reference measurement",
+  "volume": 47854.9520881756
+}

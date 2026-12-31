@@ -1,0 +1,9 @@
+// openkangal macro 1
+// All parameters with their values, as a file
+let lines = ["Parameter,Value"];
+for name in parameters() {
+    lines.push(`"${replace(name, "\"", "\"\"")}",${parameter(name)}`);
+}
+if len(lines) == 1 { fail("the part has no parameters"); }
+print(`${len(lines) - 1} parameters; lengths in mm, angles in degrees`);
+save_file("parameters", "csv", join(lines, "\n"));

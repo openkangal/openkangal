@@ -1,0 +1,29 @@
+{
+  "constraints": {},
+  "features": [
+    [
+      "xy plane",
+      "Plane"
+    ],
+    [
+      "yz plane",
+      "Plane"
+    ],
+    [
+      "zx plane",
+      "Plane"
+    ],
+    [
+      "PartBody",
+      "Body"
+    ],
+    [
+      "Solid.1",
+      "DatumSolid"
+    ]
+  ],
+  "name": "post",
+  "sketch_elements": {},
+  "solids": 1,
+  "volume": 942.4777960769379
+}

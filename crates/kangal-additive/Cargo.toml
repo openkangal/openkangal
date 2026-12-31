@@ -1,0 +1,20 @@
+[package]
+name = "kangal-additive"
+description = "OpenKangal building in layers: warping, residual stress and heat of a part while it is printed, and the supports it stands on. Pure Rust, no window, no documents."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+kangal-field = { path = "../kangal-field" }
+kangal-kernel = { path = "../kangal-kernel" }
+# Which way up, and what hangs (printing).
+kangal-make = { path = "../kangal-make" }
+# Elastic bodies on a grid of cubes.
+kangal-topology = { path = "../kangal-topology" }
+kangal-voxel = { path = "../kangal-voxel" }
