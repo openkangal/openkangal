@@ -261,7 +261,7 @@ mod tests {
         assert_eq!(ended(&work), State::Ready("0.2.0".into()));
         assert_eq!(home.files(), before, "nothing is exchanged yet");
         let leaving = work.take_ready().unwrap();
-        assert_eq!(leaving.files.len(), 4);
+        assert_eq!(leaving.files.len(), 3);
         for name in Home::names() {
             let new = home.place().beside().join(NEW).join(&name);
             assert_eq!(std::fs::read_to_string(new).unwrap(), format!("{name} new"));
@@ -330,7 +330,7 @@ mod tests {
     #[test]
     fn a_program_that_is_missing_in_the_package_is_told() {
         let home = Home::new();
-        let package = package_of(&Home::names()[..3]);
+        let package = package_of(&Home::names()[..2]);
         let work = Work::begin(ask(&home, package.clone(), &package));
         assert!(matches!(ended(&work), State::Failed(Why::Package(_))));
     }

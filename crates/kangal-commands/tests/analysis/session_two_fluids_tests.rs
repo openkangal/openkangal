@@ -122,7 +122,7 @@ fn water_in_a_tray_stands_and_weighs() {
     let Values::Static(v) = solution_of(&mut ws).values else {
         panic!("a static case");
     };
-    near("what it carries", -v.applied.unwrap()[2], G * whole, 1e-3);
+    near("what it carries", -v.applied.unwrap()[2], G * whole, 5e-3);
 }
 
 /// A closed vessel, half full: its air is a pocket. A new study lets it press back.

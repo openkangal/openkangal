@@ -204,7 +204,7 @@ mod tests {
 
     #[test]
     fn a_file_that_was_changed_after_the_check_is_not_put_in_place() {
-        for which in 0..5 {
+        for which in 0..4 {
             let (home, files) = prepared();
             let before = home.files();
             let changed = home.place().beside().join(NEW).join(&files[which].name);
