@@ -30,6 +30,16 @@ help (F2).
 **Something else went wrong?** Help > Report a Problem, or the [issues](https://github.com/openkangal/openkangal/issues). Holes in security
 are reported [privately](../SECURITY.md) and are not listed here.
 
+## Repaired, not yet in the download
+
+These are mended in the source, but **the version you can download still has them**. They come with the version named here.
+
+| What happens | When | How bad | What to do meanwhile | In | Comes with |
+|---|---|---|---|---|---|
+| The gas at the tips of the blades gets far too hot, by hundreds to thousands of degrees; efficiency and pressure come out wrong, or the flow blows up | *Blade Passage* with a gas pressed together, where blades run close to a curved housing that stands still, as in a radial or a mixed-flow wheel. Straight blades in a plain pipe were hardly touched in our trial | Wrong | Do not rely on efficiency, temperature and pressure of such a run, also not when it settled. Look at the temperature: a spot much hotter than the gas behind is this fault. Compute such studies again with the repaired version | 0.1.1 | 0.1.2 |
+| A housing that stands still brakes a liquid too much; how much is not known for real wheels | *Blade Passage* with a liquid, and zones that turn with the fluid, where such a wall is cut into pieces that do not follow the round | Wrong | Take torque and efficiency with care, and compute again with the repaired version | 0.1.1 | 0.1.2 |
+| The view does not turn with two mouse buttons | In a browser | Looks | *Turn Left*, *Turn Right* and the standard views | 0.1.1 | 0.1.2 |
+
 ## Drawing parts
 
 Sketches, solids, surfaces, sheet metal, textures and graphs.

@@ -158,6 +158,52 @@ fn gas_in_a_turning_drum_turns_with_it() {
     assert!((rise / exact - 1.0).abs() < 0.01, "{rise} {exact}");
 }
 
+/// Gas without friction that turns in a drum which stands still goes on turning, also where the
+/// drum is cut into pieces that lean a little out of the round: they are no paddles.
+#[test]
+fn a_still_wall_in_pieces_does_not_beat_the_gas() {
+    let pitch = std::f64::consts::TAU / 12.0;
+    let mut mesh = blocks([10, 6, 4], [false; 3], |p| {
+        let waves = 1.0 + 0.02 * p.x * (2.0 * std::f64::consts::TAU * p.y).sin();
+        let out = DVec2::from_angle(pitch * p.y) * (0.5 + 0.5 * p.x) * waves;
+        DVec3::new(out.x, out.y, 0.2 * p.z)
+    });
+    let sides = (Place::Side(2), Place::Side(3));
+    mesh.join_sector(sides, DVec3::ZERO, DVec3::Z, pitch)
+        .unwrap();
+    let axis = Axis {
+        through: DVec3::ZERO,
+        rate: DVec3::Z * 0.8,
+    };
+    let still = GasCondition::Wall(Wall::default());
+    let mut case = [0, 1, 4, 5].into_iter().fold(GasCase::new(PLAIN), |c, s| {
+        c.with(Place::Side(s), still.clone())
+    });
+    case.turning = Some(axis);
+    let bears = |c: &DVec3| (0.5 * 0.64 * c.truncate().length_squared()).exp();
+    let options = Options {
+        rounds: 400,
+        tolerance: 1e-9,
+        start: Some(Start {
+            velocity: mesh.centre.iter().map(|c| axis.velocity(*c)).collect(),
+            pressure: mesh.centre.iter().map(bears).collect(),
+            temperature: vec![1.0; mesh.fluid],
+            ..Start::default()
+        }),
+        ..Options::default()
+    };
+    let flow = run(&mesh, &case, &options);
+    for i in 0..mesh.fluid {
+        let off = flow.velocity[i] - axis.velocity(mesh.centre[i]);
+        assert!(off.length() < 0.01, "{off}");
+        assert!(
+            (flow.temperature[i] - 1.0).abs() < 0.01,
+            "{}",
+            flow.temperature[i]
+        );
+    }
+}
+
 #[test]
 fn sides_that_do_not_match_are_refused() {
     let mut mesh = blocks([2; 3], [false; 3], |p| p);

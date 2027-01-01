@@ -76,8 +76,8 @@ impl Edges {
             // Of walls this is never asked for.
             let mut brings = GasEntering::at(300.0);
             meets.push(match case.condition(place) {
-                None => without(place, case, at)?,
-                Some(GasCondition::Wall(w)) => wall(w, case, at),
+                None => without(place, case, at, s.unit)?,
+                Some(GasCondition::Wall(w)) => wall(w, case, at, s.unit),
                 Some(GasCondition::Symmetry) => slides(),
                 Some(GasCondition::Total(p, along, e)) => {
                     brings = *e;
@@ -469,21 +469,29 @@ fn slides() -> Meets {
     }
 }
 
-fn without(place: Place, case: &GasCase, at: DVec3) -> Result<Meets, FlowError> {
+fn without(place: Place, case: &GasCase, at: DVec3, unit: DVec3) -> Result<Meets, FlowError> {
     match place {
-        Place::Wall(_) => Ok(wall(&Wall::default(), case, at)),
+        Place::Wall(_) => Ok(wall(&Wall::default(), case, at, unit)),
         Place::Side(_) => Ok(slides()),
         Place::Opening(_) => Err(FlowError::NoCondition(place)),
     }
 }
 
-fn wall(w: &Wall, case: &GasCase, at: DVec3) -> Meets {
+fn wall(w: &Wall, case: &GasCase, at: DVec3, unit: DVec3) -> Meets {
+    let mut moves = match w.motion {
+        Motion::Still | Motion::Slip => DVec3::ZERO,
+        Motion::Sliding(v) => v,
+        Motion::Turning(axis) => axis.velocity(at),
+    };
+    // A wall that does not turn with the region is round about the axis, else the region could
+    // not turn. Cut beside a blade its small pieces lean out of the round, and they go on with
+    // the cells: told to stand still they would strike the gas like paddles and heat it without
+    // end. So square to itself every piece goes with its cell.
+    if let Some(axis) = case.turning {
+        moves += unit * (axis.velocity(at) - moves).dot(unit);
+    }
     Meets::Wall {
-        moves: match w.motion {
-            Motion::Still | Motion::Slip => DVec3::ZERO,
-            Motion::Sliding(v) => v,
-            Motion::Turning(axis) => axis.velocity(at),
-        },
+        moves,
         spin: match w.motion {
             Motion::Turning(axis) => axis.rate,
             _ => DVec3::ZERO,

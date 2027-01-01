@@ -162,7 +162,7 @@ impl Settled<'_> {
                 continue;
             }
             let mut with = by.u[c].dot(self.state.u[c] - self.state.u_at[i]);
-            if self.passes_in(i) > 0.0 {
+            if self.enters(i) > 0.0 {
                 if let Some(e) = &self.eddies {
                     for which in 0..2 {
                         let off = e.values[which][c] - e.brings[i][which];

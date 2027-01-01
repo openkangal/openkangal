@@ -84,7 +84,7 @@ impl Aim {
                 // From the lowest temperature that is given: a scale of its own has no zero.
                 let given = of.cells.outer().filter_map(|(i, ..)| match warm.edges[i] {
                     Edge::Value(v) | Edge::Film(_, v) => Some(v),
-                    _ => (of.passes_in(i) > 0.0).then_some(warm.brings[i]),
+                    _ => (of.enters(i) > 0.0).then_some(warm.brings[i]),
                 });
                 let low = given.fold(f64::INFINITY, f64::min);
                 let over = |i: usize| (warm.told(of, i)[0] - low).max(0.0);

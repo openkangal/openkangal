@@ -261,6 +261,12 @@ impl Momentum {
                 }
                 Meets::Pressure(_) | Meets::Open(_) => {}
             }
+            // Nothing passes a wall. Pieces of a round one that stands still, cut beside a blade,
+            // lean out of the round: seen from cells that turn they would take fluid in at rest,
+            // and brake like paddles.
+            if !f.edges.meets[i].is_opening() {
+                continue;
+            }
             let density = f.medium.density_at[i];
             let enters = (-f.zones.seen_out(i, s.flux_out[i], density)).max(0.0);
             self.matrix.add_diag(c, enters);

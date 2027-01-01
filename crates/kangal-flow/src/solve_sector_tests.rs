@@ -107,6 +107,43 @@ fn a_part_of_a_ring_flows_as_the_whole_when_turbulent() {
     alike(&case);
 }
 
+/// A still drum round a turning one brakes as a round drum does, also where it is cut into pieces
+/// that lean out of the round: they are no paddles.
+#[test]
+fn a_still_wall_in_pieces_does_not_brake_like_paddles() {
+    let torque = |waves: f64| {
+        let pitch = std::f64::consts::TAU / PARTS as f64;
+        let mut mesh = blocks([OUTWARD, 4 * AROUND, 2], [false; 3], |p| {
+            let leans = 1.0 + waves * p.x * (16.0 * std::f64::consts::PI * p.y).sin();
+            let (r, a) = ((1.0 + p.x) * leans, pitch * p.y);
+            DVec3::new(r * a.cos(), r * a.sin(), 0.3 * p.z)
+        });
+        let sides = (Place::Side(2), Place::Side(3));
+        mesh.join_sector(sides, DVec3::ZERO, DVec3::Z, pitch)
+            .unwrap();
+        let turning = Condition::Wall(Wall {
+            motion: Motion::Turning(AXIS),
+            ..Wall::default()
+        });
+        let mut case = Case::new(OIL).with(OUTER, Condition::Wall(Wall::default()));
+        for side in [INNER, Place::Side(4), Place::Side(5)] {
+            case = case.with(side, turning.clone());
+        }
+        case.zones = vec![Zone {
+            shape: Shape::Everywhere,
+            rule: Rule::Turning(AXIS),
+        }];
+        let flow = run(&mesh, &case);
+        flow.force(|p| p != OUTER, DVec3::ZERO).moment.z
+    };
+    let round = torque(0.0);
+    // 15 % and 53 % more when such pieces took fluid in at rest.
+    for (waves, off) in [(0.005, 0.03), (0.02, 0.08)] {
+        let pieces = torque(waves);
+        assert!((pieces / round - 1.0).abs() < off, "{pieces} {round}");
+    }
+}
+
 /// In a drum that turns with all its walls the fluid turns along: at rest to one
 /// who turns too, with the pressure of its weight outwards.
 #[test]

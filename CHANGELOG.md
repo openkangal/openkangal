@@ -6,8 +6,13 @@ first one with a great change of the whole program.
 
 ## 0.1.2 - unreleased
 
+**Results that change: compute these again.** A housing that stands still, cut into cells beside moving blades, struck the fluid like small
+paddles. In *Blade Passage* with a gas and a curved housing, as in radial and mixed-flow wheels, cells at the tips of the blades became
+thousands of degrees hot, and efficiency and pressure were wrong or the flow blew up. Liquids were braked too much. Both are repaired.
+
 - In a browser the view turns with two mouse buttons, as on the desktop.
 - Dividing a room or a passage of blades into cells takes a third to half of the time: the walls are asked for on all cores.
+- The known faults tell in a part of their own what is repaired but not yet in the version one can download.
 
 ## 0.1.1 - 2026-12-31
 

@@ -300,7 +300,7 @@ impl Eddies {
                 out.spread[which][b] += spread * s.second;
             }
             for (i, c, _) in cells.outer() {
-                let enters = of.passes_in(i);
+                let enters = of.enters(i);
                 let z = self.weight(by, which, c);
                 if enters == 0.0 || z == 0.0 {
                     continue;
@@ -406,7 +406,7 @@ impl Eddies {
                 out[b] += spread + seen_b.max(0.0) * passes.straight;
             }
             for (i, c, _) in cells.outer() {
-                let enters = of.passes_in(i);
+                let enters = of.enters(i);
                 out[c] += enters * (v[c] - self.brings[i][which]);
             }
             for (i, out) in out.iter_mut().enumerate() {

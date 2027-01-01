@@ -40,6 +40,8 @@ first stable version, 1.0.0, on**; the others hold from the first release. What 
    candidate broke is repaired. What was there before goes into the known faults and the next repair release.
    *This does not hold for the very first release, 0.1.1: there is no public version before it that it could break.*
 10. **Known faults are in the open.** [KNOWN-FAULTS.md](../KNOWN-FAULTS.md) is renewed from the issues for each release, and the release notes link it.
+   What is repaired but **not yet in the version one can download** stands there in a part of its own, from the day of the repair on: which versions have
+   the fault, which one brings the repair, what to do until then, and what to compute again. Nobody may read "repaired" and still meet the fault unwarned.
 11. **The way back stays open.** Every public version can still be fetched, with its sum. The notes say how to go back and whether files saved
    with the new version open in the one before.
 12. **One hand gives out.** Release and signature are the owner's alone. What others bring is read, judged and tested before it goes in.
@@ -105,7 +107,7 @@ The list of [RELEASING.md](../RELEASING.md), and in front of it:
 
 - [ ] No issue of weight 1 or 2 was open when the candidate was made, and no `regression` the candidate brought is open.
 - [ ] Files: before 1.0.0, what no longer opens stands on top with what to do; afterwards the files of every public version from 1.0.0 on open, with the same shape and numbers.
-- [ ] The [known faults](../KNOWN-FAULTS.md) were gone through: what is repaired is out and in the changelog, what was found is in, wrong numbers first.
+- [ ] The [known faults](../KNOWN-FAULTS.md) were gone through: what this version repairs is out of *Repaired, not yet in the download* and in the changelog, wrong results stay with the version that repaired them, what was found is in, wrong numbers first.
 - [ ] The known answers and the times are held against the release before.
 - [ ] The update was done for real from the release before, and once broken off in the middle.
 - [ ] What went or changed is told; from 1.0.0 on it was told one version ago.

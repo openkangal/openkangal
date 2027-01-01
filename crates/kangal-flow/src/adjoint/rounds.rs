@@ -72,7 +72,7 @@ fn stirred(of: &Settled, e: &Eddies, pattern: &std::sync::Arc<Pattern>) -> Vec<M
         }
         for (i, c, _) in cells.outer() {
             if !held[c] {
-                m.add_diag(c, of.passes_in(i));
+                m.add_diag(c, of.enters(i));
             }
         }
         for (c, held) in held.iter().enumerate() {

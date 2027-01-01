@@ -237,7 +237,7 @@ impl Warmth {
             meets(f.to as usize, self.t[f.from as usize], Near::Cell(f.from));
         }
         for (i, b) in of.cells.bounds.iter().enumerate() {
-            if of.passes_in(i) > 0.0 || !matches!(self.edges[i], Edge::Enters(_)) {
+            if of.enters(i) > 0.0 || !matches!(self.edges[i], Edge::Enters(_)) {
                 meets(b.cell as usize, self.at[i], Near::Bound(i as u32));
             }
         }
@@ -313,7 +313,7 @@ impl Warmth {
             k += 1;
             put(v, k - 1)
         });
-        let enters = (of.passes_in(i) > 0.0).then_some(self.brings[i]);
+        let enters = (of.enters(i) > 0.0).then_some(self.brings[i]);
         of_piece(numbers, self.edges[i], enters)
     }
 
@@ -334,7 +334,7 @@ impl Warmth {
         }
         for (i, c, _) in cells.outer() {
             let [out, ..] = self.piece(of, i, |v, _| v);
-            let enters = of.passes_in(i) * self.capacity;
+            let enters = of.enters(i) * self.capacity;
             left[c] += out + enters * (self.t[c] - self.brings[i]);
         }
         left
@@ -345,7 +345,7 @@ impl Warmth {
         let (mut walls, mut carried) = (0.0, 0.0);
         for i in 0..of.cells.bounds.len() {
             walls += self.told(of, i)[1].abs();
-            carried += of.passes_in(i) * self.capacity;
+            carried += of.enters(i) * self.capacity;
         }
         let (low, high) = (self.t.iter().chain(&self.at))
             .fold((f64::MAX, f64::MIN), |(l, h), v| (l.min(*v), h.max(*v)));
@@ -410,7 +410,7 @@ impl Warmth {
         for (i, c, _) in cells.outer() {
             let by = seeds.map_or([0.0; 2], |s| [s.at[i], s.heat[i]]);
             piece(i, [z[c], by[0], by[1]], &mut out, &mut grad, &mut at);
-            out.t[c] += z[c] * of.passes_in(i) * self.capacity;
+            out.t[c] += z[c] * of.enters(i) * self.capacity;
         }
         let mut first = 0.0;
         for turn in 0..TURNS {
@@ -451,7 +451,7 @@ impl Warmth {
         for (i, c, _) in cells.outer() {
             let own = self.piece(of, i, Dual::<PIECE>::input);
             let held = own[0].d[0].max(0.0);
-            m.add_diag(c, held + of.passes_in(i) * self.capacity);
+            m.add_diag(c, held + of.enters(i) * self.capacity);
         }
         m
     }
@@ -523,7 +523,7 @@ impl Warmth {
             .map(|d| self.capacity * (d[2] + d[3]))
             .collect();
         for (i, c, _) in cells.outer() {
-            if of.passes_in(i) > 0.0 {
+            if of.enters(i) > 0.0 {
                 seeds.q[i] -= self.capacity * z[c] * (self.t[c] - self.brings[i]);
             }
         }

@@ -108,7 +108,7 @@ An option is no way out of a decision. Two ways that both serve: an option. One 
 | A file that somebody attached to a report never goes in: the rights in it are theirs. The same case is built anew by us | review |
 | The siblings are tested ([judging](judging.md), 7) | review |
 | A wrong result in a released version: [its notice](updates.md#a-wrong-result-in-a-released-version) | review |
-| Its row in the [known faults](../KNOWN-FAULTS.md) is out, or says since when it is repaired | review |
+| Its row in the [known faults](../KNOWN-FAULTS.md) stands under *Repaired, not yet in the download*, with the version that will bring it | review |
 
 ## Joining two branches
 

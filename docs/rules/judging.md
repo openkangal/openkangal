@@ -40,8 +40,8 @@ Go down the list. The first answer that ends leads to [answers.md](answers.md).
 8. **At which part of the tree does the cause lie?** Read [its page](README.md#the-tree); write the test that fails; repair; test
    the siblings. If it cannot be repaired now, the wrong result becomes a clear refusal today, or a warning that
    stands with the result and says how far it is off, and a row in the backlog.
-   A fault that stays also goes into the [known faults](../KNOWN-FAULTS.md), in plain words and with the way round, and out again with its
-   repair; a hole in security never does. Neither page is enough alone: nobody reads it beside a number.
+   A fault that stays also goes into the [known faults](../KNOWN-FAULTS.md), in plain words and with the way round. With its
+   repair it moves to the part *Repaired, not yet in the download*, and out with the version that brings it; a hole in security never does. Neither page is enough alone: nobody reads it beside a number.
 
 **A wish**
 

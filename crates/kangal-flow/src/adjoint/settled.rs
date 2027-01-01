@@ -196,20 +196,15 @@ impl<'a> Settled<'a> {
             .seen(face, self.state.flux[face], self.fluid.density)
     }
 
-    /// kg/s into the cell through a piece of the boundary.
+    /// kg/s into the cell through a piece of the boundary: nothing passes a wall.
     pub fn enters(&self, bound: usize) -> f64 {
+        if !self.edges.meets[bound].is_opening() {
+            return 0.0;
+        }
         let out = self
             .zones
             .seen_out(bound, self.state.flux_out[bound], self.fluid.density);
         (-out).max(0.0)
-    }
-
-    /// The same of what is carried with the fluid: nothing passes a wall.
-    pub fn passes_in(&self, bound: usize) -> f64 {
-        match self.edges.meets[bound].is_opening() {
-            true => self.enters(bound),
-            false => 0.0,
-        }
     }
 
     /// The straight mean of the velocity at a face, and what each of its cells sees

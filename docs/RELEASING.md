@@ -77,8 +77,8 @@ parts (advisories, bans, licenses, sources), and the owner has tried the release
    there) and refresh `Cargo.lock` with `cargo check`.
 2. Move the release's section in [CHANGELOG.md](../CHANGELOG.md) from
    "unreleased" to its date; list interface changes of MCP and plugins.
-3. Renew [KNOWN-FAULTS.md](KNOWN-FAULTS.md): try each row in the new program, move what is repaired into the
-   changelog, enter what the tests and trials found, and set the version on top.
+3. Renew [KNOWN-FAULTS.md](KNOWN-FAULTS.md): try each row in the new program, empty the part *Repaired, not yet in the
+   download* into the changelog (a wrong result stays, with the version that repaired it), enter what the tests and trials found, and set the version on top.
 4. If the file format number rose, `docs/format/` is regenerated and the
    changelog says so. The middle number of the version then rises too.
 5. Go through [our rules](rules/updates.md#the-rules-themselves-at-every-release): does each still hold, was it kept, is a new one due? Propose what
