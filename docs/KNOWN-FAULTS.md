@@ -4,6 +4,7 @@ What goes wrong in OpenKangal, as far as we know it, and what to do meanwhile. S
 
 > **Do not rely on these without a second check**
 >
+> - **Speeds in a flow far above what the stream can give.** Around one model aircraft, 1738 and 3444 m/s came out of a stream of 12.2 m/s, as a result called doubtful at most. Such a result is wrong.
 > - **Stresses in a wall with one or two elements across it.** About 4 % off with two. Take three or four, or halve the size and compare.
 > - **Blows where a round part sits in a narrow gap.** On coarse elements the gap begins smaller than drawn, and force and energy can come from nothing.
 > - **Pressure loss in branched pipes and at low speeds.** Sharp branches come out too small, friction at low turbulent speeds too high.
@@ -46,6 +47,13 @@ Sketches, solids, surfaces, sheet metal, textures and graphs.
 
 | What happens | When | How bad | What to do meanwhile | Does it say so? | Seen in |
 |---|---|---|---|---|---|
+| Every triangle stands twice in the file, and the area reads double | *Export* to STL while a surface and the solid closed from it are both shown | Wrong | Hide the surface before you export | No | 0.1.1 |
+| *Close Surface* does not join the new solid to the body | The body has material already, and the closed surface runs into it | Refused | Make the piece with *Multi-sections Solid*, or the whole skin as one *Cage Skin* | Yes | 0.1.1 |
+| *Split* says the plane does not cut, though it goes through the middle | The plane runs along edges the body has, as in a body with two equal halves | Refused | Move the plane a little, by half a millimetre | Yes, but with the wrong reason | 0.1.1 |
+| *Blend* is refused, by a few thousandths of a millimetre | The edge it starts from was cut by *Split*, or the faces are strongly curved | Refused | Make the passage with *Cage Skin* | Yes | 0.1.1 |
+| *Edge Fillet* and *Shape Fillet* are refused where a wing meets its body, even with small radii | Free-form wings and bodies | Refused | Draw the passage into the shape with *Cage Skin* | Yes | 0.1.1 |
+| *Split* and *Projection* say the curve does not lie on the surface, or cannot be fitted | Curves that run almost along the surface where they meet it | Refused | Cut with a tube or a surface that crosses it steeply | Yes | 0.1.1 |
+| *Cage Skin* is not built, and the message names numbers of an edge and a face, not the place | Seen once, with a cage that likely had a bad point | Refused | Look for points that lie on each other or out of line | Yes, without the place | 0.1.1 |
 | The corner between fillets loses more material than balls of these radii would take | Radii of their own meet at one corner, on curved faces or where the small one leans over the face between two larger ones | Wrong | Give the edges one radius, or look at the corner with a section and *Measure* | No | 0.1.1 |
 | *Convert to Solid* strays a little farther from the texture than the tolerance: 0.58 mm for 0.5 | Some plates with pockets or fillets that are filled with a lattice | Wrong | Type a smaller tolerance, and look at the deviation in the dialog | Yes | 0.1.1 |
 | The triangles of a body have a small gap; the solid itself is right | Very seldom, after some thirty cuts in one body | Wrong | Give the part on as STEP, or let the printer's program close the mesh | No | 0.1.1 |
@@ -100,6 +108,7 @@ Sketches, solids, surfaces, sheet metal, textures and graphs.
 | A bar that a turning force bends far is called unstable though it stands | Nonlinear study, large displacements, a force that turns with its face, the end moved by about 70 % of the length | Refused | Trust the states before it; they are right | Yes, as unstable | 0.1.1 |
 | A body held only by its contact ends its study as unstable | The last thousandth of a load that goes back to nothing | Refused | Leave 1 % of the load, or hold the body softly | Yes, with the part reached | 0.1.1 |
 | The study ends before its first step, without balance | Nonlinear study with large displacements, friction and a push along the faces near what the friction holds; seen in one trial of two blocks | Refused | Bring the pressing force on in a step of its own first, or leave the friction out | Yes, with the place | 0.1.1 |
+| Connections that slide are made by themselves, and *Thin Part* then refuses them | A new analysis of bodies that touch along lines | Refused | Delete these connections, and bond the bodies | Yes | 0.1.1 |
 | More pairs of faces are looked at than can touch | A thin body that can touch itself, at bends sharper than three times its thickness | Slow | Nothing: the result is the same | No | 0.1.1 |
 | The shape is in pieces, or swings slower than it could | *Optimise Shape* for the highest natural frequency, with few rounds: an arm of 60 by 20 by 10 mm falls apart with 30, keeps 0.5 of the frequency of the full body with 60 and 120, and 0.58 with 150 | Wrong | Allow 150 rounds or more; it stops by itself when it has settled. Compare the frequency of a few runs | Yes: that it is in pieces and still changed, not that another number of rounds does better | 0.1.1 |
 | A block that friction draws along goes too far, by 13 % in our trial | *Squeal*, where the way it is drawn stands on a soft holder | Wrong | Compare shapes with it; do not take the way as a value | No | 0.1.1 |
@@ -108,6 +117,8 @@ Sketches, solids, surfaces, sheet metal, textures and graphs.
 
 | What happens | When | How bad | What to do meanwhile | Does it say so? | Seen in |
 |---|---|---|---|---|---|
+| Speeds come out that cannot be, 1738 and 3444 m/s in a stream of 12.2 m/s, and forces with them; or the flow blows up after some hundred rounds | *Flow around a Part*, turbulent, with the quick equation, around a model aircraft with thin edges: with cells of 60 mm and finer. With 68 and 80 mm it was sound | Wrong | Compare the largest speed with the stream: many times it is wrong. Take larger cells, and do not use the forces of such a run | Not enough: the result is called doubtful at most | 0.1.1 |
+| The study is refused because the cells do not close | *Flow around a Part* where the body has very narrow faces, as along the ridge of a body cut in half; seen with cells of 26 to 36 mm | Refused | Another cell size does not always help; draw the body without the narrow faces | Yes, with the place | 0.1.1 |
 | Losses at sharp branches come out too small | Turbulent flow through a room with more than two openings | Wrong | Use the numbers to compare shapes, not as values | Yes | 0.1.1 |
 | Friction at the walls is 13 to 17 % too high | Turbulent flow at a Reynolds number near ten thousand; with the quick equation also where the first cell lies at some ten wall units, and by 1 % with the correction for corners in a flat channel | Wrong | Take the friction of pipes from a formula | Yes | 0.1.1 |
 | A flame comes out too cool, by a quarter at half the radius of a long chamber (1175 K for 1600 K measured) | *Flow* with burning, far behind the burner | Wrong | Use it to compare burners, not for the temperature the walls must bear | Yes | 0.1.1 |
@@ -140,7 +151,13 @@ Many of these studies are new: hold them against a case you know before you use 
 
 ## Composites
 
-None known that stays. Look at a new layup with *Core Sample* and *Ply Book* before you compute or cut it.
+| What happens | When | How bad | What to do meanwhile | Does it say so? | Seen in |
+|---|---|---|---|---|---|
+| *Natural frequencies* are refused: a value cannot be used, the density or the number of modes | *Thin Part* with plies, on a body without a material | Refused | Give the body a material too and look whether the mass is right, or reckon the frequency by hand | Yes, but not what is missing | 0.1.1 |
+| A part of the surface is said to have no plies, at any size of the elements | *Thin Part* with a ply limited by a rule beside plies over the whole surface | Refused | Make the limited ply a layup of its own | Yes | 0.1.1 |
+| The plies cannot be laid: a face cannot be thickened yet | Two layups with several strips limited by rules, one on another. One strip works | Refused | One strip for each layup | Yes | 0.1.1 |
+
+Look at a new layup with *Core Sample* and *Ply Book* before you compute or cut it.
 
 ## Making
 
@@ -157,6 +174,7 @@ None known that stays. A program for a machine knows nothing of that machine but
 | What happens | When | How bad | What to do meanwhile | Does it say so? | Seen in |
 |---|---|---|---|---|---|
 | The view does not turn with two mouse buttons | The package for a browser, 0.1.1: the second button is not heard. The program on [openkangal.com](https://openkangal.com/try) has the repair | Refused | Hold Alt and drag with the left button | No | 0.1.1 |
+| A preview that takes very long cannot be stopped, neither by *Stop* nor by an agent | Seen with *Multi-sections Solid* in a body made with *Close Surface* | Refused | Save before large steps. If it does not end, close the program; the recovery keeps your steps | No | 0.1.1 |
 | The 3D view stays empty while the tree is right | Seen once and never again | Refused | Change the display mode. Then please [report it](guide/trust.md#when-something-is-wrong) with the log | No | 0.1.1 |
 | You cannot choose for one study where it is computed | Always: there is one choice for all, *Tools > Options > Analysis > Computing*, and *automatic* decides without asking. Wanted is your choice at each study, with our proposal beside it | Refused | Set the option before you compute | The remarks of a result say where large equations were solved | 0.1.1 |
 | The graphics card has nothing to do | Strength and vibration below about 400,000 unknowns, heat and flow as long as the choice is *automatic*; waves over time and most steps of a flow always | Slow | For large thin parts, heat and large flows try *the graphics card* in the same option, and compare the time. Small studies are quicker on the processor | No | 0.1.1 |
