@@ -43,6 +43,8 @@ first stable version, 1.0.0, on**; the others hold from the first release. What 
 11. **The way back stays open.** Every public version can still be fetched, with its sum. The notes say how to go back and whether files saved
    with the new version open in the one before.
 12. **One hand gives out.** Release and signature are the owner's alone. What others bring is read, judged and tested before it goes in.
+13. **The rules are judged too.** The last check of every release asks whether our rules still hold and whether a new one is due:
+   see [below](#the-rules-themselves-at-every-release).
 
 ## A wrong result in a released version
 
@@ -114,6 +116,25 @@ The list of [RELEASING.md](../RELEASING.md), and in front of it:
 - [ ] A repair release: no result, file or interface is other than before, except where the old one was wrong.
 - [ ] Each repaired fault of weight 1 to 3 left a test with its smallest file or journal.
 - [ ] The notes link the known faults and say how to go back and whether new files open in the version before.
+- [ ] Last of all: the [rules themselves](#the-rules-themselves-at-every-release) were gone through, what was found is proposed to the owner, and the line of this version is written.
+
+## The rules themselves, at every release
+
+The last check before the release, and for a release of any size. It goes through the pages of [this folder](README.md), the
+[brief](../AGENT_BRIEF.md) and the [contributing page](../../CONTRIBUTING.md), and asks three things:
+
+1. **Does each rule still hold?** Is what it says still true of the program, do its links and names still lead somewhere, and does its guard still run?
+2. **Was it kept?** Look at the changes since the last public version. Where a rule was broken, either the change is mended or the rule was wrong.
+   A rule that is broken again and again needs a test, or other words.
+3. **Is a new one due?** Look at the repairs, the reports and the wishes of the owner since the last version. A kind of mistake that came twice or cost
+   much is proposed as a rule, with its reason and with what will guard it. So is the end of a rule that nobody needs any more: few rules are kept, many are not read.
+
+What is found is **proposed; the owner decides** what comes in, changes or goes. Mending a link or a name needs no asking. A rule that is
+taken in holds from the next change on and does not hold the release up, unless the owner says so. The outcome gets one line here, also when nothing changed:
+
+| Version | Rules that were changed, new or taken out |
+|---|---|
+| 0.1.2 | *to be done before its release* |
 
 ## When a release was bad
 

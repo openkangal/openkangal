@@ -81,7 +81,9 @@ parts (advisories, bans, licenses, sources), and the owner has tried the release
    changelog, enter what the tests and trials found, and set the version on top.
 4. If the file format number rose, `docs/format/` is regenerated and the
    changelog says so. The middle number of the version then rises too.
-5. Commit: `docs: release OpenKangal 0.1.1`.
+5. Go through [our rules](rules/updates.md#the-rules-themselves-at-every-release): does each still hold, was it kept, is a new one due? Propose what
+   is found to the owner and write the line of this version.
+6. Commit: `docs: release OpenKangal 0.1.1`.
 
 ## 3. Build the packages
 

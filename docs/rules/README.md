@@ -16,7 +16,7 @@ what the code of a layer looks like; they are linked here and not repeated.
 | [people.md](people.md) | **Fit for people**: what a person may expect, limits of time, the trial by hand |
 | [examples.md](examples.md) | Ten cases walked through |
 | [lessons.md](lessons.md) | Thirty rules learned from our own faults |
-| [updates.md](updates.md) | Updates and releases: what holds before 1.0.0 and what from then on |
+| [updates.md](updates.md) | Updates and releases: what holds before 1.0.0 and what from then on; at every release these rules are judged themselves |
 
 ## The tree
 
