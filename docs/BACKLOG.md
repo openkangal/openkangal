@@ -577,6 +577,8 @@ More refinements by command: [product and drawing options](design/product-drawin
 
 ## Analysis: mesh
 
+- **How far the cells of a flow are** (S, `kangal-flow`, `kangal-analysis`). While a passage of some million cells is divided the share shown stays at 0 %. The
+  blocks of `sheets.rs` and `links.rs` can tell it.
 - **Bladed wheels on coarse sizes** (M, `kangal-volmesh`, [joined faces](design/mesh-joined-faces.md)). They mesh, but a
   turbine wheel at 3 mm holds 2,200 elements with an angle below 10 degrees, and middle nodes lie beside the surface.
   Making the elements better takes most of the time; fewer rounds of it made them worse.

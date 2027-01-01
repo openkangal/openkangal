@@ -7,6 +7,7 @@ first one with a great change of the whole program.
 ## 0.1.2 - unreleased
 
 - In a browser the view turns with two mouse buttons, as on the desktop.
+- Dividing a room or a passage of blades into cells takes a third to half of the time: the walls are asked for on all cores.
 
 ## 0.1.1 - 2026-12-31
 

@@ -5,6 +5,7 @@
 use super::asked;
 use super::lines::Lines;
 use super::rims::Rims;
+use crate::parallel::{self, TO_WALL};
 use crate::region::{Fineness, Walls};
 use crate::FlowError;
 use glam::DVec3;
@@ -66,8 +67,11 @@ impl Halved {
         let mut split: HashMap<Key, bool> = now.iter().map(|k| (*k, false)).collect();
         for _ in 0..deepest {
             let mut next = Vec::new();
-            for &k in &now {
-                if split[&k] || !out.wanted(k, walls, fine) {
+            // Whether a cell is wanted smaller hangs on nothing but its place.
+            let open: Vec<Key> = now.into_iter().filter(|k| !split[k]).collect();
+            let wanted = parallel::ask(open.len(), TO_WALL, |i| out.wanted(open[i], walls, fine));
+            for (k, wanted) in open.into_iter().zip(wanted) {
+                if split[&k] || !wanted {
                     continue;
                 }
                 out.split(k, &mut split, &mut next);

@@ -21,10 +21,12 @@ use super::halving::{corner_index, Halved, Key};
 use super::links::Work;
 use super::rims::Rims;
 use super::trace::{self, Crossing};
+use crate::parallel::{self, TO_WALL};
 use crate::region::{Nearest, Thin, Walls};
 use crate::FlowError;
 use glam::DVec3;
-use std::collections::{HashMap, HashSet};
+use std::collections::hash_map::{Entry, HashMap};
+use std::collections::HashSet;
 
 /// A line between two corners, the lower one first.
 pub(super) type Edge = (Key, Key);
@@ -94,34 +96,55 @@ impl Sheets {
             nearest: HashMap::new(),
             backed: HashMap::new(),
             edges: HashMap::new(),
+            open: Vec::new(),
         };
         let mut middles = Vec::with_capacity(halved.cells.len());
         let mut held = Vec::new();
         // Cells that know a wall by a corner in it.
         let mut knowing = Vec::new();
-        for (i, k) in halved.cells.iter().enumerate() {
-            if i % 4096 == 0 && stopped() {
+        // What is asked of the walls for a block of cells is asked at once, on many threads; what
+        // follows from it is told cell by cell, in order, so the cells do not hang on the threads.
+        for (block, cells) in halved.cells.chunks(BLOCK).enumerate() {
+            if stopped() {
                 return Err(FlowError::Stopped);
             }
-            let (middle, size) = halved.extent(*k);
-            let n = work.walls.nearest(middle);
-            middles.push(n.distance);
-            if n.distance.abs() > 0.5 * size.length() * (1.0 + 1e-6) {
-                continue;
+            let found = parallel::ask(cells.len(), TO_WALL, |i| {
+                Some(work.walls.nearest(halved.extent(cells[i]).0))
+            });
+            let mut near = Vec::new();
+            for (i, (k, n)) in cells.iter().zip(found.into_iter().flatten()).enumerate() {
+                middles.push(n.distance);
+                let (middle, size) = halved.extent(*k);
+                if n.distance.abs() <= 0.5 * size.length() * (1.0 + 1e-6) {
+                    near.push(Near {
+                        cell: (block * BLOCK + i) as u32,
+                        k: *k,
+                        n,
+                        middle,
+                        long: size.length(),
+                    });
+                }
             }
-            let corners = distances.corners(*k);
-            let wet = corners.map(|c| c.distance >= 0.0);
-            let thin = search.is_thin(*k, wet, middle, n, size.length());
-            if thin {
-                search.follow(*k, wet);
+            let keys: Vec<Key> = near.iter().map(|c| c.k).collect();
+            distances.ready(&keys);
+            let wet: Vec<_> = (keys.iter())
+                .map(|k| distances.corners(*k).map(|c| c.distance >= 0.0))
+                .collect();
+            let thin = search.thin(&near, &wet);
+            for ((c, wet), _) in near.iter().zip(&wet).zip(&thin).filter(|c| *c.1) {
+                search.follow(c.k, *wet);
             }
-            let all = wet.iter().all(|w| *w);
-            if thin && !all {
-                // The way round a rim through its opening is none.
-                knowing.push((*k, corners.map(|c| c.distance >= 0.0 && c.before >= 0.0)));
-            }
-            if all && (n.distance < 0.0 || thin && search.holds(*k, n)) {
-                held.push(i as u32);
+            search.trace();
+            for ((c, wet), thin) in near.iter().zip(wet).zip(thin) {
+                let all = wet.iter().all(|w| *w);
+                if thin && !all {
+                    // The way round a rim through its opening is none.
+                    let corners = distances.corners(c.k);
+                    knowing.push((c.k, corners.map(|c| c.distance >= 0.0 && c.before >= 0.0)));
+                }
+                if all && (c.n.distance < 0.0 || thin && search.holds(c.k, c.n)) {
+                    held.push(c.cell);
+                }
             }
         }
         for e in search.round(&knowing) {
@@ -255,6 +278,22 @@ struct Search<'a> {
     backed: HashMap<(Key, u32), bool>,
     /// All that were followed.
     edges: HashMap<Edge, Option<Crossing>>,
+    /// Those of them still to be traced.
+    open: Vec<Edge>,
+}
+
+/// Cells whose walls are asked for at once: enough for all threads, and few enough to be held.
+pub(super) const BLOCK: usize = 65_536;
+
+/// A cell a wall comes close to.
+struct Near {
+    cell: u32,
+    k: Key,
+    /// Nearest to its middle.
+    n: Nearest,
+    middle: DVec3,
+    /// From corner to corner.
+    long: f64,
 }
 
 /// Whether the wall seen from a point goes on for `long` behind its surface: then the ball
@@ -275,28 +314,69 @@ impl Search<'_> {
         *(self.nearest.entry(k)).or_insert_with(|| walls.nearest(place(halved, k)))
     }
 
-    /// Whether a wall near the corners of a cell or its middle is thinner than the cell is
-    /// `long` from corner to corner.
-    fn is_thin(&mut self, k: Key, wet: [bool; 8], middle: DVec3, n: Nearest, long: f64) -> bool {
-        let tiny = 1e-6 * long;
-        if n.distance > tiny && !is_backed(self.walls, middle, n, long) {
-            return true;
-        }
-        (0..8).filter(|c| wet[*c]).any(|c| {
+    /// Whether a wall near the corners of each cell or its middle is thinner than the cell is
+    /// long from corner to corner.
+    fn thin(&mut self, near: &[Near], wet: &[[bool; 8]]) -> Vec<bool> {
+        let (halved, walls) = (self.halved, self.walls);
+        let corner = |k: Key, c: usize| {
             let at = corner_index(k.at, c);
-            let corner = coarsest(self.halved, Key { level: k.level, at });
-            if let Some(b) = self.backed.get(&(corner, k.level)) {
-                return !b;
+            coarsest(halved, Key { level: k.level, at })
+        };
+        // All corners: whether the wall is inside a cell is asked of the dry ones too.
+        let corners: HashSet<Key> = (near.iter())
+            .flat_map(|c| (0..8).map(move |i| corner(c.k, i)))
+            .filter(|k| !self.nearest.contains_key(k))
+            .collect();
+        let corners: Vec<Key> = corners.into_iter().collect();
+        let found = parallel::ask(corners.len(), TO_WALL, |i| {
+            Some(walls.nearest(place(halved, corners[i])))
+        });
+        (self.nearest).extend(corners.into_iter().zip(found.into_iter().flatten()));
+        let middles = parallel::ask(near.len(), TO_WALL, |i| {
+            let c = &near[i];
+            c.n.distance <= 1e-6 * c.long || is_backed(walls, c.middle, c.n, c.long)
+        });
+        // Asked ahead for the first cell of each size that has the corner.
+        let mut asked = HashSet::new();
+        let mut open = Vec::new();
+        for ((c, wet), backed) in near.iter().zip(wet).zip(&middles) {
+            for i in (0..8).filter(|i| *backed && wet[*i]) {
+                let own = (corner(c.k, i), c.k.level);
+                if !self.backed.contains_key(&own) && asked.insert(own) {
+                    open.push((own, self.nearest[&own.0], c.long));
+                }
             }
-            let n = self.at(corner);
-            let backed =
-                n.distance <= tiny || is_backed(self.walls, place(self.halved, corner), n, long);
-            self.backed.insert((corner, k.level), backed);
-            !backed
-        })
+        }
+        let is_held = |corner: Key, n: Nearest, long: f64| {
+            n.distance <= 1e-6 * long || is_backed(walls, place(halved, corner), n, long)
+        };
+        let found = parallel::ask(open.len(), TO_WALL, |i| {
+            let ((corner, _), n, long) = open[i];
+            is_held(corner, n, long)
+        });
+        let ahead: HashMap<_, _> = (open.iter().zip(found))
+            .map(|((own, _, long), found)| (*own, (*long, found)))
+            .collect();
+        // The first cell that gets as far as a corner decides for all others of its size. Where
+        // cells bend that is now and then not the one it was asked for.
+        let (nearest, backed) = (&self.nearest, &mut self.backed);
+        let mut is_corner_backed = |own: (Key, u32), long: f64| {
+            *backed.entry(own).or_insert_with(|| match ahead.get(&own) {
+                Some((same, found)) if *same == long => *found,
+                _ => is_held(own.0, nearest[&own.0], long),
+            })
+        };
+        let mut out = Vec::with_capacity(near.len());
+        for ((c, wet), middle) in near.iter().zip(wet).zip(middles) {
+            let mut own = (0..8)
+                .filter(|i| wet[*i])
+                .map(|i| (corner(c.k, i), c.k.level));
+            out.push(!middle || own.any(|own| !is_corner_backed(own, c.long)));
+        }
+        out
     }
 
-    /// Follows the edges between corners in the fluid.
+    /// Takes note of the edges between corners in the fluid, for [`Self::trace`].
     fn follow(&mut self, k: Key, wet: [bool; 8]) {
         let even = seen_from(k);
         for (a, b) in edges() {
@@ -305,13 +385,23 @@ impl Search<'_> {
                 continue;
             }
             let (e, _) = edge(self.halved, k, a, b);
-            if self.edges.contains_key(&e) {
-                continue;
+            if let Entry::Vacant(own) = self.edges.entry(e) {
+                own.insert(None);
+                self.open.push(e);
             }
-            let ends = [e.0, e.1].map(|k| (place(self.halved, k), self.at(k)));
-            let crossing = trace::between(self.walls, ends);
-            self.edges.insert(e, crossing);
         }
+    }
+
+    /// Follows the edges that were noted.
+    fn trace(&mut self) {
+        let open = std::mem::take(&mut self.open);
+        let ends: Vec<_> = (open.iter())
+            .map(|e| [e.0, e.1].map(|k| (place(self.halved, k), self.at(k))))
+            .collect();
+        let found = parallel::ask(open.len(), 10 * TO_WALL, |i| {
+            trace::between(self.walls, ends[i])
+        });
+        self.edges.extend(open.into_iter().zip(found));
     }
 
     /// The edges through a wall whose ends touch round it, by way of other corners of a cell.

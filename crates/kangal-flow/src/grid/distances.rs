@@ -9,9 +9,10 @@
 
 use super::closing::Closing;
 use super::halving::{corner_index, Halved, Key};
+use crate::parallel::{self, TO_WALL};
 use crate::region::{Nearest, Walls};
 use glam::DVec3;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 pub(super) struct Distances<'a> {
     halved: &'a Halved,
@@ -57,6 +58,45 @@ impl<'a> Distances<'a> {
                 at: corner_index(k.at, c),
             })
         })
+    }
+
+    /// Asks for the walls at the corners of these cells at once, on many threads;
+    /// [`Self::corners`] then finds them.
+    pub fn ready(&mut self, cells: &[Key]) {
+        let mut open = Vec::new();
+        for k in cells {
+            open.extend((0..8).map(|c| Key {
+                level: k.level,
+                at: corner_index(k.at, c),
+            }));
+        }
+        let mut asked = HashSet::new();
+        let mut wanted = Vec::new();
+        while let Some(k) = open.pop() {
+            let k = self.coarsest(k);
+            if self.known.contains_key(&k) || !asked.insert(k) {
+                continue;
+            }
+            match self.ends(k) {
+                Some((a, b)) => open.extend([a, b]),
+                None => wanted.push(k),
+            }
+        }
+        let own = &*self;
+        let found = parallel::ask(wanted.len(), 2 * TO_WALL, |i| Some(own.root(wanted[i])));
+        let found = wanted.into_iter().zip(found);
+        (self.known).extend(found.filter_map(|(k, spot)| Some((k, spot?))));
+    }
+
+    /// At a crossing that lies between no two others.
+    fn root(&self, k: Key) -> Spot {
+        let lines = &self.halved.lines;
+        let first = lines.point(k.level, self.first(k).at);
+        Spot {
+            at: lines.point(k.level, k.at),
+            distance: self.measure(first),
+            before: self.closing.before(first),
+        }
     }
 
     /// Those of its corners that a neighbour has asked for, or that lie between two such.
@@ -157,15 +197,7 @@ impl<'a> Distances<'a> {
                 let (a, b) = (self.at(a), self.at(b));
                 between(a, b)
             }
-            None => {
-                let lines = &self.halved.lines;
-                let first = lines.point(k.level, self.first(k).at);
-                Spot {
-                    at: lines.point(k.level, k.at),
-                    distance: self.measure(first),
-                    before: self.closing.before(first),
-                }
-            }
+            None => self.root(k),
         };
         self.known.insert(k, v);
         v

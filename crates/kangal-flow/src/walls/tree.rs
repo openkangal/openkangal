@@ -4,6 +4,8 @@
 use glam::DVec3;
 
 const LEAF: usize = 4;
+/// Boxes that wait at most: one for each level, and each level halves the items.
+const WAIT: usize = 64;
 
 /// Low and high corner.
 pub(crate) type Bounds = (DVec3, DVec3);
@@ -77,8 +79,13 @@ impl Tree {
     pub fn nearest(&self, p: DVec3, mut look: impl FnMut(u32) -> f64) {
         let far = |n: &Node| (p - p.clamp(n.low, n.high)).length_squared();
         let mut best = f64::INFINITY;
-        let mut stack = vec![(0u32, self.nodes.first().map_or(f64::INFINITY, far))];
-        while let Some((at, away)) = stack.pop() {
+        // Not a list of its own for every question: there are millions of them.
+        let mut stack = [(0u32, 0.0); WAIT];
+        stack[0].1 = self.nodes.first().map_or(f64::INFINITY, far);
+        let mut waiting = 1;
+        while waiting > 0 {
+            waiting -= 1;
+            let (at, away) = stack[waiting];
             if away >= best {
                 continue;
             }
@@ -95,8 +102,9 @@ impl Tree {
             } else {
                 (two, one)
             };
-            stack.push(other);
-            stack.push(near);
+            stack[waiting] = other;
+            stack[waiting + 1] = near;
+            waiting += 2;
         }
     }
 }

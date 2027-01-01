@@ -8,8 +8,9 @@ use super::distances::Distances;
 use super::halving::{Beside, Halved, Key};
 use super::polyhedron::Patch;
 use super::rims::Rims;
-use super::sheets::{Asked, Sheets};
+use super::sheets::{Asked, Sheets, BLOCK};
 use super::tips::Tip;
+use crate::parallel::{self, TO_WALL};
 use crate::region::{Opening, Thin, Walls};
 use crate::{FlowError, Place};
 use glam::DVec3;
@@ -91,6 +92,9 @@ pub(super) struct Linked {
     pub raised: Vec<bool>,
 }
 
+/// Operations to cut a cell, roughly.
+const TO_CUT: usize = 10_000;
+
 impl Linked {
     pub fn new(
         halved: &Halved,
@@ -111,11 +115,17 @@ impl Linked {
                 Some(me)
             })
             .collect();
+        // Asked ahead on many threads: the face each piece of wall belongs to.
+        let faces = parallel::ask(cuts.len(), TO_WALL / 4, |i| {
+            let size = halved.extent(halved.cells[i]).1.length();
+            let face = |w: &Skinned| face_of(work.walls, &w.patch, w.face, size);
+            cuts[i].walls.iter().map(face).collect::<Vec<u32>>()
+        });
         for (i, c) in cuts.iter().enumerate() {
             let size = halved.extent(halved.cells[i]).1;
             out.parts.extend_from_slice(&c.parts);
             out.cell.resize(out.parts.len(), size.element_product());
-            out.skins(c, first[i], work, &closing, size.length());
+            out.skins((c, &faces[i]), first[i], work, &closing, size.length());
         }
         for (i, k) in halved.cells.iter().enumerate() {
             for side in 0..6 {
@@ -154,42 +164,58 @@ impl Linked {
         // Cells that were not cut, each with whether it is fluid.
         let mut uncut: Vec<(u32, bool)> = Vec::new();
         let mut out = Vec::with_capacity(halved.cells.len());
-        for (i, k) in halved.cells.iter().enumerate() {
-            if i % 4096 == 0 && stopped() {
+        let bent = halved.lines.bend.is_some();
+        let rims = work.walls.raised().is_some();
+        let sheets = &self.sheets;
+        // Each cell is cut for itself, so a block of them on many threads.
+        for (block, cells) in halved.cells.chunks(BLOCK).enumerate() {
+            if stopped() {
                 return Err(FlowError::Stopped);
             }
-            let (middle, size) = halved.extent(*k);
-            let half = 0.5 * size.length();
-            let distance = asked.middle[i];
-            let opened = closing.near(middle, half);
-            let free = distance.abs() > half * (1.0 + 1e-6);
-            let bent = halved.lines.bend.is_some();
-            let dry = |wet: bool| !wet || closing.behind(middle);
-            if free && !opened && !work.solid && dry(distance > 0.0) {
-                uncut.push((i as u32, false));
-                out.push(Cut::default());
-                continue;
+            // Where in `out` a cell to cut belongs, and the cell.
+            let mut open: Vec<(usize, Key)> = Vec::new();
+            for (i, k) in cells.iter().enumerate() {
+                let i = block * BLOCK + i;
+                let (middle, size) = halved.extent(*k);
+                let half = 0.5 * size.length();
+                let distance = asked.middle[i];
+                let opened = closing.near(middle, half);
+                let free = distance.abs() > half * (1.0 + 1e-6);
+                let dry = |wet: bool| !wet || closing.behind(middle);
+                if free && !opened && !work.solid && dry(distance > 0.0) {
+                    uncut.push((i as u32, false));
+                    out.push(Cut::default());
+                } else if free && !opened && !bent {
+                    uncut.push((i as u32, distance > 0.0));
+                    out.push(whole(middle, size, distance > 0.0, Seen::of(k.at)));
+                } else {
+                    open.push((i, *k));
+                    out.push(Cut::default());
+                }
             }
-            if free && !opened && !bent {
-                uncut.push((i as u32, distance > 0.0));
-                out.push(whole(middle, size, distance > 0.0, Seen::of(k.at)));
-                continue;
+            let keys: Vec<Key> = open.iter().map(|o| o.1).collect();
+            distances.ready(&keys);
+            let corners: Vec<_> = keys.iter().map(|k| distances.corners(*k)).collect();
+            let cuts = parallel::ask(open.len(), TO_CUT, |n| {
+                let ((i, k), mut corners) = (open[n], corners[n]);
+                let size = halved.extent(k).1;
+                let distance = asked.middle[i];
+                let free = distance.abs() > 0.5 * size.length() * (1.0 + 1e-6);
+                // Beside an opening the corners know the wall as it is farther inside. The
+                // neighbours cut their sides by them, so what they say counts here too.
+                let differs = corners.iter().any(|c| c.distance * distance < 0.0);
+                if free && !differs {
+                    // Its size is that of the bent cell only nearly.
+                    corners.iter_mut().for_each(|c| c.distance = distance);
+                }
+                let walls = sheets.of(halved, k);
+                cut_with(&corners, &walls, size, distance > 0.0, Seen::of(k.at), rims)
+            });
+            for ((i, _), cut) in open.into_iter().zip(cuts) {
+                out[i] = cut;
             }
-            let mut corners = distances.corners(*k);
-            // Beside an opening the corners know the wall as it is farther inside. The
-            // neighbours cut their sides by them, so what they say counts here too.
-            let differs = corners.iter().any(|c| c.distance * distance < 0.0);
-            if free && !differs {
-                // Its size is that of the bent cell only nearly.
-                corners.iter_mut().for_each(|c| c.distance = distance);
-            }
-            let walls = self.sheets.of(halved, *k);
-            let seen = Seen::of(k.at);
-            let rims = work.walls.raised().is_some();
-            out.push(cut_with(&corners, &walls, size, distance > 0.0, seen, rims));
         }
         self.uncut = vec![false; out.len()];
-        let rims = work.walls.raised().is_some();
         for i in recut(
             halved,
             (&mut distances, &self.sheets),
@@ -203,15 +229,22 @@ impl Linked {
     }
 
     /// The walls and openings inside a cell.
-    fn skins(&mut self, c: &Cut, first: u32, work: &Work, closing: &Closing, size: f64) {
-        for Skinned {
-            part,
-            behind,
-            patch,
-            face,
-            rim,
-        } in &c.walls
-        {
+    fn skins(
+        &mut self,
+        (c, faces): (&Cut, &[u32]),
+        first: u32,
+        work: &Work,
+        closing: &Closing,
+        size: f64,
+    ) {
+        for (wall, face) in c.walls.iter().zip(faces) {
+            let Skinned {
+                part,
+                behind,
+                patch,
+                rim,
+                ..
+            } = wall;
             let behind = behind.map(|b| first + u32::from(b));
             let part = first + u32::from(*part);
             if !self.tip((part, patch, behind), work, closing, size) {
@@ -220,7 +253,7 @@ impl Linked {
                 }
                 self.ends.push(End {
                     part,
-                    place: Place::Wall(face_of(work.walls, patch, *face, size)),
+                    place: Place::Wall(*face),
                     patch: *patch,
                     behind,
                     closes: None,
